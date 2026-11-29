@@ -35,13 +35,22 @@ function GithubIcon({ className }: { className?: string }) {
 // Absolute paths so the links also work from /faq and other pages
 // id: a home-page section (highlighted while in view); path: a page section of its own
 const NAV_LINKS: { label: string; href: string; id?: string; path?: string; wideOnly?: boolean; xlOnly?: boolean }[] = [
-  // wideOnly: hidden below 1024 px; xlOnly: hidden below 1280 px (still in the mobile menu)
-  { label: "How it works", href: "/how-it-works", path: "/how-it-works", wideOnly: true },
-  { label: "Formats", href: "/formats", path: "/formats", xlOnly: true },
+  // the whole company's pages; Excel to KML's own pages (How it works, Formats, Tutorial) are under
+  // Products → Excel to KML. wideOnly: hidden below 1024 px; xlOnly: below 1280 px (still in the mobile menu)
   { label: "Grids", href: "/convert", path: "/convert" },
-  { label: "Tools", href: "/tools", path: "/tools" },
-  { label: "Tutorial", href: "/tutorial", path: "/tutorial", wideOnly: true },
+  { label: "Free tools", href: "/tools", path: "/tools" },
+  { label: "Guides", href: "/guides", path: "/guides", wideOnly: true },
 ];
+// Excel to KML: the first product, with its own pages
+const EXCEL_TO_KML = {
+  href: "/features",
+  pages: [
+    { label: "How it works", href: "/how-it-works" },
+    { label: "Formats", href: "/formats" },
+    { label: "Tutorial", href: "/tutorial" },
+  ],
+};
+const EXCEL_PATHS = ["/features", "/how-it-works", "/formats", "/tutorial"];
 // our other software (lib/products/products.ts): one "Products" menu, so the bar fits however many there are
 const PRODUCT_LINKS = PRODUCTS;
 
@@ -165,21 +174,6 @@ export default function Navbar({ onDownloadClick }: { onDownloadClick: () => voi
 
           {/* Center Links */}
           <nav aria-label="Main" className="hidden md:flex items-center gap-0.5 lg:gap-1">
-            {NAV_LINKS.map((link) => {
-              const isActive = link.path ? Boolean(pathname?.startsWith(link.path)) : activeId === link.id;
-              return (
-                <Link
-                  key={link.label}
-                  href={site(link.href)}
-                  aria-current={isActive ? (link.path ? "page" : "location") : undefined}
-                  className={`${link.xlOnly ? "hidden xl:inline-block " : link.wideOnly ? "hidden lg:inline-block " : ""}whitespace-nowrap px-2.5 lg:px-3 xl:px-4 py-2 text-[14px] font-semibold rounded-full transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
-                    isActive ? "text-slate-900 bg-black/[0.05]" : "text-slate-600 hover:text-slate-900 hover:bg-black/5"
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
             {PRODUCT_LINKS.length > 0 && (
               <div className="relative" ref={productsRef}>
                 <button
@@ -188,13 +182,26 @@ export default function Navbar({ onDownloadClick }: { onDownloadClick: () => voi
                   aria-haspopup="menu"
                   aria-expanded={productsOpen}
                   className={`inline-flex items-center gap-1 whitespace-nowrap px-2.5 lg:px-3 xl:px-4 py-2 text-[14px] font-semibold rounded-full transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
-                    PRODUCT_LINKS.some((p) => pathname?.startsWith(p.href)) ? "text-slate-900 bg-black/[0.05]" : "text-slate-600 hover:text-slate-900 hover:bg-black/5"
+                    (PRODUCT_LINKS.some((p) => pathname?.startsWith(p.href)) || EXCEL_PATHS.some((x) => pathname?.startsWith(x))) ? "text-slate-900 bg-black/[0.05]" : "text-slate-600 hover:text-slate-900 hover:bg-black/5"
                   }`}
                 >
                   Products <ChevronDown className={`w-3.5 h-3.5 transition-transform ${productsOpen ? "rotate-180" : ""}`} aria-hidden />
                 </button>
                 {productsOpen && (
                   <div role="menu" className="absolute left-1/2 -translate-x-1/2 mt-3 w-80 bg-white/95 backdrop-blur-xl border border-black/[0.08] rounded-2xl shadow-[0_16px_40px_rgba(0,0,0,0.12)] p-2">
+                    <div className="px-3 py-2.5 rounded-xl hover:bg-slate-100 transition-colors">
+                      <Link href={site(EXCEL_TO_KML.href)} role="menuitem" onClick={() => setProductsOpen(false)} className="block">
+                        <span className="text-[14px] font-bold text-slate-900">Excel to KML</span>
+                        <span className="block text-[12.5px] text-slate-500 leading-snug mt-0.5">Windows and web · Survey points from Excel to Google Earth</span>
+                      </Link>
+                      <span className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[12.5px] font-semibold">
+                        {EXCEL_TO_KML.pages.map((x) => (
+                          <Link key={x.href} href={site(x.href)} role="menuitem" onClick={() => setProductsOpen(false)} aria-current={pathname?.startsWith(x.href) ? "page" : undefined} className="text-[#0071e3] hover:underline">
+                            {x.label}
+                          </Link>
+                        ))}
+                      </span>
+                    </div>
                     {PRODUCT_LINKS.map((p) => (
                       <Link
                         key={p.id}
@@ -218,6 +225,21 @@ export default function Navbar({ onDownloadClick }: { onDownloadClick: () => voi
                 )}
               </div>
             )}
+            {NAV_LINKS.map((link) => {
+              const isActive = link.path ? Boolean(pathname?.startsWith(link.path)) : activeId === link.id;
+              return (
+                <Link
+                  key={link.label}
+                  href={site(link.href)}
+                  aria-current={isActive ? (link.path ? "page" : "location") : undefined}
+                  className={`${link.xlOnly ? "hidden xl:inline-block " : link.wideOnly ? "hidden lg:inline-block " : ""}whitespace-nowrap px-2.5 lg:px-3 xl:px-4 py-2 text-[14px] font-semibold rounded-full transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+                    isActive ? "text-slate-900 bg-black/[0.05]" : "text-slate-600 hover:text-slate-900 hover:bg-black/5"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
           </nav>
 
           {/* Right Actions */}
@@ -322,7 +344,7 @@ export default function Navbar({ onDownloadClick }: { onDownloadClick: () => voi
       >
         <div className="flex-1 overflow-y-auto pt-28 px-6 pb-6 flex flex-col">
           <nav aria-label="Main" className="flex flex-col gap-6 flex-1">
-            {[...NAV_LINKS, ...PRODUCT_LINKS.map((p) => ({ label: p.name, href: p.href }))].map(link => (
+            {[...NAV_LINKS, { label: "Excel to KML", href: EXCEL_TO_KML.href }, ...EXCEL_TO_KML.pages, ...PRODUCT_LINKS.map((p) => ({ label: p.name, href: p.href }))].map(link => (
               <Link key={link.label} href={site(link.href)} onClick={() => setMobileMenuOpen(false)} className="text-3xl font-black text-slate-900 tracking-tight flex items-center justify-between group">
                 <span>{link.label}</span>
                 <ChevronDown className="w-6 h-6 -rotate-90 opacity-0 group-hover:opacity-100 group-hover:translate-x-2 transition-all text-[#0071e3]" />
