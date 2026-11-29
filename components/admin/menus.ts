@@ -1,5 +1,5 @@
 // The lists the admin menu is built from. Kept apart from the tab components, so the admin page
-// can draw its menu without loading every tab's code (app/admin/AdminClient.tsx loads each tab
+// can draw its menu without loading every tab's code (components/admin/LegacyScreen.tsx loads each tab
 // only when it is opened).
 import { Activity, Download, LayoutDashboard, Lock, Monitor, Users } from "lucide-react";
 import { PROGRAMS } from "@/lib/products/programs";

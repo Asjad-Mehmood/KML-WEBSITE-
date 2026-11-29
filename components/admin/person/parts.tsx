@@ -1,6 +1,6 @@
 "use client";
 
-// The pieces of Admin → a person (components/admin/SurveyorDetailModal.tsx): its data types, names,
+// The pieces of Admin → a person (app/admin/people/[id], components/admin/person/tabs): its data types, names,
 // time and place helpers, and the small table, search and switch parts.
 import React from "react";
 import { Search, Star } from "lucide-react";
@@ -110,13 +110,6 @@ export interface Person {
 
 export type Tab = "overview" | "files" | "points" | "work" | "activity" | "downloads" | "toolkit" | "feedback" | "account";
 
-export interface SurveyorDetailModalProps {
-  userId: string | null;
-  isOpen: boolean;
-  onClose: () => void;
-  onUserUpdated?: () => void;
-  onToast: (msg: string, type?: "success" | "error") => void;
-}
 
 export const APP_NAMES: Record<string, string> = {
   "excel-to-kml": "Excel to KML",

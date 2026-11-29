@@ -4,7 +4,7 @@ import { activeSessions, controlOf } from "@/lib/auth/accountControls";
 import { DOWNLOAD_APPS } from "@/lib/admin/adminPeople";
 import { ADMIN_ACTIONS } from "@/lib/admin/adminLog";
 
-// Admin → a person's window (components/admin/SurveyorDetailModal.tsx): what isn't in the account
+// Admin → a person's pages (lib/admin/queries/person.ts): what isn't in the account
 // record itself. Every part is read on its own and a part that fails comes back empty, named in
 // `failed`, so one missing table never hides the rest of the person.
 

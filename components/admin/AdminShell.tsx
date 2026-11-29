@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, ChevronRight, LogOut, Menu, Moon, RefreshCw, Shield, Sun, X, type LucideIcon } from "lucide-react";
 import "@/app/admin/admin-theme.css";
+import { adminPath } from "@/lib/admin/routes";
+import { ADMIN_THEME_KEY } from "@/lib/admin/theme";
 
 export interface AdminSection {
   id: string;
@@ -14,7 +16,7 @@ export interface AdminSection {
   /** a number beside the menu item: a total, or something waiting (shown highlighted) */
   count?: number;
   attention?: boolean;
-  /** smaller items under it in the menu (Activity → each app); chosen as "<section id>:<sub id>" */
+  /** smaller items under it in the menu (Activity → each app); their address is adminPath("<section id>:<sub id>") */
   sub?: { id: string; label: string; count?: number }[];
 }
 
@@ -23,8 +25,8 @@ export interface AdminGroup {
   sections: AdminSection[];
 }
 
-// Light or dark, remembered on this device; the first time it follows the computer's setting
-const THEME_KEY = "kml.admin.theme";
+// Light or dark, remembered on this device (lib/admin/theme.ts)
+const THEME_KEY = ADMIN_THEME_KEY;
 function savedTheme(): "light" | "dark" {
   try {
     const v = localStorage.getItem(THEME_KEY);
@@ -63,7 +65,8 @@ export default function AdminShell({
 }: {
   groups: AdminGroup[];
   active: string;
-  onSelect: (id: string) => void;
+  /** a screen that switches its parts itself (the Toolkit beta admin); without it the items are links */
+  onSelect?: (id: string) => void;
   admin: { name?: string; email?: string } | null;
   onLogout: () => void;
   onRefresh: () => void;
@@ -83,13 +86,19 @@ export default function AdminShell({
     const t = setInterval(() => setNow(Date.now()), 15_000);
     return () => clearInterval(t);
   }, []);
-  // Only shown after the sign-in check (never server-rendered), so reading storage here is safe
-  const [theme, setTheme] = useState<"light" | "dark">(savedTheme);
+  // Drawn on the server, so the saved choice is read once in the browser (the layout's script has
+  // already set the page's colours before it showed, lib/admin/theme.ts)
+  const [theme, setTheme] = useState<"light" | "dark" | null>(null);
   useEffect(() => {
+    const t = setTimeout(() => setTheme(savedTheme()), 0);
+    return () => clearTimeout(t);
+  }, []);
+  useEffect(() => {
+    if (!theme) return;
     const root = document.documentElement;
     root.classList.toggle("admin-light", theme === "light");
-    return () => root.classList.remove("admin-light");
   }, [theme]);
+  useEffect(() => () => document.documentElement.classList.remove("admin-light"), []);
   const flipTheme = () => {
     const next = theme === "light" ? "dark" : "light";
     setTheme(next);
@@ -137,12 +146,16 @@ export default function AdminShell({
                       <ChevronRight className={`w-3 h-3 transition-transform ${showSub ? "rotate-90" : ""}`} aria-hidden />
                     </button>
                   )}
-                  <button
-                    onClick={() => {
-                      onSelect(s.id);
+                  <Link
+                    href={onSelect ? `#${s.id}` : adminPath(s.id)}
+                    onClick={(e) => {
+                      if (onSelect) {
+                        e.preventDefault();
+                        onSelect(s.id);
+                      }
                       setDrawer(false);
                     }}
-                    aria-current={on ? "page" : undefined}
+                    aria-current={on && !activeSub ? "page" : undefined}
                     className={`group w-full flex items-center gap-3 px-3 py-2 rounded-lg text-[13.5px] font-semibold transition-colors cursor-pointer ${
                       on ? "bg-blue-500/15 text-white" : "text-slate-400 hover:text-slate-100 hover:bg-[var(--adm-hover)]"
                     }`}
@@ -158,16 +171,20 @@ export default function AdminShell({
                         {s.count > 9999 ? `${Math.round(s.count / 1000)}k` : s.count.toLocaleString()}
                       </span>
                     )}
-                  </button>
+                  </Link>
                   {showSub && (
                     <ul className="mt-0.5 mb-1 ml-[22px] pl-3 border-l border-[var(--adm-line)] space-y-0.5">
                       {s.sub!.map((x) => {
                         const subOn = on && activeSub === x.id;
                         return (
                           <li key={x.id}>
-                            <button
-                              onClick={() => {
-                                onSelect(`${s.id}:${x.id}`);
+                            <Link
+                              href={onSelect ? `#${s.id}` : adminPath(`${s.id}:${x.id}`)}
+                              onClick={(e) => {
+                                if (onSelect) {
+                                  e.preventDefault();
+                                  onSelect(`${s.id}:${x.id}`);
+                                }
                                 setDrawer(false);
                               }}
                               aria-current={subOn ? "page" : undefined}
@@ -177,7 +194,7 @@ export default function AdminShell({
                             >
                               <span className="flex-1 text-left truncate">{x.label}</span>
                               {x.count !== undefined && x.count > 0 && <span className="text-[10.5px] font-bold tabular-nums text-slate-500">{x.count.toLocaleString()}</span>}
-                            </button>
+                            </Link>
                           </li>
                         );
                       })}
@@ -278,7 +295,7 @@ export default function AdminShell({
               onClick={onRefresh}
               disabled={refreshing}
               className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-2 rounded-lg bg-[var(--adm-hover)] hover:bg-[var(--adm-hover-strong)] border border-[var(--adm-line)] text-[13px] font-semibold text-slate-100 disabled:opacity-60 cursor-pointer"
-              title="Load everything again"
+              title="Load this page again"
             >
               <RefreshCw className={`w-4 h-4 ${refreshing ? "animate-spin" : ""}`} aria-hidden />
               <span className="hidden sm:inline">{refreshing ? "Refreshing…" : "Refresh"}</span>

@@ -1,7 +1,7 @@
 "use client";
 
 // Admin → Dashboard: the trends, the all-time numbers, and the latest accounts, activity and
-// downloads (app/admin/AdminClient.tsx loads its data and opens a person's window).
+// downloads (components/admin/LegacyScreen.tsx loads its data; a person opens in the quick view).
 import { Activity, Download, FileSpreadsheet, Layers, Server, Sparkles, Users } from "lucide-react";
 import AdminTrends from "@/components/admin/AdminTrends";
 import { actionLabel, adminActionTag } from "@/lib/admin/activityKinds";

@@ -1,6 +1,6 @@
 # Admin redesign: every page its own address, everything clickable
 
-*Plan, 29 Nov 2026. Status: proposed, not started.*
+*Plan, 29 Nov 2026. Status: phases 0 and 1 done (see section 8).*
 *Read this before working on `app/admin` or `components/admin`, and tick the progress list as phases land.*
 
 ## 1. Where it is today
@@ -227,8 +227,8 @@ Each phase ships on its own and leaves the admin working. Phases 1 to 7 can be d
 
 ## 8. Progress
 
-- [ ] Phase 0: foundations, routes for every tab, redirects from `#tab`
-- [ ] Phase 1: People
+- [x] Phase 0: foundations, routes for every tab, redirects from `#tab`
+- [x] Phase 1: People
 - [ ] Phase 2: Apps, PCs, Toolkit
 - [ ] Phase 3: Releases, broadcasts, reviews
 - [ ] Phase 4: Messages, email, log
@@ -236,3 +236,20 @@ Each phase ships on its own and leaves the admin working. Phases 1 to 7 can be d
 - [ ] Phase 6: Dashboard and Needs attention
 - [ ] Phase 7: Settings, payments, system
 - [ ] Phase 8: Clean-up
+
+### Notes from the phases done
+
+**Phase 0** (where things are):
+- `lib/admin/routes.ts`: the address of every screen, the old `#tab` → new address map, `personPath`. Tested in `tests/adminRoutes.test.ts`.
+- `lib/admin/session.ts`: `requireAdmin()` for pages and the layout, `adminForAction()` for Server Actions.
+- `app/admin/layout.tsx` checks the admin and draws `components/admin/AdminFrame.tsx` (menu with links, search, toasts, the person quick view, Refresh = reload the open page). The menu is `components/admin/nav.ts`.
+- `app/admin/[[...path]]/page.tsx` shows every screen not yet rebuilt through `components/admin/LegacyScreen.tsx`, at its new address. A rebuilt area adds its own folder (`app/admin/people`), which takes over its addresses.
+- Light / dark: `lib/admin/theme.ts`; the script that sets it before the page shows is in the root layout's `<head>`.
+- Shared parts so far (`components/admin/ui`): `RouteTabs`, `StatCard`, `Pager`, `CopyButton`, `EntityLink` (`PersonLink`). Still to come as the phases need them: `DataTable`, `FilterBar` (People has its own for now), `ConfirmDialog`, toast with undo, hover card on links.
+
+**Phase 1** (People):
+- `/admin/people`: the list read on the server (`lib/admin/adminPeople.ts`), filters, sort and page in the address (`lib/admin/queries/peopleFilter.ts`, tested), numbers that filter the list, tick rows for block / unblock / sign out / export / delete, export of the filtered list, "Add a person".
+- `/admin/people/[id]` and one page per part: `files`, `points`, `jobs`, `activity`, `downloads`, `devices` (Toolkit PCs), `feedback` (reviews and messages), `account` (profile, email confirmation, release emails, controls, admin changes). Read on the server by `lib/admin/queries/person.ts`, which `GET /api/admin/users/[id]` uses too. The parts are `components/admin/person/tabs/*`.
+- Changes are Server Actions in `lib/admin/actions/people.ts` (save, add, delete, clear activity, delete a file or a calculation), each logged. Block, sign out, reset email and email confirmation still go through their API routes from `AccountControls` / `EmailConfirmPanel`; they move to actions with phase 7.
+- Quick view: a click on a person anywhere opens `PersonPeek` and the address becomes theirs (pushState, not an intercepting route, so a person's own sub-pages are never caught by it); Back or Esc closes it, a reload opens the full page.
+- `SurveyorDetailModal` and `AdminSurveyors` are gone. The screens not yet rebuilt open a person with the quick view (buttons for now; they become `PersonLink` as each is rebuilt).
