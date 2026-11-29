@@ -220,7 +220,14 @@ export default function AdminMail({
       setButtonLabel("");
       setButtonUrl("");
       setPicked([]);
-      void loadList();
+      await loadList();
+      // open the new email's list right away, so you see who it is going to (and how it goes)
+      const id: string | undefined = j.mail?.id;
+      if (id) {
+        setJustSent(id);
+        void loadPeople(id);
+        window.setTimeout(() => document.getElementById(`mail-${id}`)?.scrollIntoView({ behavior: "smooth", block: "start" }), 150);
+      }
     } catch (e) {
       toast.current((e as Error).message, "error");
     } finally {
@@ -231,6 +238,7 @@ export default function AdminMail({
   // ---------------------------------------------------------------- sent
   const [mails, setMails] = useState<MailRow[]>([]);
   const [loading, setLoading] = useState(true);
+  const [justSent, setJustSent] = useState("");
   const loadList = useCallback(async () => {
     try {
       const r = await adminFetch("/api/admin/mail");
@@ -271,6 +279,27 @@ export default function AdminMail({
       setListing(false);
     }
   };
+  // read one sent email's list; quiet = a refresh while it sends (no spinner, errors ignored)
+  const loadPeople = useCallback(
+    async (id: string, quiet = false) => {
+      if (!quiet) setSentPeople((x) => ({ ...x, [id]: "loading" }));
+      try {
+        const r = await adminFetch(`/api/admin/mail?id=${encodeURIComponent(id)}&people=1`);
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(j.error || "The list couldn't be read.");
+        setSentPeople((x) => (quiet && !x[id] ? x : { ...x, [id]: j.people }));
+      } catch (e) {
+        if (quiet) return;
+        setSentPeople((x) => {
+          const next = { ...x };
+          delete next[id];
+          return next;
+        });
+        toast.current((e as Error).message, "error");
+      }
+    },
+    [adminFetch],
+  );
   const toggleSent = async (id: string) => {
     if (sentPeople[id]) {
       setSentPeople((x) => {
@@ -280,21 +309,15 @@ export default function AdminMail({
       });
       return;
     }
-    setSentPeople((x) => ({ ...x, [id]: "loading" }));
-    try {
-      const r = await adminFetch(`/api/admin/mail?id=${encodeURIComponent(id)}&people=1`);
-      const j = await r.json().catch(() => ({}));
-      if (!r.ok) throw new Error(j.error || "The list couldn't be read.");
-      setSentPeople((x) => ({ ...x, [id]: j.people }));
-    } catch (e) {
-      setSentPeople((x) => {
-        const next = { ...x };
-        delete next[id];
-        return next;
-      });
-      toast.current((e as Error).message, "error");
-    }
+    await loadPeople(id);
   };
+  // an open list of an email that is still going out follows it too
+  const openSending = mails.filter((m) => m.status === "sending" && Array.isArray(sentPeople[m.id])).map((m) => m.id).join(",");
+  useEffect(() => {
+    if (!openSending) return;
+    const t = window.setInterval(() => openSending.split(",").forEach((id) => void loadPeople(id, true)), 4000);
+    return () => window.clearInterval(t);
+  }, [openSending, loadPeople]);
 
   const canSend = subject.trim() && body.trim() && !needsPick && reach && reach.count > 0;
 
@@ -566,7 +589,7 @@ export default function AdminMail({
           {mails.map((m) => {
             const pct = m.total ? Math.round(((m.sent + m.failed) / m.total) * 100) : 0;
             return (
-              <li key={m.id} className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4">
+              <li key={m.id} id={`mail-${m.id}`} className={`scroll-mt-24 rounded-2xl border bg-slate-900/60 p-4 ${m.id === justSent ? "border-blue-500" : "border-slate-800"}`}>
                 <div className="flex flex-wrap items-center gap-2 text-xs">
                   <span
                     className={`rounded-full px-2 py-0.5 font-bold ${
@@ -579,6 +602,7 @@ export default function AdminMail({
                   <span className="ml-auto text-slate-500">{new Date(m.createdAt).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })}</span>
                 </div>
                 <p className="mt-2 text-sm font-semibold text-white">{m.subject}</p>
+                {m.id === justSent && <p className="mt-1 text-xs text-blue-300">Just sent: the list below shows everyone it goes to, and updates as it sends.</p>}
                 <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-slate-800">
                   <div className={`h-full ${m.status === "paused" ? "bg-amber-500" : "bg-blue-500"} transition-all`} style={{ width: `${pct}%` }} />
                 </div>
