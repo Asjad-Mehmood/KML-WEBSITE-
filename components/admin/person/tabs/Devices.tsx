@@ -3,6 +3,8 @@
 // Admin → a person → Devices: the PCs where they use the Survey Toolkit, and what it did lately (app/admin/people/[id]/[[...tab]]/page.tsx).
 import { Monitor } from "lucide-react";
 import { APP_NAMES, Empty, Head, Table, ago, card, fmtDate, fmtDateTime, td, th, type Person } from "@/components/admin/person/parts";
+import Link from "next/link";
+import { pcPath } from "@/lib/admin/routes";
 
 export default function PersonDevices({ data }: { data: Person }) {
   return (
@@ -16,7 +18,9 @@ export default function PersonDevices({ data }: { data: Person }) {
             <div key={pc.id} className={`${card} p-4`}>
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
-                  <p className="text-sm font-bold text-white truncate">{pc.name || "A PC"}</p>
+                  <Link href={pcPath(pc.id)} className="block text-sm font-bold text-white truncate hover:text-blue-400">
+                    {pc.name || "A PC"}
+                  </Link>
                   <p className="text-[11px] text-slate-400">{pc.windows || "Windows"}</p>
                 </div>
                 <span className="px-2 py-0.5 rounded bg-teal-500/10 border border-teal-500/25 text-teal-300 text-[10.5px] font-bold whitespace-nowrap">

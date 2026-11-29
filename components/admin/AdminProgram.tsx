@@ -7,6 +7,7 @@
 // downloads it, where the download comes from, and GitHub's newest release with an Import button.
 import { useState, type ReactNode } from "react";
 import { AlertTriangle, CheckCircle2, Download, ExternalLink, Info, Loader2, Monitor, RefreshCw, UploadCloud, Wrench } from "lucide-react";
+import { appPath } from "@/lib/admin/routes";
 import AppTab, { BarRow, Delta, Empty, Panel, Stat, ago, type AppOverviewData } from "@/components/admin/AppTab";
 import { ROADPRO_FILES, ROADPRO_RELEASE } from "@/lib/products/roadpro";
 
@@ -185,10 +186,11 @@ export default function AdminProgram({
                       ? `of ${t.allPcs.toLocaleString()} PCs with the Toolkit (${Math.round((t.withIt / t.allPcs) * 100)}%)`
                       : "No PCs with the Toolkit yet"
                 }
+                href={appPath(app, "pcs")}
               />
-              <Stat icon={CheckCircle2} label="On the latest" value={t.withIt ? `${t.current.toLocaleString()} of ${t.withIt.toLocaleString()}` : "—"} tone={t.behind ? "text-amber-300" : "text-white"} sub={t.behind ? `${t.behind.toLocaleString()} on an older version` : "Every PC is up to date"} />
+              <Stat icon={CheckCircle2} label="On the latest" value={t.withIt ? `${t.current.toLocaleString()} of ${t.withIt.toLocaleString()}` : "—"} tone={t.behind ? "text-amber-300" : "text-white"} sub={t.behind ? `${t.behind.toLocaleString()} on an older version` : "Every PC is up to date"} href={`${appPath(app, "pcs")}${t.behind ? "?status=behind" : ""}`} />
               <Stat icon={RefreshCw} label={`Installed or updated, ${word}`} value={(ev.installed.cur + ev.updated.cur).toLocaleString()} sub={`${ev.installed.cur.toLocaleString()} installed · ${ev.updated.cur.toLocaleString()} updated · ${ev.uninstalled.cur.toLocaleString()} removed`} />
-              <Stat icon={Wrench} label={self ? `Its own failures, ${word}` : `Toolkit failures, ${word}`} value={ev.failed.cur.toLocaleString()} tone={ev.failed.cur ? "text-red-300" : "text-white"} sub={<Delta p={ev.failed} bad />} />
+              <Stat icon={Wrench} label={self ? `Its own failures, ${word}` : `Toolkit failures, ${word}`} value={ev.failed.cur.toLocaleString()} tone={ev.failed.cur ? "text-red-300" : "text-white"} sub={<Delta p={ev.failed} bad />} href={`/admin/activity?app=${app}`} />
             </div>
             <div className="grid lg:grid-cols-2 gap-4">
               <Panel

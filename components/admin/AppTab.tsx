@@ -12,18 +12,17 @@ import {
   ArrowDownRight,
   ArrowUpRight,
   Download,
-  ExternalLink,
   FolderOpen,
-  GitBranch,
   Loader2,
-  Megaphone,
   Minus,
   Monitor,
   RefreshCw,
   Users,
   type LucideIcon,
 } from "lucide-react";
+import Link from "next/link";
 import { actionName } from "@/components/admin/AdminActivity";
+import { appPath } from "@/lib/admin/routes";
 
 type Fetcher = (url: string, options?: RequestInit) => Promise<Response>;
 interface Pair {
@@ -91,15 +90,23 @@ export function Delta({ p, bad = false }: { p: Pair; bad?: boolean }) {
   );
 }
 
-export function Stat({ icon: Icon, label, value, sub, tone = "text-white" }: { icon: LucideIcon; label: string; value: string; sub?: ReactNode; tone?: string }) {
-  return (
-    <div className={`${card} p-4 min-w-0`}>
+export function Stat({ icon: Icon, label, value, sub, tone = "text-white", href }: { icon: LucideIcon; label: string; value: string; sub?: ReactNode; tone?: string; href?: string }) {
+  const inner = (
+    <>
       <p className="flex items-start gap-1.5 text-[11px] leading-tight font-bold uppercase tracking-wider text-slate-500">
         <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden /> <span className="min-w-0 break-words">{label}</span>
       </p>
       <p className={`mt-1 text-2xl font-extrabold tabular-nums ${tone}`}>{value}</p>
       {sub && <div className="mt-0.5 text-[11.5px] text-slate-400">{sub}</div>}
-    </div>
+    </>
+  );
+  // the whole card opens the list behind the number
+  return href ? (
+    <Link href={href} className={`${card} p-4 min-w-0 block hover:border-slate-600`}>
+      {inner}
+    </Link>
+  ) : (
+    <div className={`${card} p-4 min-w-0`}>{inner}</div>
   );
 }
 
@@ -141,8 +148,6 @@ function VersionBadge({ status }: { status: Status }) {
   return null;
 }
 
-const linkBtn =
-  "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--adm-hover)] hover:bg-[var(--adm-hover-strong)] border border-[var(--adm-line)] text-xs font-semibold text-slate-200 cursor-pointer";
 
 export default function AppTab({
   app,
@@ -235,46 +240,17 @@ export default function AppTab({
 
   return (
     <div className="space-y-4">
-      {/* the app, its version and where to go from here */}
-      <div className={`${card} p-4 sm:p-5`}>
-        <div className="flex flex-col lg:flex-row lg:items-center gap-3 justify-between">
-          <div className="min-w-0">
-            <h2 className="text-lg font-extrabold text-white flex flex-wrap items-center gap-2">
-              {data.app.name}
-              {data.app.latest && <span className="px-2 py-0.5 rounded-lg bg-blue-500/15 text-blue-300 text-xs font-bold">v{data.app.latest} latest</span>}
-            </h2>
-            {intro && <p className="text-[13px] text-slate-400">{intro}</p>}
-            {data.releases[0] && (
-              <p className="text-xs text-slate-500">
-                Last release: v{data.releases[0].version}, {new Date(data.releases[0].releasedAt).toLocaleDateString([], { dateStyle: "medium" })}
-              </p>
-            )}
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <button onClick={() => onShow(`activities:${data.app.id}`)} className={linkBtn}>
-              <Activity className="w-3.5 h-3.5" /> Activity
-            </button>
-            {data.kept && (
-              <button onClick={() => onShow(`files:${data.app.id}`)} className={linkBtn}>
-                <FolderOpen className="w-3.5 h-3.5" /> Files
-              </button>
-            )}
-            <button onClick={() => onShow(`releases:${data.app.id}`)} className={linkBtn}>
-              <Megaphone className="w-3.5 h-3.5" /> Releases
-            </button>
-            {data.app.href && (
-              <a href={data.app.href} target="_blank" rel="noopener noreferrer" className={linkBtn}>
-                <ExternalLink className="w-3.5 h-3.5" /> Its page
-              </a>
-            )}
-            {data.app.github && (
-              <a href={`https://github.com/${data.app.github}/releases`} target="_blank" rel="noopener noreferrer" className={linkBtn}>
-                <GitBranch className="w-3.5 h-3.5" /> GitHub
-              </a>
-            )}
-          </div>
-        </div>
-      </div>
+      {/* what it is and its last release (its name, newest version and links are in the page header) */}
+      {(intro || data.releases[0]) && (
+        <p className="text-[13px] text-slate-400">
+          {intro}
+          {data.releases[0] && (
+            <span className="text-slate-500">
+              {intro ? " " : ""}Last release: v{data.releases[0].version}, {new Date(data.releases[0].releasedAt).toLocaleDateString([], { dateStyle: "medium" })}.
+            </span>
+          )}
+        </p>
+      )}
 
       {/* the period */}
       <div className="flex flex-wrap items-center gap-2">
@@ -309,15 +285,16 @@ export default function AppTab({
 
       {/* the numbers */}
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
-        <Stat icon={Download} label="Downloads" value={t.downloads.cur.toLocaleString()} sub={<Delta p={t.downloads} />} />
-        <Stat icon={Users} label="People active" value={t.people.cur.toLocaleString()} sub={<Delta p={t.people} />} />
-        <Stat icon={Activity} label="Things done" value={t.events.cur.toLocaleString()} sub={<Delta p={t.events} />} />
-        <Stat icon={AlertTriangle} label="Problems" value={t.errors.cur.toLocaleString()} tone={t.errors.cur ? "text-red-300" : "text-white"} sub={<Delta p={t.errors} bad />} />
+        <Stat icon={Download} label="Downloads" value={t.downloads.cur.toLocaleString()} sub={<Delta p={t.downloads} />} href={`/admin/downloads?app=${data.app.id}`} />
+        <Stat icon={Users} label="People active" value={t.people.cur.toLocaleString()} sub={<Delta p={t.people} />} href={appPath(data.app.id, "people")} />
+        <Stat icon={Activity} label="Things done" value={t.events.cur.toLocaleString()} sub={<Delta p={t.events} />} href={`/admin/activity?app=${data.app.id}`} />
+        <Stat icon={AlertTriangle} label="Problems" value={t.errors.cur.toLocaleString()} tone={t.errors.cur ? "text-red-300" : "text-white"} sub={<Delta p={t.errors} bad />} href={`/admin/activity?app=${data.app.id}`} />
         <Stat
           icon={FolderOpen}
           label="Kept in accounts"
           value={data.kept ? keptTotal.toLocaleString() : "—"}
           sub={data.kept ? `${fmtBytes(data.kept.bytes)} · ${data.kept.people.toLocaleString()} people` : "This app keeps nothing in accounts"}
+          href={data.kept ? `/admin/files?app=${data.app.id}` : undefined}
         />
       </div>
 
@@ -385,7 +362,14 @@ export default function AppTab({
         </Panel>
 
         {/* versions */}
-        <Panel title="Versions">
+        <Panel
+          title="Versions"
+          action={
+            <Link href={appPath(data.app.id, "versions")} className="text-xs font-semibold text-blue-400 hover:underline">
+              Every version
+            </Link>
+          }
+        >
           {installed.length || data.toolkit.pcs.length || data.downloadVersions.length ? (
             <div className="pb-2">
               {installed.length > 0 && (
@@ -414,7 +398,17 @@ export default function AppTab({
                   <p className="px-5 pt-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-500">On Survey Toolkit PCs</p>
                   <ul>
                     {data.toolkit.pcs.map((v) => (
-                      <BarRow key={`tk-${v.version}`} label={v.version ? `v${v.version}` : "Version unknown"} value={v.count} max={maxVersion} color="bg-cyan-400" right={<VersionBadge status={v.status} />} />
+                      <BarRow
+                        key={`tk-${v.version}`}
+                        label={
+                          v.version ? (
+                            <Link href={`${appPath(data.app.id, "pcs")}?version=${encodeURIComponent(v.version)}`} className="hover:underline">
+                              v{v.version}
+                            </Link>
+                          ) : (
+                            "Version unknown"
+                          )
+                        } value={v.count} max={maxVersion} color="bg-cyan-400" right={<VersionBadge status={v.status} />} />
                     ))}
                   </ul>
                 </>

@@ -7,6 +7,7 @@ import { LaterNotices, PageNotices, SignInWindow } from "@/components/SiteOverla
 import { DEFAULT_TITLE, FACEBOOK_DOMAIN_VERIFICATION, FACEBOOK_PAGE_ID, OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/content/site";
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import Script from "next/script";
 import { ADMIN_THEME_SCRIPT } from "@/lib/admin/theme";
 
 const geistSans = Geist({
@@ -107,7 +108,7 @@ export default function RootLayout({
         <script src="/toolkit-selects.js" defer />
 
         {/* Admin's light mode, set before an admin page shows so it never flashes dark (lib/admin/theme.ts) */}
-        <script dangerouslySetInnerHTML={{ __html: `if(location.pathname.indexOf("/admin")===0){${ADMIN_THEME_SCRIPT}}` }} />
+        <Script id="admin-theme" strategy="beforeInteractive">{`if(location.pathname.indexOf("/admin")===0){${ADMIN_THEME_SCRIPT}}`}</Script>
       </head>
       <body className="min-h-screen bg-white text-[#1d1d1f] selection:bg-[#0071e3]/20 selection:text-[#0071e3]">
         <AuthProvider>

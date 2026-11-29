@@ -22,20 +22,13 @@ const AdminReviews = dynamic(() => import("@/components/admin/AdminReviews"));
 const AdminReleases = dynamic(() => import("@/components/admin/AdminReleases"));
 const SettingsPanel = dynamic(() => import("@/components/admin/SettingsPanel"));
 const AdminPoints = dynamic(() => import("@/components/admin/AdminPoints"));
-const AdminTraverse = dynamic(() => import("@/components/admin/AdminTraverse"));
-const AdminSlope = dynamic(() => import("@/components/admin/AdminSlope"));
 const AdminToolkit = dynamic(() => import("@/components/admin/AdminToolkit"));
-const AdminExcelToKml = dynamic(() => import("@/components/admin/AdminExcelToKml"));
-const AdminProgram = dynamic(() => import("@/components/admin/AdminProgram"));
 const AdminLog = dynamic(() => import("@/components/admin/AdminLog"));
 const AdminUsage = dynamic(() => import("@/components/admin/AdminUsage"));
 const AdminPayments = dynamic(() => import("@/components/admin/AdminPayments"));
 const AdminActivity = dynamic(() => import("@/components/admin/AdminActivity"));
 const AdminFiles = dynamic(() => import("@/components/admin/AdminFiles"));
 const FileViewer = dynamic(() => import("@/components/FileViewer"));
-const AppSettings = dynamic(() => import("@/components/admin/AppTab").then((m) => m.AppSettings));
-
-const PROGRAM_OF: Partial<Record<AdminSectionId, "roadpro" | "auto-draft" | "folder-manager">> = { roadpro: "roadpro", autodraft: "auto-draft", pfm: "folder-manager" };
 
 /** The dashboard's data: only for the dashboard (it moves to the server in phase 6) */
 function useOverviewData(on: boolean, reload: number) {
@@ -128,50 +121,9 @@ export default function LegacyScreen({ section, part }: { section: AdminSectionI
         return <AdminFiles key={part} app={part} onCounts={(c) => setCounts({ filesByApp: c })} {...common} onView={setViewing} onApp={(id) => show(`files:${id}`)} onOpenUser={openAccount} />;
       case "conversions":
         return <AdminPoints {...common} />;
-      case "traverse":
-        return <AdminTraverse {...common} onShow={show} onOpenAccount={openAccount} />;
-      case "slope":
-        return <AdminSlope {...common} onShow={show} onOpenAccount={openAccount} />;
-      case "excel":
-        return <AdminExcelToKml {...common} onShow={show} onOpenAccount={openAccount} />;
-      case "roadpro":
-      case "autodraft":
-      case "pfm":
-        return <AdminProgram key={section} app={PROGRAM_OF[section]!} {...common} onShow={show} onOpenAccount={openAccount} />;
       case "toolkit":
-        return part ? (
-          <AdminToolkit {...common} embedded part={part as ToolkitSection} onPart={(s) => show(`toolkit:${s}`)} />
-        ) : (
-          <AdminProgram
-            app="toolkit"
-            {...common}
-            onShow={show}
-            onOpenAccount={openAccount}
-            extra={
-              <div className="grid lg:grid-cols-2 gap-4">
-                <AppSettings
-                  {...common}
-                  onShow={show}
-                  fields={[
-                    {
-                      key: "toolkitPublic",
-                      kind: "switch",
-                      label: "Open to everyone",
-                      on: "Everyone with an account can download and use the Survey Toolkit.",
-                      off: "Only the testers in Access (below) can download and use it.",
-                    },
-                  ]}
-                />
-              </div>
-            }
-            footer={() => (
-              <section className="pt-4 border-t border-[var(--adm-line)] space-y-3">
-                <h2 className="text-lg font-extrabold text-white">In detail</h2>
-                <AdminToolkit {...common} embedded part="overview" onPart={(s) => show(`toolkit:${s}`)} />
-              </section>
-            )}
-          />
-        );
+        // its overview and PCs are pages of their own (app/admin/apps/toolkit); the other parts are here
+        return <AdminToolkit {...common} embedded part={(part || "accounts") as ToolkitSection} onPart={(s) => show(`toolkit:${s}`)} />;
       case "log":
         return <AdminLog {...common} />;
       case "releases":

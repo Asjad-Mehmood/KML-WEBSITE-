@@ -2,7 +2,8 @@
 
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { Calculator, ChevronDown, ChevronRight, Eye, FileJson, FileSpreadsheet, Loader2, Ruler, RefreshCw, Search, Trash2, TrendingDown, TrendingUp } from "lucide-react";
-import AppTab, { AppSettings, BarRow, Empty, Panel, Stat, ago, type SettingField } from "@/components/admin/AppTab";
+import { SLOPE_FIELDS } from "@/components/admin/apps/fields";
+import AppTab, { AppSettings, BarRow, Empty, Panel, Stat, ago } from "@/components/admin/AppTab";
 
 interface Person {
   userId: string;
@@ -442,16 +443,6 @@ interface SlopeExtras {
   projects: { project: string; count: number; people: number; last: string }[];
 }
 
-const SLOPE_FIELDS: SettingField[] = [
-  {
-    key: "slopeKeepJobs",
-    kind: "switch",
-    label: "Keep calculations in accounts",
-    on: "Calculations made in the Windows program and the web app are kept in the account, on every device.",
-    off: "Nothing new is kept in accounts; calculations stay on each device. Kept ones stay.",
-  },
-  { key: "slopeMaxJobs", kind: "number", label: "Calculations per account", hint: "1 to 5000. Accounts over it keep theirs but can't add new ones.", min: 1, max: 5000 },
-];
 
 const km = (m: number) => (m >= 1000 ? `${(m / 1000).toLocaleString(undefined, { maximumFractionDigits: 1 })} km` : `${Math.round(m).toLocaleString()} m`);
 

@@ -14,7 +14,7 @@ test("a part of a section keeps its address", () => {
     ["releases:roadpro", "/admin/releases?app=roadpro"],
     ["activities:auto-draft", "/admin/activity?app=auto-draft"],
     ["settings:security", "/admin/settings/security"],
-    ["toolkit:pcs", "/admin/toolkit/pcs"],
+    ["toolkit:accounts", "/admin/toolkit/accounts"],
   ];
   for (const [id, path] of cases) {
     assert.equal(adminPath(id), path);
@@ -38,6 +38,12 @@ test("a person's pages belong to People; unknown addresses are none", () => {
   assert.deepEqual(adminScreen("/admin/"), { section: "overview", part: "" });
   assert.equal(adminScreen("/admin/nowhere"), null);
   assert.equal(adminScreen("/admin/usage/more"), null);
+  assert.deepEqual(adminScreen("/admin/apps/roadpro/pcs"), { section: "roadpro", part: "" });
+  assert.deepEqual(adminScreen("/admin/apps/toolkit/pcs"), { section: "toolkit", part: "" });
+  assert.deepEqual(adminScreen("/admin/apps"), { section: "apps", part: "" });
+  assert.deepEqual(adminScreen("/admin/pcs/abc"), { section: "pcs", part: "" });
   assert.equal(adminScreen("/admin/settings/a/b"), null);
   assert.equal(adminPath("nothing"), "/admin");
+  assert.equal(adminPath("toolkit"), "/admin/apps/toolkit");
+  assert.equal(adminPath("toolkit:pcs"), "/admin/apps/toolkit/pcs");
 });

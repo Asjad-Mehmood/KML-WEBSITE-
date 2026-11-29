@@ -1,6 +1,6 @@
 # Admin redesign: every page its own address, everything clickable
 
-*Plan, 29 Nov 2026. Status: phases 0 and 1 done (see section 8).*
+*Plan, 29 Nov 2026. Status: phases 0, 1 and 2 done (see section 8).*
 *Read this before working on `app/admin` or `components/admin`, and tick the progress list as phases land.*
 
 ## 1. Where it is today
@@ -229,7 +229,7 @@ Each phase ships on its own and leaves the admin working. Phases 1 to 7 can be d
 
 - [x] Phase 0: foundations, routes for every tab, redirects from `#tab`
 - [x] Phase 1: People
-- [ ] Phase 2: Apps, PCs, Toolkit
+- [x] Phase 2: Apps, PCs, Toolkit
 - [ ] Phase 3: Releases, broadcasts, reviews
 - [ ] Phase 4: Messages, email, log
 - [ ] Phase 5: Activity, downloads, files, points, usage
@@ -253,3 +253,16 @@ Each phase ships on its own and leaves the admin working. Phases 1 to 7 can be d
 - Changes are Server Actions in `lib/admin/actions/people.ts` (save, add, delete, clear activity, delete a file or a calculation), each logged. Block, sign out, reset email and email confirmation still go through their API routes from `AccountControls` / `EmailConfirmPanel`; they move to actions with phase 7.
 - Quick view: a click on a person anywhere opens `PersonPeek` and the address becomes theirs (pushState, not an intercepting route, so a person's own sub-pages are never caught by it); Back or Esc closes it, a reload opens the full page.
 - `SurveyorDetailModal` and `AdminSurveyors` are gone. The screens not yet rebuilt open a person with the quick view (buttons for now; they become `PersonLink` as each is rebuilt).
+
+**Phase 2** (Apps, PCs, Toolkit):
+- `/admin/apps`: every program at a glance (`appsAtAGlance` in `lib/admin/queries/apps.ts`), 30 days against the 30 before; each number opens its list.
+- `/admin/apps/[app]` with `app/admin/apps/[app]/layout.tsx` (name, newest version, links, tabs) over:
+  - the overview (`components/admin/apps/AppOverviewScreen.tsx`: the app's existing screens, still loading in the browser; their numbers now link to the pages below);
+  - `people`: who has it and which version, the ones behind first (`versionsInUse`), filters in the address, "Email the ones behind";
+  - `pcs`: the Toolkit PCs with it and its version on each;
+  - `versions`: every version with its people, PCs, downloads and release;
+  - `settings`: the app's own switches (`components/admin/apps/fields.ts`), for the apps that have them.
+- `/admin/pcs` and `/admin/pcs/[id]`: every PC; one PC with its person, every program against its newest version, the person's other PCs and the Toolkit's whole history on it; "Forget this PC" (Server Action, logged).
+- The Survey Toolkit is an app too (`/admin/apps/toolkit`); `/admin/toolkit` and `/admin/toolkit/pcs` send there. Its accounts, activity, downloads and access parts stay at `/admin/toolkit/[part]` until phase 5.
+- Shared parts added: `FilterBar` (search and drop-downs in the address), `StatusBadge`.
+- Still to rebuild later: the app-specific panels inside the overviews (Traverse jobs, Slope calculations, Excel grids) load in the browser as before.

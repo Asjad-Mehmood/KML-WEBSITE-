@@ -3,6 +3,8 @@
 // and reviews) and from the open screen (per-app counts it has loaded).
 import {
   Activity,
+  Boxes,
+  Monitor,
   BarChart3,
   Compass,
   CreditCard,
@@ -111,6 +113,7 @@ export function adminGroups(c: AdminCounts, screen: AdminScreen | null): AdminGr
     {
       label: "Apps",
       sections: [
+        { id: "apps", label: "All apps", icon: LayoutGrid, text: "Every program at a glance: downloads, people, problems and PCs, against the month before" },
         { id: "excel", label: "Excel to KML", icon: FileSpreadsheet, text: "Everything about Excel to KML: downloads, people, versions, points, grids, problems and its settings" },
         { id: "traverse", label: "Traverse & Level", icon: Compass, text: "Everything about Traverse & Level: downloads, people, versions, jobs and results, sharing, problems, its settings and every job", count: c.traverseJobs },
         { id: "slope", label: "Slope Calculator", icon: TrendingUp, text: "Everything about Slope Calculator: downloads, people, versions, calculations, projects, problems, its settings and every calculation", count: c.slopeJobs },
@@ -120,12 +123,13 @@ export function adminGroups(c: AdminCounts, screen: AdminScreen | null): AdminGr
         {
           id: "toolkit",
           label: "Survey Toolkit",
-          icon: LayoutGrid,
+          icon: Boxes,
           text: toolkitPart
             ? `Survey Toolkit: ${TOOLKIT_SECTIONS.find((x) => x.id === toolkitPart)?.label ?? toolkitPart}`
             : "Everything about the Survey Toolkit: downloads, people, every PC and its version, installs, updates and failures, GitHub and who may use it",
-          sub: TOOLKIT_SECTIONS.map((x) => ({ id: x.id, label: x.label })),
+          sub: TOOLKIT_SECTIONS.filter((x) => x.id !== "overview" && x.id !== "pcs").map((x) => ({ id: x.id, label: x.label })),
         },
+        { id: "pcs", label: "PCs", icon: Monitor, text: "Every PC with the Survey Toolkit: whose it is, the programs on it and their versions, and what the Toolkit did" },
       ],
     },
     {
