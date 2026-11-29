@@ -35,7 +35,7 @@ function Label({ name, version, platform, badge }: { name: string; version: stri
     <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px]">
       <span className="font-bold text-[#0071e3] uppercase tracking-wider text-[12px]">{name}</span>
       <span className="px-2 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-[11.5px] font-bold text-slate-700">{version}</span>
-      {badge && <span className="px-1.5 py-0.5 rounded-full bg-amber-500 text-white text-[10px] font-bold uppercase tracking-wider">{badge}</span>}
+      {badge && <span className="px-1.5 py-0.5 rounded-full bg-amber-700 text-white text-[10px] font-bold uppercase tracking-wider">{badge}</span>}
       <span className="text-slate-500">{platform}</span>
     </p>
   );

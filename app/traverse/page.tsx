@@ -136,7 +136,7 @@ export default function TraversePage() {
             <div className="flex items-center gap-3">
               <Image src="/traverse/logo.webp" alt="" width={448} height={448} priority className="w-12 h-12 rounded-xl border border-amber-300/60" />
               <p className="inline-flex items-center gap-2 rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-[12px] font-bold text-amber-800">
-                <span className="px-1.5 py-0.5 rounded-full bg-amber-500 text-white text-[10px] uppercase tracking-wider whitespace-nowrap">{comingSoon ? "Coming soon" : "New"}</span>
+                <span className="px-1.5 py-0.5 rounded-full bg-amber-700 text-white text-[10px] uppercase tracking-wider whitespace-nowrap">{comingSoon ? "Coming soon" : "New"}</span>
                 Web app and Windows · version {TRAVERSE_VERSION}
               </p>
             </div>
