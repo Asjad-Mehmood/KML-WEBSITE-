@@ -1,4 +1,4 @@
-import nodemailer from "nodemailer";
+import { mailAccounts, openMailSender } from "@/lib/mail/accounts";
 
 // SMTP settings come from environment variables only — never hard-code credentials.
 //   SMTP_HOST   e.g. smtp.gmail.com
@@ -13,8 +13,9 @@ import nodemailer from "nodemailer";
 // users, send from your own domain through an email service (Brevo, Resend, Amazon SES...)
 // with SPF, DKIM and DMARC set up in the domain's DNS; only these variables change.
 
+// Up to three sending accounts and their daily limits: lib/mail/accounts.ts
 export function isMailConfigured(): boolean {
-  return Boolean(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS);
+  return mailAccounts().length > 0;
 }
 
 export const mailFrom = () => process.env.MAIL_FROM || process.env.SMTP_USER || "";
@@ -47,23 +48,12 @@ export interface MailMessage {
   list?: { unsubscribe?: string | { url: string; comment: string } };
 }
 
-/**
- * A connection to the SMTP server. pool: true keeps one connection open for many messages
- * (release broadcasts); close it when the batch is done.
- */
-export function mailTransport(pool = false) {
-  if (!isMailConfigured()) throw new Error("Email is not configured (set SMTP_HOST, SMTP_USER, SMTP_PASS).");
-  const port = Number(process.env.SMTP_PORT || 587);
-  return nodemailer.createTransport({
-    host: process.env.SMTP_HOST,
-    port,
-    secure: port === 465,
-    auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
-    ...(pool ? { pool: true, maxConnections: 1, maxMessages: 200 } : {}),
-  });
-}
-
+/** One email now (a code, a reset, a notice): through the first account with room today */
 export async function sendMail(opts: MailMessage) {
-  const transport = mailTransport();
-  await transport.sendMail({ from: mailFrom(), replyTo: mailReplyTo(), ...opts });
+  const sender = await openMailSender("important");
+  try {
+    await sender.send(opts);
+  } finally {
+    sender.close();
+  }
 }

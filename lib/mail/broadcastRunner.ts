@@ -3,8 +3,9 @@
 // own, until the broadcast is done or paused. So it carries on when the browser is closed. The
 // page only watches the counts; opening it (or the nightly job) restarts a run that stopped.
 import crypto from "crypto";
-import { stalledBroadcasts } from "@/lib/products/releases";
-import { stalledMails } from "@/lib/mail/customMail";
+import { resumeLimitPausedBroadcasts, stalledBroadcasts } from "@/lib/products/releases";
+import { resumeLimitPausedMails, stalledMails } from "@/lib/mail/customMail";
+import { mailAccounts, mailReserve, mailUsageToday } from "@/lib/mail/accounts";
 
 const key = () => process.env.AUTH_SECRET || process.env.DATABASE_URL || "excel-to-kml";
 
@@ -50,8 +51,21 @@ export async function kickMail(origin: string, id: string): Promise<void> {
 
 /** Restart every broadcast and admin email whose run stopped (a step that died, a deploy in between) */
 export async function kickStalled(origin: string): Promise<number> {
+  // a new UTC day: what paused at the daily limit carries on, if an account has room again
+  if (await bulkRoomToday()) {
+    await resumeLimitPausedMails().catch((e) => console.error("[mail] resume after the limit", e));
+    await resumeLimitPausedBroadcasts().catch((e) => console.error("[broadcast] resume after the limit", e));
+  }
   const ids = await stalledBroadcasts().catch(() => [] as string[]);
   const mails = await stalledMails().catch(() => [] as string[]);
   await Promise.all([...ids.map((id) => kickBroadcast(origin, id)), ...mails.map((id) => kickMail(origin, id))]);
   return ids.length + mails.length;
+}
+
+/** Some account may still send emails to many people today */
+async function bulkRoomToday(): Promise<boolean> {
+  if (!mailAccounts().length) return false;
+  const { accounts } = await mailUsageToday();
+  const reserve = mailReserve();
+  return accounts.some((a) => !a.limited && (a.limit == null || a.sent < a.limit - reserve));
 }

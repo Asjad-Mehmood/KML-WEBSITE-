@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { mailUsageToday } from "@/lib/mail/accounts";
 import { getAdminSession } from "@/lib/auth/adminAuth";
 import { logAdmin } from "@/lib/admin/adminLog";
 import { kickMail } from "@/lib/mail/broadcastRunner";
@@ -59,7 +60,7 @@ export async function GET(req: NextRequest) {
     }
     // a run that stopped (a deploy in between) carries on when the page is opened
     for (const s of await stalledMails().catch(() => [])) await kickMail(req.nextUrl.origin, s);
-    return NextResponse.json({ mails: await listMails() });
+    return NextResponse.json({ mails: await listMails(), usage: await mailUsageToday().catch(() => null) });
   } catch (e) {
     console.error("[admin mail] list", e);
     return NextResponse.json({ error: "Couldn't read the emails." }, { status: 500 });
