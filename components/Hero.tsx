@@ -233,7 +233,7 @@ export default function Hero({ versionTag, fileSizeText, onDownloadClick, stats 
                 <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px]">
                   <span className="font-bold text-slate-900">{tab.name}</span>
                   <span className="font-semibold text-[#0071e3]">{tab.version}</span>
-                  {tab.badge && <span className="px-1.5 py-0.5 rounded-full bg-amber-500 text-white text-[10px] font-bold uppercase tracking-wider">{tab.badge}</span>}
+                  {tab.badge && <span className="px-1.5 py-0.5 rounded-full bg-amber-700 text-white text-[10px] font-bold uppercase tracking-wider">{tab.badge}</span>}
                   <span className="text-slate-400">·</span>
                   <span className="text-slate-500">{tab.platform}</span>
                 </p>

@@ -48,7 +48,7 @@ const heroChip = (p: Product) => (
             }`}
           >
             {badgeLabel(p) && (
-              <span className="px-1.5 py-px rounded-full bg-amber-500 text-white text-[9.5px] font-bold uppercase tracking-wider whitespace-nowrap">
+              <span className="px-1.5 py-px rounded-full bg-amber-700 text-white text-[9.5px] font-bold uppercase tracking-wider whitespace-nowrap">
                 {p.comingSoon ? "Soon" : badgeLabel(p)}
               </span>
             )}
