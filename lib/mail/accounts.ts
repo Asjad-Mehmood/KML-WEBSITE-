@@ -1,8 +1,9 @@
-// Every email goes out through one of up to three sending accounts (SMTP), with a count per day.
+// Every email goes out through one of up to six sending accounts (SMTP), with a count per day.
 //
 //   Account A: SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, MAIL_FROM, SMTP_DAILY_LIMIT
 //   Account B: SMTP2_HOST, SMTP2_PORT, SMTP2_USER, SMTP2_PASS, SMTP2_FROM, SMTP2_DAILY_LIMIT (optional)
-//   Account C: SMTP3_... (optional)
+//   Accounts C, D, E, F: SMTP3_..., SMTP4_..., SMTP5_..., SMTP6_... (optional), the same names
+//   They are used in that order; a missing number is skipped (B, then D works).
 //   MAIL_RESERVE  emails per account kept for sign-in codes, password resets and confirmations
 //                 (default 30): emails to many people stop that many short of the limit
 //
@@ -31,13 +32,15 @@ const num = (v: string | undefined): number | null => {
   return (v || "").trim() && Number.isFinite(n) && n > 0 ? Math.floor(n) : null;
 };
 
+/** The most sending accounts: A (SMTP_...) to F (SMTP6_...) */
+export const MAX_MAIL_ACCOUNTS = 6;
+const ACCOUNT_VARS: [key: string, prefix: string, fromVar: string][] = Array.from({ length: MAX_MAIL_ACCOUNTS }, (_, i) =>
+  i === 0 ? ["A", "SMTP", "MAIL_FROM"] : [String.fromCharCode(65 + i), `SMTP${i + 1}`, `SMTP${i + 1}_FROM`]
+);
+
 export function mailAccounts(): MailAccount[] {
   const out: MailAccount[] = [];
-  for (const [key, p, fromVar] of [
-    ["A", "SMTP", "MAIL_FROM"],
-    ["B", "SMTP2", "SMTP2_FROM"],
-    ["C", "SMTP3", "SMTP3_FROM"],
-  ] as const) {
+  for (const [key, p, fromVar] of ACCOUNT_VARS) {
     const host = (process.env[`${p}_HOST`] || "").trim();
     const user = (process.env[`${p}_USER`] || "").trim();
     const pass = process.env[`${p}_PASS`] || "";
