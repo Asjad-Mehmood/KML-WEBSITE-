@@ -101,10 +101,9 @@ export default function Footer({ versionTag, releaseNotesUrl, onDownloadClick }:
               </li>
             ))}
             <li>
-              <a href={releaseNotesUrl} target="_blank" rel="noopener noreferrer" className={linkCls}>
+              <Link href={releaseNotesUrl} className={linkCls}>
                 Release notes ({versionTag})
-                <ArrowUpRight className="inline w-3 h-3 ml-0.5 text-slate-400" aria-hidden />
-              </a>
+              </Link>
             </li>
           </FooterNav>
 
@@ -131,7 +130,7 @@ export default function Footer({ versionTag, releaseNotesUrl, onDownloadClick }:
               ["/contact?topic=problem", "Report a problem"],
               ["/dashboard", "Your dashboard"],
               ["/about", "About"],
-              ["https://github.com/Asjad-Mehmood/kml-convertor/releases", "Releases on GitHub"],
+              ["/whats-new", "What's new"],
             ].map(([href, label]) => (
               <li key={href}>
                 <FooterLink href={href} label={label} />

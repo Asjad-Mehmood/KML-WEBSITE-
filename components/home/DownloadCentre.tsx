@@ -90,7 +90,7 @@ export default function DownloadCentre({
             </p>
           </div>
           <p className="flex items-center gap-2 text-[13px] text-slate-500">
-            <ShieldCheck className="w-4 h-4 text-emerald-600" aria-hidden /> Official files from this site and our GitHub releases
+            <ShieldCheck className="w-4 h-4 text-emerald-600" aria-hidden /> Official files from SurveyX Digital
           </p>
         </div>
 
@@ -180,7 +180,7 @@ export default function DownloadCentre({
               <p className="font-bold">&ldquo;Windows protected your PC&rdquo; when you open it?</p>
               <p className="mt-1 text-amber-900/90">
                 That is normal for new programs that aren&apos;t signed with a paid certificate yet. Press <b>More info</b>, then <b>Run anyway</b>. Each
-                file comes from our official GitHub releases, with its SHA-256 published on the{" "}
+                file is our official release, with its SHA-256 published on the{" "}
                 <Link href="/download" className="font-semibold underline">download page</Link> to check it.
               </p>
             </div>

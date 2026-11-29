@@ -26,7 +26,7 @@ export default function FaqPage() {
       <Footer
         versionTag={LATEST_VERSION}
         downloadUrl={`${GITHUB_REPO_URL}/releases/latest`}
-        releaseNotesUrl={`${GITHUB_REPO_URL}/releases/latest`}
+        releaseNotesUrl="/whats-new/excel-to-kml"
         onDownloadClick={handleDownload}
       />
     </div>

@@ -350,7 +350,7 @@ BLDG-C2,228663.388,392422.144,11.15,STRUCTURE,Building Column Corner B
 
                 <div className="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl pl-3 pr-1.5 py-1.5 mb-2">
                   <code className="flex-1 min-w-0 text-[11px] font-mono text-slate-700 truncate select-all">
-                    {sha256Hash || "Listed with the release on GitHub"}
+                    {sha256Hash || "Listed on the download page"}
                   </code>
                   <button
                     onClick={() => handleCopy("hash")}
@@ -506,8 +506,6 @@ BLDG-C2,228663.388,392422.144,11.15,STRUCTURE,Building Column Corner B
           {offered !== false && (
           <a
             href={releaseNotesUrl}
-            target="_blank"
-            rel="noopener noreferrer"
             className="group p-6 rounded-2xl bg-white border border-slate-200/90 shadow-xs hover:border-slate-300 hover:shadow-[0_8px_24px_-12px_rgba(15,23,42,0.18)] transition-all flex items-start gap-4"
           >
             <div className="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
@@ -516,12 +514,9 @@ BLDG-C2,228663.388,392422.144,11.15,STRUCTURE,Building Column Corner B
             <div className="flex-1 min-w-0">
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mb-1">
                 <h4 className="font-bold text-slate-900 text-[15px]">Release notes &amp; updates</h4>
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-600 bg-slate-100 px-1.5 py-0.5 rounded">
-                  GitHub
-                </span>
               </div>
               <p className="text-[13px] text-slate-600 leading-relaxed">
-                What changed in each version, and earlier installers.
+                What changed in each version.
               </p>
             </div>
             <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-slate-700 group-hover:translate-x-0.5 transition-all shrink-0 mt-1" />

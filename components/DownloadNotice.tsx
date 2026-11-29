@@ -211,7 +211,7 @@ export default function DownloadNotice() {
           <div className="flex gap-3 text-[13.5px] text-slate-600">
             <ShieldCheck className="w-5 h-5 shrink-0 text-emerald-600" aria-hidden />
             <p>
-              <strong className="text-slate-800">Why it&apos;s safe:</strong> every installer comes from our own GitHub releases, built from our own code, and
+              <strong className="text-slate-800">Why it&apos;s safe:</strong> every installer is our own official release, built from our own code, and
               nothing else is bundled with it. Once the program is installed, Windows stops asking.
             </p>
           </div>

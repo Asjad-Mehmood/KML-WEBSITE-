@@ -26,7 +26,7 @@ const FALLBACK: LatestRelease = {
   versionTag: LATEST_VERSION,
   downloadUrl: `${GITHUB_REPO_URL}/releases/latest/download/${INSTALLER}`,
   fileName: INSTALLER,
-  releaseNotesUrl: `${GITHUB_REPO_URL}/releases/latest`,
+  releaseNotesUrl: "/whats-new/excel-to-kml",
   fileSizeText: "3.5 MB",
   bytesText: "3.5 MB",
   releaseDateText: "Latest release",
@@ -86,7 +86,6 @@ export function useLatestRelease(): LatestRelease {
         setR((x) => ({
           ...x,
           versionTag: data.tag_name || data.name || x.versionTag,
-          releaseNotesUrl: data.html_url || x.releaseNotesUrl,
           releaseDateText: data.published_at
             ? `Released ${new Date(data.published_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}`
             : x.releaseDateText,

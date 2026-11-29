@@ -28,7 +28,7 @@ export default function LegalShell({ title, updated, children }: { title: string
       <Footer
         versionTag={LATEST_VERSION}
         downloadUrl={`${GITHUB_REPO_URL}/releases/latest`}
-        releaseNotesUrl={`${GITHUB_REPO_URL}/releases/latest`}
+        releaseNotesUrl="/whats-new/excel-to-kml"
         onDownloadClick={toDownload}
       />
     </div>

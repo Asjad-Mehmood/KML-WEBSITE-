@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Loader2 } from "lucide-react";
-import { GITHUB_REPO_URL } from "@/lib/content/site";
 import Notes from "@/components/ReleaseNotes";
 
 type Release = { id: number; tag_name: string; name: string | null; body: string | null; html_url: string; published_at: string; draft: boolean; prerelease: boolean };
@@ -27,11 +26,7 @@ export default function ReleaseList() {
   if (failed) {
     return (
       <p className="mt-10 text-[15px] text-slate-600">
-        The release notes couldn&apos;t be loaded just now.{" "}
-        <a href={`${GITHUB_REPO_URL}/releases`} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#0071e3] hover:underline">
-          Read them on GitHub
-        </a>
-        .
+        The release notes couldn&apos;t be loaded just now. Please try again in a few minutes.
       </p>
     );
   }

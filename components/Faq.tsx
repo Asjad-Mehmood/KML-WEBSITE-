@@ -189,19 +189,17 @@ export default function Faq({ headingLevel = "h2", short = false }: { headingLev
               </SubHeading>
             </div>
             <p className="text-[13px] text-slate-600 leading-relaxed mb-5">
-              Working with an unusual local site datum or encountering an AutoCAD coordinate mismatch? Our community can help.
+              Working with an unusual local site datum or encountering an AutoCAD coordinate mismatch? Write to us and we will help.
             </p>
 
             <div className="space-y-2">
               <a
-                href="https://github.com/Asjad-Mehmood/kml-convertor/issues"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/contact"
                 className="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-[13px] font-semibold text-white transition-colors group"
               >
                 <span className="flex items-center gap-2">
                   <ExternalLink className="w-4 h-4 text-slate-300" />
-                  Ask on GitHub
+                  Ask us
                 </span>
                 <ArrowRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition-transform" />
               </a>
