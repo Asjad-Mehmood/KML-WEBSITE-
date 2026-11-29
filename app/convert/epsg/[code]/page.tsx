@@ -6,6 +6,7 @@ import PageShell from "../../../../components/PageShell";
 import GridConverter from "../../../../components/GridConverter";
 import GridSearch from "../../../../components/GridSearch";
 import { GRID_PAGES } from "@/lib/geo/gridPages";
+import { isIndexedSystem } from "@/lib/geo/indexedSystems";
 import { BIG_COUNTRY, codeLabel, countryBySlug, countryRegions, regionOf, systemByCode, toRow } from "@/lib/geo/epsgCatalog";
 import { epsgDescription, epsgLead, epsgNotes, gridSearchTitle, hasWestSouthAxes } from "@/lib/geo/epsgPageText";
 import { areaBox, gridParameterRows } from "@/lib/geo/gridParams";
@@ -42,6 +43,8 @@ export async function generateMetadata({ params }: { params: Promise<{ code: str
     description,
     alternates: { canonical: path },
     openGraph: openGraphFor(path, share, description),
+    // only the systems people search for are indexed; the rest are still reachable and followed
+    ...(isIndexedSystem(s) ? {} : { robots: { index: false, follow: true } }),
   };
 }
 
