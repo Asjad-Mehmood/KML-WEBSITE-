@@ -1,5 +1,5 @@
 // The shapes of what the admin pages get from the admin APIs, shared by the pages, their
-// components (SurveyorDetailModal, AppTab) and lib/db.ts. Types only, so any page may import them.
+// components (the person pages, AppTab) and lib/db.ts. Types only, so any page may import them.
 
 /** An account, as the admin lists show it */
 export interface UserItem {

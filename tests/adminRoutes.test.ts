@@ -1,0 +1,43 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { SECTION_IDS, adminPath, adminScreen, pathFromHash, personPath } from "@/lib/admin/routes";
+
+test("every menu section has an address that leads back to it", () => {
+  for (const s of SECTION_IDS) {
+    const url = new URL(adminPath(s), "https://x");
+    assert.deepEqual(adminScreen(url.pathname, url.searchParams), { section: s, part: "" }, s);
+  }
+});
+
+test("a part of a section keeps its address", () => {
+  const cases: [string, string][] = [
+    ["releases:roadpro", "/admin/releases?app=roadpro"],
+    ["activities:auto-draft", "/admin/activity?app=auto-draft"],
+    ["settings:security", "/admin/settings/security"],
+    ["toolkit:pcs", "/admin/toolkit/pcs"],
+  ];
+  for (const [id, path] of cases) {
+    assert.equal(adminPath(id), path);
+    const url = new URL(path, "https://x");
+    const [section, part] = id.split(":");
+    assert.deepEqual(adminScreen(url.pathname, url.searchParams), { section, part });
+  }
+});
+
+test("old #tab links find their new address", () => {
+  assert.equal(pathFromHash("#mail"), "/admin/email");
+  assert.equal(pathFromHash("#roadpro"), "/admin/apps/roadpro");
+  assert.equal(pathFromHash("#users"), "/admin/people");
+  assert.equal(pathFromHash("#nothing"), null);
+  assert.equal(pathFromHash(""), null);
+});
+
+test("a person's pages belong to People; unknown addresses are none", () => {
+  assert.equal(personPath("u1", "files"), "/admin/people/u1/files");
+  assert.deepEqual(adminScreen("/admin/people/u1/files"), { section: "users", part: "" });
+  assert.deepEqual(adminScreen("/admin/"), { section: "overview", part: "" });
+  assert.equal(adminScreen("/admin/nowhere"), null);
+  assert.equal(adminScreen("/admin/usage/more"), null);
+  assert.equal(adminScreen("/admin/settings/a/b"), null);
+  assert.equal(adminPath("nothing"), "/admin");
+});

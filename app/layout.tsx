@@ -7,6 +7,7 @@ import { LaterNotices, PageNotices, SignInWindow } from "@/components/SiteOverla
 import { DEFAULT_TITLE, FACEBOOK_DOMAIN_VERIFICATION, FACEBOOK_PAGE_ID, OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/content/site";
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { ADMIN_THEME_SCRIPT } from "@/lib/admin/theme";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -89,6 +90,8 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} antialiased scroll-smooth`}
+      // Admin's light mode is set on <html> before the page shows (the script in <head>)
+      suppressHydrationWarning
     >
       <head>
         <link rel="preconnect" href="https://api.github.com" />
@@ -102,6 +105,9 @@ export default function RootLayout({
         {/* Drop-down lists that open inside the Survey Toolkit's window; does nothing in a browser.
             Deferred: it runs once the page is read, without holding up the first paint. */}
         <script src="/toolkit-selects.js" defer />
+
+        {/* Admin's light mode, set before an admin page shows so it never flashes dark (lib/admin/theme.ts) */}
+        <script dangerouslySetInnerHTML={{ __html: `if(location.pathname.indexOf("/admin")===0){${ADMIN_THEME_SCRIPT}}` }} />
       </head>
       <body className="min-h-screen bg-white text-[#1d1d1f] selection:bg-[#0071e3]/20 selection:text-[#0071e3]">
         <AuthProvider>
