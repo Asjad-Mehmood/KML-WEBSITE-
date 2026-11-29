@@ -236,7 +236,7 @@ export default function RoadProPage() {
 
         {/* Demo videos: the 3.7 tour, then the real recording in Civil 3D */}
         <section id="demo" aria-labelledby="demo-h" className="scroll-mt-28 mt-20">
-          <SectionHead id="demo-h" eyebrow="Demo" title={`RoadPro ${ROADPRO_VERSION}: a tour of every feature`} text="In under two minutes: Quick Road, the finished road, sharp corners, junctions, roundabouts, signs, cross sections, the road profile, superelevation, spiral curves, the Civil 3D link, the Excel report and RoadPro Hub." Icon={PlayCircle} />
+          <SectionHead id="demo-h" eyebrow="Demo" title={`RoadPro ${ROADPRO_VERSION}: a tour of every feature`} text="In two minutes, with narration: Quick Road, the finished road, sharp corners, junctions, roundabouts, signs, cross sections, the road profile, superelevation, spiral curves, the Civil 3D link, the Excel report and RoadPro Hub." Icon={PlayCircle} />
           <div className="mt-6 rounded-2xl overflow-hidden border border-slate-200 bg-slate-900 shadow-[0_16px_40px_rgba(15,23,42,0.18)]">
             <video
               controls
@@ -244,13 +244,13 @@ export default function RoadProPage() {
               playsInline
               poster={ROADPRO_FILES.tourVideo.poster}
               className="w-full h-auto aspect-video bg-black"
-              aria-label={`RoadPro ${ROADPRO_VERSION} tour of every feature (no sound)`}
+              aria-label={`RoadPro ${ROADPRO_VERSION} tour of every feature, with narration`}
             >
               <source src={ROADPRO_FILES.tourVideo.href} type="video/mp4" />
               Your browser can&apos;t play this video. <a href={ROADPRO_FILES.tourVideo.href}>Download it</a> instead.
             </video>
           </div>
-          <p className="mt-2 text-[12.5px] text-slate-500">No sound. Tip: switch to full screen to read the drawings.</p>
+          <p className="mt-2 text-[12.5px] text-slate-500">With narration and music. Tip: switch to full screen to read the drawings.</p>
 
           {/* The real screen recording */}
           <div className="mt-10 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] gap-6 items-center">
