@@ -651,3 +651,15 @@ model UserEmailStatus {
 
   @@map("user_email_status")
 }
+
+// Emails sent per sending account and UTC day (lib/mail/accounts.ts creates and fills it)
+model MailUsage {
+  day       String
+  account   String
+  sent      Int       @default(0)
+  limitedAt DateTime?
+  lastError String?
+
+  @@id([day, account])
+  @@map("mail_usage")
+}

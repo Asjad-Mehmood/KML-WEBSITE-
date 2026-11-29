@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/db/prisma";
 import { ensureVerifyTables } from "@/lib/auth/emailVerify";
-import { mailFrom, mailGapMs, mailReplyTo, mailTransport, isMailConfigured, sendsFromFreeMailbox } from "@/lib/mail/mailer";
+import { mailFrom, mailGapMs, sendMail, isMailConfigured, sendsFromFreeMailbox } from "@/lib/mail/mailer";
+import { LIMIT_PAUSE, openMailSender } from "@/lib/mail/accounts";
 import { introductionOf, releaseEmail, type ReleaseForEmail } from "@/lib/mail/releaseEmail";
 import { reviewRequestEmail } from "@/lib/mail/reviewEmail";
 import { PRODUCTS } from "@/lib/products/products";
@@ -553,8 +554,7 @@ export async function sendTest(id: string, to: { name: string; email: string }) 
   const r = await prisma.productRelease.findUnique({ where: { id } });
   if (!r) throw new Error("That release no longer exists.");
   const m = releaseEmail(await forEmailOf(r), to);
-  const t = mailTransport();
-  await t.sendMail({ from: mailFrom(), replyTo: mailReplyTo(), to: to.email, subject: `[Test] ${m.subject}`, text: m.text, html: m.html, list: m.list, headers: m.headers });
+  await sendMail({ to: to.email, subject: `[Test] ${m.subject}`, text: m.text, html: m.html, list: m.list, headers: m.headers });
 }
 
 // ---------- broadcasts ----------
@@ -678,7 +678,7 @@ async function sendBatch(id: string, budgetMs: number, batch: number) {
   const started = Date.now();
   const release = await forEmailOf(b.release);
   const review = b.kind === "review" ? reviewAskFor(b.release.app) : null;
-  const transport = claimed.length ? mailTransport(true) : null;
+  const sender = claimed.length ? await openMailSender("bulk") : null;
   const gap = mailGapMs();
   let stopWith: string | null = null;
   try {
@@ -701,7 +701,7 @@ async function sendBatch(id: string, budgetMs: number, batch: number) {
       }
       const m = review ? reviewRequestEmail(review, { name: r.name, email: r.email }) : releaseEmail(release, { name: r.name, email: r.email });
       try {
-        await transport!.sendMail({ from: mailFrom(), replyTo: mailReplyTo(), to: r.email, subject: m.subject, text: m.text, html: m.html, list: m.list, headers: m.headers });
+        await sender!.send({ to: r.email, subject: m.subject, text: m.text, html: m.html, list: m.list, headers: m.headers });
         await prisma.releaseRecipient.update({ where: { id: r.id }, data: { status: "sent", sentAt: new Date(), error: null } });
       } catch (err) {
         const msg = (err as Error)?.message?.slice(0, 300) || "Sending failed";
@@ -714,11 +714,18 @@ async function sendBatch(id: string, budgetMs: number, batch: number) {
       }
     }
   } finally {
-    transport?.close();
+    sender?.close();
   }
 
   if (stopWith) await prisma.releaseBroadcast.update({ where: { id }, data: { status: "paused", lastError: stopWith } });
   return { broadcast: await refreshCounts(id), claimed: claimed.length };
+}
+
+/** Broadcasts paused because every account was full carry on (the nightly job, after midnight UTC) */
+export async function resumeLimitPausedBroadcasts(): Promise<number> {
+  await ensureReleaseTables();
+  const r = await prisma.releaseBroadcast.updateMany({ where: { status: "paused", lastError: { startsWith: LIMIT_PAUSE } }, data: { status: "sending", lastError: null } });
+  return r.count;
 }
 
 export async function pauseBroadcast(id: string) {
@@ -814,8 +821,7 @@ export async function previewReviewRequest(appId: string, to: { name: string; em
 export async function sendReviewTest(appId: string, to: { name: string; email: string }) {
   if (!appById(appId)) throw new Error("Unknown program.");
   const m = reviewRequestEmail(reviewAskFor(appId), to);
-  const t = mailTransport();
-  await t.sendMail({ from: mailFrom(), replyTo: mailReplyTo(), to: to.email, subject: `[Test] ${m.subject}`, text: m.text, html: m.html, list: m.list, headers: m.headers });
+  await sendMail({ to: to.email, subject: `[Test] ${m.subject}`, text: m.text, html: m.html, list: m.list, headers: m.headers });
 }
 
 /**

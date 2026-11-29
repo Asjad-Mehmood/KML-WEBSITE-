@@ -12,7 +12,8 @@
 // "all" leave those out, as release emails do.
 import crypto from "crypto";
 import { prisma } from "@/lib/db/prisma";
-import { isMailConfigured, mailFrom, mailGapMs, mailReplyTo, mailTransport } from "@/lib/mail/mailer";
+import { isMailConfigured, mailGapMs, sendMail } from "@/lib/mail/mailer";
+import { LIMIT_PAUSE, openMailSender } from "@/lib/mail/accounts";
 import { letterEmail, type LetterBlock } from "@/lib/mail/letterEmail";
 import { absoluteLink, unsubscribeEndpoint, unsubscribePage } from "@/lib/mail/releaseEmail";
 import { NEVER_EMAIL, appById, ensureReleaseTables, recipientsSql } from "@/lib/products/releases";
@@ -353,7 +354,7 @@ export async function sendMailStep(id: string, budgetMs = 45_000, batch = 200): 
     batch
   );
   const started = Date.now();
-  const transport = claimed.length ? mailTransport(true) : null;
+  const sender = claimed.length ? await openMailSender("bulk") : null;
   const gap = mailGapMs();
   let stopWith: string | null = null;
   const setRow = (rid: string, status: string, error: string | null, sent = false) =>
@@ -380,7 +381,7 @@ export async function sendMailStep(id: string, budgetMs = 45_000, batch = 200): 
       }
       const e = customEmail(m, r);
       try {
-        await transport!.sendMail({ from: mailFrom(), replyTo: mailReplyTo(), to: r.email, subject: e.subject, text: e.text, html: e.html, list: e.list, headers: e.headers });
+        await sender!.send({ to: r.email, subject: e.subject, text: e.text, html: e.html, list: e.list, headers: e.headers });
         await setRow(r.id, "sent", null, true);
       } catch (err) {
         const msg = (err as Error)?.message?.slice(0, 300) || "Sending failed";
@@ -391,7 +392,7 @@ export async function sendMailStep(id: string, budgetMs = 45_000, batch = 200): 
       }
     }
   } finally {
-    transport?.close();
+    sender?.close();
   }
   if (stopWith) await prisma.$executeRawUnsafe(`UPDATE "custom_mails" SET "status" = 'paused', "lastError" = $2 WHERE "id" = $1`, id, stopWith);
   return { mail: await refresh(id), claimed: claimed.length };
@@ -412,6 +413,14 @@ export async function stalledMails(): Promise<string[]> {
 /** A test copy to the admin, as the first person would get it */
 export async function sendTestMail(d: MailDraft, to: { name: string; email: string }) {
   const e = customEmail(d, to);
-  const t = mailTransport();
-  await t.sendMail({ from: mailFrom(), replyTo: mailReplyTo(), to: to.email, subject: `[Test] ${e.subject}`, text: e.text, html: e.html, list: e.list, headers: e.headers });
+  await sendMail({ to: to.email, subject: `[Test] ${e.subject}`, text: e.text, html: e.html, list: e.list, headers: e.headers });
+}
+
+/** Emails paused because every account was full carry on (the nightly job, after midnight UTC) */
+export async function resumeLimitPausedMails(): Promise<number> {
+  await ensureMailTables();
+  return prisma.$executeRawUnsafe(
+    `UPDATE "custom_mails" SET "status" = 'sending', "lastError" = NULL WHERE "status" = 'paused' AND "lastError" LIKE $1`,
+    `${LIMIT_PAUSE}%`
+  );
 }
