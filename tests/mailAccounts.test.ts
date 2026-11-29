@@ -42,6 +42,12 @@ test("accounts come from the SMTP_, SMTP2_ and SMTP3_ variables", () => {
   assert.equal(a[1].from, "b@x.com");
 });
 
+test("accounts 3 to 6 work too, in order, and a missing number is skipped", () => {
+  setAccounts("4");
+  Object.assign(process.env, { SMTP4_HOST: "d.example", SMTP4_USER: "d@x.com", SMTP4_PASS: "p", SMTP6_HOST: "f.example", SMTP6_USER: "f@x.com", SMTP6_PASS: "p", SMTP6_DAILY_LIMIT: "100" });
+  assert.deepEqual(mailAccounts().map((x) => [x.key, x.host]), [["A", "a.example"], ["B", "b.example"], ["D", "d.example"], ["F", "f.example"]]);
+});
+
 test("emails to many people move to account B at A's limit, keeping the reserve", async () => {
   setAccounts("4");
   const s = await openMailSender("bulk");

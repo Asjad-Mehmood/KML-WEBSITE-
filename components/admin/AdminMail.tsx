@@ -618,6 +618,12 @@ export default function AdminMail({
               );
             })}
           </ul>
+          {usage.accounts.length > 1 && (
+            <p className="mt-3 text-xs text-slate-400">
+              Together: {usage.accounts.reduce((n, a) => n + a.sent, 0)}
+              {usage.accounts.every((a) => a.limit != null) ? ` of ${usage.accounts.reduce((n, a) => n + (a.limit ?? 0), 0)}` : ""} today. Up to 6 accounts (SMTP_ … SMTP6_).
+            </p>
+          )}
           {usage.accounts.length === 1 && (
             <p className="mt-3 text-xs text-slate-400">
               Only one sending account. Add a second one in Vercel (SMTP2_HOST, SMTP2_USER, SMTP2_PASS, SMTP2_FROM, SMTP2_DAILY_LIMIT) so emails keep going when this one is full.
