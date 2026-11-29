@@ -19,7 +19,7 @@ export const ROADPRO_SETUP_URL = `https://github.com/${ROADPRO_REPO}/releases/la
 export const ROADPRO_FILES = {
   setup: { href: ROADPRO_SETUP_URL, name: "RoadPro_Setup.exe", label: "RoadPro Setup", detail: "Installs RoadPro Hub and the AutoCAD plugin, and keeps them up to date. Windows, 8.6 MB" },
   plugin: { href: "/roadpro/RoadPro.zip", name: "RoadPro.zip", label: "Plugin only (zip)", detail: "RoadPro.lsp, the RP_PAVER hatch pattern and install notes, to load with APPLOAD. No automatic updates. 152 KB" },
-  guidePdf: { href: "/roadpro/RoadPro_User_Guide.pdf", name: "RoadPro_User_Guide.pdf", label: "User guide", detail: "PDF, 52 pages, 6.0 MB (version 3.6)" },
+  guidePdf: { href: "/roadpro/RoadPro_User_Guide.pdf", name: "RoadPro_User_Guide.pdf", label: "User guide", detail: "PDF, 56 pages, 10.5 MB (version 3.7)" },
   guide: { href: "/roadpro/RoadPro_User_Guide.pptx", name: "RoadPro_User_Guide.pptx", label: "User guide", detail: "PowerPoint of the 3.5 guide, 44 slides, 5.1 MB" },
   shortcuts: { href: "/roadpro/RoadPro_Shortcuts.xlsx", name: "RoadPro_Shortcuts.xlsx", label: "Shortcut keys", detail: "Excel sheet, 11 KB" },
   video: { href: "/roadpro/roadpro-demo.mp4", poster: "/roadpro/demo-cover.webp", duration: "PT2M58S" },
@@ -211,15 +211,16 @@ export const ROADPRO_STANDARDS_NOTE =
 // guide" on /roadpro (rendered from the PDF at 1280 × 720 into
 // ROADPRO_GUIDE_DIR/page-NN.webp; a new folder per version, so no cached
 // image of an older guide is shown)
-export const ROADPRO_GUIDE_PAGE_COUNT = 52;
-export const ROADPRO_GUIDE_DIR = "/roadpro/guide-v36";
+export const ROADPRO_GUIDE_PAGE_COUNT = 56;
+export const ROADPRO_GUIDE_DIR = "/roadpro/guide-v37";
 export const ROADPRO_GUIDE_PAGES: { page: number; title: string; text: string }[] = [
   { page: 1, title: "RoadPro user guide", text: "Every command and every setting, step by step from start to finish." },
-  { page: 2, title: "What's new in 3.6", text: "Every point of the error report fixed, plus 3-way and 4-way roundabouts." },
-  { page: 45, title: "Junction tie-in", text: "New: one clean mouth, with nothing running into the main road." },
-  { page: 46, title: "Roundabout on a road", text: "New: the road is cut at the ring and the side roads start at the fillets." },
-  { page: 47, title: "3-way and 4-way roundabouts", text: "New: the side road legs are drawn for you." },
-  { page: 49, title: "Move a centre line", text: "New: junctions and roundabouts follow the road." },
-  { page: 50, title: "Cross section to the corridor limit", text: "New: named dimensions and a level table." },
-  { page: 42, title: "Command reference", text: "Every shortcut on one page." },
+  { page: 2, title: "What's new in 3.7", text: "Levels, superelevation, spirals, the Civil 3D link and a simpler way to start." },
+  { page: 10, title: "The Quick Road dialog", text: "New: RDP opens a three-step dialog; Advanced settings has every option." },
+  { page: 44, title: "Road profile and levels", text: "New: PVIs, vertical curves, the ground line and a level band (RDPF)." },
+  { page: 46, title: "Superelevation on bends", text: "New: each bend's rate from its radius, with runoff, table and diagram (RDSE)." },
+  { page: 48, title: "Spiral transitions", text: "New: straight, spiral, arc, spiral, straight on every bend (RDSP)." },
+  { page: 50, title: "Civil 3D link", text: "New: alignments, profiles and surfaces in and out of Civil 3D (RDC3D)." },
+  { page: 16, title: "Sharp corners", text: "New: every strip and line meets exactly at a sharp corner." },
+  { page: 53, title: "Command reference", text: "Every shortcut on one page, the new ones marked." },
 ];
