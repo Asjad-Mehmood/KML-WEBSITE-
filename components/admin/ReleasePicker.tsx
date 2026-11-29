@@ -65,7 +65,7 @@ export default function ReleasePicker({
         onClick={(e) => e.stopPropagation()}
         className="w-full sm:max-w-lg max-h-[88vh] flex flex-col rounded-t-2xl sm:rounded-2xl border border-slate-700 bg-slate-900"
       >
-        <div className="flex items-center justify-between gap-3 border-b border-slate-800 px-4 py-3">
+        <div className="shrink-0 flex items-center justify-between gap-3 border-b border-slate-800 px-4 py-3">
           <div>
             <p className="text-sm font-bold text-white">New versions: which release?</p>
             <p className="text-xs text-slate-400">The email is filled from its notes in Admin → Releases.</p>
@@ -75,13 +75,14 @@ export default function ReleasePicker({
           </button>
         </div>
 
-        <div className="flex gap-2 overflow-x-auto border-b border-slate-800 px-4 py-3">
+        {/* program tabs: they wrap onto a second line instead of scrolling sideways, and never shrink */}
+        <div className="shrink-0 flex flex-wrap gap-2 border-b border-slate-800 px-4 py-3">
           {ordered.map((a) => (
             <button
               key={a.id}
               type="button"
               onClick={() => setApp(a.id)}
-              className={`shrink-0 rounded-full border px-3 py-1.5 text-xs font-semibold cursor-pointer ${
+              className={`whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-semibold cursor-pointer ${
                 a.id === shown ? "border-blue-500 bg-blue-600/20 text-white" : "border-slate-700 text-slate-300 hover:bg-slate-800"
               }`}
             >
@@ -90,7 +91,7 @@ export default function ReleasePicker({
           ))}
         </div>
 
-        <div className="flex-1 overflow-y-auto px-4 py-3 space-y-2">
+        <div className="min-h-0 flex-1 overflow-y-auto px-4 py-3 space-y-2">
           {busy === "load" && (
             <p className="flex items-center gap-2 text-sm text-slate-400">
               <Loader2 className="w-4 h-4 animate-spin" aria-hidden /> Reading the releases…
@@ -123,7 +124,7 @@ export default function ReleasePicker({
           ))}
         </div>
 
-        <div className="border-t border-slate-800 px-4 py-3">
+        <div className="shrink-0 border-t border-slate-800 px-4 py-3">
           <button
             type="button"
             disabled={!!busy || !shown}
