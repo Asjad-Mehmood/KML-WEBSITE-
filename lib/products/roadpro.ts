@@ -23,8 +23,8 @@ export const ROADPRO_FILES = {
   guide: { href: "/roadpro/RoadPro_User_Guide.pptx", name: "RoadPro_User_Guide.pptx", label: "User guide", detail: "PowerPoint of the 3.5 guide, 44 slides, 5.1 MB" },
   shortcuts: { href: "/roadpro/RoadPro_Shortcuts.xlsx", name: "RoadPro_Shortcuts.xlsx", label: "Shortcut keys", detail: "Excel sheet, 11 KB" },
   video: { href: "/roadpro/roadpro-demo.mp4", poster: "/roadpro/demo-cover.webp", duration: "PT2M58S" },
-  // a one-minute tour of the user manual, with sound
-  manualVideo: { href: "/roadpro/roadpro-manual-tour.mp4", poster: "/roadpro/manual-tour-cover.webp", duration: "PT1M" },
+  // the RoadPro 3.7 tour: every feature in just over two minutes (animated, with narration and music)
+  tourVideo: { href: "/roadpro/roadpro-37-tour.mp4", poster: "/roadpro/roadpro-37-tour-cover.webp", duration: "PT2M10S" },
 };
 
 export const ROADPRO_FEATURES: { title: string; text: string }[] = [

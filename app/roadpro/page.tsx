@@ -96,12 +96,12 @@ const structuredData = {
     },
     {
       "@type": "VideoObject",
-      name: `RoadPro ${ROADPRO_VERSION}: a tour of the user manual`,
-      description: "One centre line to a complete road: the RDP dialog, edge treatments, signs, road markings, cross sections, widening and junctions.",
-      thumbnailUrl: `${SITE_URL}${ROADPRO_FILES.manualVideo.poster}`,
-      contentUrl: `${SITE_URL}${ROADPRO_FILES.manualVideo.href}`,
-      uploadDate: "2026-10-23",
-      duration: ROADPRO_FILES.manualVideo.duration,
+      name: `RoadPro ${ROADPRO_VERSION}: a tour of every feature`,
+      description: "Quick Road, the finished road, sharp corners, widening and junctions, roundabouts, signs, cross sections, road profile, superelevation, spiral curves, the Civil 3D link, the Excel report and RoadPro Hub.",
+      thumbnailUrl: `${SITE_URL}${ROADPRO_FILES.tourVideo.poster}`,
+      contentUrl: `${SITE_URL}${ROADPRO_FILES.tourVideo.href}`,
+      uploadDate: ROADPRO_RELEASED,
+      duration: ROADPRO_FILES.tourVideo.duration,
     },
   ],
 };
@@ -234,31 +234,31 @@ export default function RoadProPage() {
           </div>
         </section>
 
-        {/* Demo video */}
+        {/* Demo videos: the 3.7 tour, then the real recording in Civil 3D */}
         <section id="demo" aria-labelledby="demo-h" className="scroll-mt-28 mt-20">
-          <SectionHead id="demo-h" eyebrow="Demo" title="Watch RoadPro build a road" text="Three minutes in AutoCAD Civil 3D: the dialog, the centre line, the finished road, the report and the Excel file, the sign legend and the cross section." Icon={PlayCircle} />
+          <SectionHead id="demo-h" eyebrow="Demo" title={`RoadPro ${ROADPRO_VERSION}: a tour of every feature`} text="In two minutes, with narration: Quick Road, the finished road, sharp corners, junctions, roundabouts, signs, cross sections, the road profile, superelevation, spiral curves, the Civil 3D link, the Excel report and RoadPro Hub." Icon={PlayCircle} />
           <div className="mt-6 rounded-2xl overflow-hidden border border-slate-200 bg-slate-900 shadow-[0_16px_40px_rgba(15,23,42,0.18)]">
             <video
               controls
               preload="none"
               playsInline
-              poster={ROADPRO_FILES.video.poster}
+              poster={ROADPRO_FILES.tourVideo.poster}
               className="w-full h-auto aspect-video bg-black"
-              aria-label="RoadPro demo video (no sound)"
+              aria-label={`RoadPro ${ROADPRO_VERSION} tour of every feature, with narration`}
             >
-              <source src={ROADPRO_FILES.video.href} type="video/mp4" />
-              Your browser can&apos;t play this video. <a href={ROADPRO_FILES.video.href}>Download it</a> instead.
+              <source src={ROADPRO_FILES.tourVideo.href} type="video/mp4" />
+              Your browser can&apos;t play this video. <a href={ROADPRO_FILES.tourVideo.href}>Download it</a> instead.
             </video>
           </div>
-          <p className="mt-2 text-[12.5px] text-slate-500">No sound. Tip: switch to full screen to read the drawing.</p>
+          <p className="mt-2 text-[12.5px] text-slate-500">With narration and music. Tip: switch to full screen to read the drawings.</p>
 
-          {/* One-minute tour of the user manual */}
+          {/* The real screen recording */}
           <div className="mt-10 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] gap-6 items-center">
             <div>
-              <h3 className="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900">A one-minute tour of the user manual</h3>
+              <h3 className="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900">Watch RoadPro build a road in Civil 3D</h3>
               <p className="mt-2 text-[14.5px] text-slate-600 leading-relaxed">
-                From one centre line to a complete road: the RDP dialog, edge treatments, signs, road markings, cross sections, widening and
-                junctions, page by page from the RoadPro {ROADPRO_VERSION} guide.
+                Three minutes recorded in AutoCAD Civil 3D: the dialog, the centre line, the finished road, the report and the Excel file, the
+                sign legend and the cross section.
               </p>
               <a href={ROADPRO_FILES.guidePdf.href} target="_blank" rel="noopener" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#0071e3] hover:underline">
                 <BookOpen className="w-4 h-4" aria-hidden /> Open the full guide (PDF)
@@ -269,12 +269,12 @@ export default function RoadProPage() {
                 controls
                 preload="none"
                 playsInline
-                poster={ROADPRO_FILES.manualVideo.poster}
-                className="w-full h-auto aspect-[7/4] bg-black"
-                aria-label={`RoadPro ${ROADPRO_VERSION} user manual tour`}
+                poster={ROADPRO_FILES.video.poster}
+                className="w-full h-auto aspect-video bg-black"
+                aria-label="RoadPro demo recorded in Civil 3D (no sound)"
               >
-                <source src={ROADPRO_FILES.manualVideo.href} type="video/mp4" />
-                Your browser can&apos;t play this video. <a href={ROADPRO_FILES.manualVideo.href}>Download it</a> instead.
+                <source src={ROADPRO_FILES.video.href} type="video/mp4" />
+                Your browser can&apos;t play this video. <a href={ROADPRO_FILES.video.href}>Download it</a> instead.
               </video>
             </div>
           </div>
