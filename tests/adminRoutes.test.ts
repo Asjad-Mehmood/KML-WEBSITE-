@@ -42,6 +42,10 @@ test("a person's pages belong to People; unknown addresses are none", () => {
   assert.deepEqual(adminScreen("/admin/apps/toolkit/pcs"), { section: "toolkit", part: "" });
   assert.deepEqual(adminScreen("/admin/apps"), { section: "apps", part: "" });
   assert.deepEqual(adminScreen("/admin/pcs/abc"), { section: "pcs", part: "" });
+  assert.deepEqual(adminScreen("/admin/releases/r1"), { section: "releases", part: "" });
+  assert.deepEqual(adminScreen("/admin/broadcasts/b1"), { section: "releases", part: "" });
+  assert.deepEqual(adminScreen("/admin/reviews/v1"), { section: "reviews", part: "" });
+  assert.equal(adminScreen("/admin/downloads/x"), null);
   assert.equal(adminScreen("/admin/settings/a/b"), null);
   assert.equal(adminPath("nothing"), "/admin");
   assert.equal(adminPath("toolkit"), "/admin/apps/toolkit");

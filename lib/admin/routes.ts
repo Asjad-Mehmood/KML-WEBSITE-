@@ -40,7 +40,7 @@ const PART_AS_QUERY = new Set<AdminSectionId>(["activities", "downloads", "files
 /** Sections whose part is the next path segment (/admin/settings/security, /admin/toolkit/pcs) */
 const PART_AS_PATH = new Set<AdminSectionId>(["settings", "toolkit"]);
 /** Sections with pages of their own under them (a person, an app's people, a PC) */
-const HAS_PAGES = new Set<AdminSectionId>(["users", "apps", "pcs", "excel", "traverse", "slope", "autodraft", "roadpro", "pfm"]);
+const HAS_PAGES = new Set<AdminSectionId>(["users", "apps", "pcs", "releases", "reviews", "excel", "traverse", "slope", "autodraft", "roadpro", "pfm"]);
 
 /** The programs with a page under /admin/apps/[app], and the menu section each one is */
 export const APP_SECTIONS: Record<string, AdminSectionId> = {
@@ -89,13 +89,15 @@ export function adminScreen(pathname: string, search: URLSearchParams | Record<s
   // a program's pages mark the program in the menu (the Toolkit's too: /admin/apps/toolkit/pcs)
   const app = /^\/admin\/apps\/([^/]+)/.exec(path)?.[1];
   if (app && APP_SECTIONS[app]) return { section: APP_SECTIONS[app], part: "" };
+  // an email run belongs to Releases
+  if (path.startsWith("/admin/broadcasts/")) return { section: "releases", part: "" };
   // longest first, so /admin/apps/traverse wins over a shorter address
   const sections = SECTION_IDS.filter((s) => s !== "overview").sort((a, b) => SECTION_PATHS[b].length - SECTION_PATHS[a].length);
   for (const section of sections) {
     const base = SECTION_PATHS[section];
     if (path !== base && !path.startsWith(`${base}/`)) continue;
     const rest = path.slice(base.length + 1);
-    if (PART_AS_QUERY.has(section)) return rest ? null : { section, part: get("app") };
+    if (PART_AS_QUERY.has(section)) return rest ? (HAS_PAGES.has(section) ? { section, part: "" } : null) : { section, part: get("app") };
     if (PART_AS_PATH.has(section)) return rest.includes("/") ? null : { section, part: decodeURIComponent(rest) };
     // pages of their own (app/admin/people, app/admin/apps, app/admin/pcs)
     if (HAS_PAGES.has(section)) return { section, part: "" };
@@ -112,6 +114,11 @@ export function pathFromHash(hash: string): string | null {
 
 /** A program's page, or one part of it (/admin/apps/roadpro/pcs); the Toolkit's is /admin/apps/toolkit too */
 export const appPath = (app: string, part = "") => `/admin/apps/${encodeURIComponent(app)}${part ? `/${part}` : ""}`;
+
+/** A release, an email run (a release email or review request), a review */
+export const releasePath = (id: string) => `/admin/releases/${encodeURIComponent(id)}`;
+export const runPath = (id: string) => `/admin/broadcasts/${encodeURIComponent(id)}`;
+export const reviewPath = (id: string) => `/admin/reviews/${encodeURIComponent(id)}`;
 
 /** A PC with the Survey Toolkit */
 export const pcPath = (id: string) => `/admin/pcs/${encodeURIComponent(id)}`;
