@@ -155,7 +155,7 @@ export default function RoadProPage() {
             <p className="mt-4 text-[16px] sm:text-[17px] text-slate-600 leading-relaxed">
               Type <kbd className="px-1.5 py-0.5 rounded-md border border-slate-300 bg-slate-50 font-mono text-[14px] text-slate-800">RDP</kbd>, draw the
               centre line, and RoadPro draws the edges, turning radius, barricades, signs, chainage, cross section and a report with an Excel file,
-              the whole corridor, and now roundabouts, concrete pavement and a road that follows every edit. Free, for AutoCAD, Civil 3D and Map 3D.
+              the whole corridor, roundabouts and concrete pavement, and now road profiles, superelevation, spiral curves and a Civil 3D link, with a simple Quick Road dialog. Free, for AutoCAD, Civil 3D and Map 3D.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <RoadProDownload />
@@ -191,6 +191,16 @@ export default function RoadProPage() {
           <ul className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {ROADPRO_WHATS_NEW.map((n) => (
               <li key={n.title} className="rounded-2xl bg-white border border-amber-200/70 p-4">
+                {n.image && (
+                  <Image
+                    src={n.image}
+                    alt={n.alt ?? n.title}
+                    width={1600}
+                    height={900}
+                    sizes="(min-width: 1024px) 340px, (min-width: 640px) 50vw, 100vw"
+                    className="mb-3 w-full h-auto rounded-xl border border-slate-200 bg-black"
+                  />
+                )}
                 <h3 className="font-bold text-slate-900">{n.title}</h3>
                 <p className="mt-1 text-[13.5px] text-slate-600 leading-relaxed">{n.text}</p>
               </li>

@@ -2,13 +2,13 @@
 // user guide, notes and shortcut sheet (all downloadable from /roadpro).
 
 // The AutoCAD plugin's own version (RoadPro.lsp, the plugin-only zip, what the Survey Toolkit installs)
-export const ROADPRO_VERSION = "3.6.1";
-export const ROADPRO_RELEASED = "2026-11-11";
+export const ROADPRO_VERSION = "3.7";
+export const ROADPRO_RELEASED = "2026-11-29";
 
-// The newest RoadPro release (RoadPro Setup: RoadPro Hub and the plugin). 3.6.2 brought the new Hub
-// and its update notice; the plugin inside is still 3.6.1. The release's tag on GitHub.
-export const ROADPRO_RELEASE = "3.6.2";
-export const ROADPRO_RELEASE_DATE = "2026-11-12";
+// The newest RoadPro release (RoadPro Setup: RoadPro Hub and the plugin). 3.7.0 brings plugin v3.7
+// (Quick Road, profiles, superelevation, spirals, the Civil 3D link). The release's tag on GitHub.
+export const ROADPRO_RELEASE = "3.7.0";
+export const ROADPRO_RELEASE_DATE = "2026-11-29";
 
 // RoadPro Setup: installs RoadPro Hub and the plugin, then keeps them up to date (from 3.6.1).
 // Built by the Road-pro repository's release workflow. GitHub's newest full release (3.6.2 on):
@@ -18,7 +18,7 @@ export const ROADPRO_SETUP_URL = `https://github.com/${ROADPRO_REPO}/releases/la
 
 export const ROADPRO_FILES = {
   setup: { href: ROADPRO_SETUP_URL, name: "RoadPro_Setup.exe", label: "RoadPro Setup", detail: "Installs RoadPro Hub and the AutoCAD plugin, and keeps them up to date. Windows, 8.6 MB" },
-  plugin: { href: "/roadpro/RoadPro.zip", name: "RoadPro.zip", label: "Plugin only (zip)", detail: "RoadPro.lsp, the RP_PAVER hatch pattern and install notes, to load with APPLOAD. No automatic updates. 124 KB" },
+  plugin: { href: "/roadpro/RoadPro.zip", name: "RoadPro.zip", label: "Plugin only (zip)", detail: "RoadPro.lsp, the RP_PAVER hatch pattern and install notes, to load with APPLOAD. No automatic updates. 152 KB" },
   guidePdf: { href: "/roadpro/RoadPro_User_Guide.pdf", name: "RoadPro_User_Guide.pdf", label: "User guide", detail: "PDF, 52 pages, 6.0 MB (version 3.6)" },
   guide: { href: "/roadpro/RoadPro_User_Guide.pptx", name: "RoadPro_User_Guide.pptx", label: "User guide", detail: "PowerPoint of the 3.5 guide, 44 slides, 5.1 MB" },
   shortcuts: { href: "/roadpro/RoadPro_Shortcuts.xlsx", name: "RoadPro_Shortcuts.xlsx", label: "Shortcut keys", detail: "Excel sheet, 11 KB" },
@@ -76,11 +76,15 @@ export const ROADPRO_COMMANDS: { short: string; full: string; text: string }[] =
   { short: "RDER", full: "ROADEDITRADIUS", text: "Change a curve radius after the road is built: the curve is re-fitted between the same straights and the road rebuilt with its own settings, widenings, tapers, junctions and roundabouts included" },
   { short: "RDB", full: "ROADREBUILD", text: "Rebuild the road after editing its centre line by hand, replaying its widenings, tapers, junctions and roundabouts" },
   { short: "RDLIVE", full: "ROADLIVE", text: "Live update on or off (on by default): edit a centre line with grips, MOVE, ROTATE, STRETCH or PEDIT and the road rebuilds when the command ends. One U undoes it" },
-  { short: "RDLX", full: "ROADLANDXML", text: "Export the centre line as a LandXML 1.2 alignment for Civil 3D (Insert → LandXML)" },
+  { short: "RDPF", full: "ROADPROFILE", text: "New in 3.7. Road profile and levels: PVIs typed or read from a CSV file, parabolic vertical curves, the existing ground, a long section with grades, K values, BVC / EVC and a design / ground / cut-fill band, and a 3D centre line. Checks grades and K against the road speed (AASHTO)" },
+  { short: "RDSE", full: "ROADSUPER", text: "New in 3.7. Superelevation on bends by the AASHTO method: the rate of every bend from its radius and speed, runoff and runout, a table of NC / LC / RC / FS chainages and an edge diagram. RDX sections tilt on the bends" },
+  { short: "RDSP", full: "ROADSPIRAL", text: "New in 3.7. Spiral transition curves: every bend becomes straight - spiral - arc - spiral - straight, with the length from the speed and radius or typed, a table of the spirals, and true spirals in LandXML" },
+  { short: "RDC3D", full: "ROADCIVIL", text: "New in 3.7. Civil 3D link: import an alignment with its profiles, read ground levels from a surface, export LandXML with the alignment, profile, ground and the finished road surface (TIN), and draw 3D lines for feature lines" },
+  { short: "RDLX", full: "ROADLANDXML", text: "Export the centre line as a LandXML 1.2 alignment for Civil 3D (Insert → LandXML), with its spirals and profile" },
   { short: "RDLXI", full: "ROADLANDXMLIN", text: "Import LandXML alignments as polylines, ready for RDP" },
   { short: "RDINSTALL", full: "ROADPROINSTALL", text: "Install RoadPro permanently again (it does this by itself the first time it is loaded)" },
   { short: "RDUNINSTALL", full: "ROADPROUNINSTALL", text: "Take RoadPro out of the Startup Suite. Drawings are not changed" },
-  { short: "RDHELP", full: "ROADHELP", text: "List every command" },
+  { short: "RDHELP", full: "ROADHELP", text: "List every command, starting with the few most people need" },
   { short: "RDHUB", full: "ROADPROHUB", text: "New in 3.6.1. Open RoadPro Hub: check for and install updates, repair, the user guide and the shortcut keys" },
   { short: "—", full: "ROADPRORESET", text: "Restore all settings to the defaults (no shortcut on purpose, so you can't reset by accident)" },
 ];
@@ -185,18 +189,19 @@ export const ROADPRO_FIXES: { q: string; a: string }[] = [
 ];
 
 // What changed in this version, shown near the top of /roadpro
-export const ROADPRO_WHATS_NEW: { title: string; text: string }[] = [
-  { title: "Automatic updates", text: "RoadPro Setup installs RoadPro Hub, which checks for a new RoadPro when you open it and once a day: one click downloads it, checks its size and SHA-256 and installs it, plugin included. The previous version is kept." },
-  { title: "RDHUB", text: "A new command opens RoadPro Hub from AutoCAD: updates, repair, the user guide and shortcut keys. AutoCAD also says at start-up when an update is waiting." },
-  { title: "Clean junction tie-in", text: "RDJ: the side road starts where the kerb returns end, with one mouth surface joined to the main road, no overlaps or black wedges, also on skewed junctions and with an auxiliary lane and island." },
-  { title: "Roundabouts on a road", text: "RDRB: 2-way, T left, T right or 4-way, side roads drawn, picked or automatic, the main road cut cleanly at the ring and full marking on every approach." },
-  { title: "Edits follow", text: "After a grip edit the bend is refitted tangent at its radius, so barricades, edges and corridor follow; moving a centre line keeps junction and roundabout side roads attached." },
-  { title: "Professional cross sections", text: "RDX draws to the corridor limit with three dimension rows (components, roadside and carriageway, total width) and a table of offsets and finished levels." },
+// "New in" cards on /roadpro, each with a picture (public/roadpro/v37, 1600 × 900)
+export const ROADPRO_WHATS_NEW: { title: string; text: string; image?: string; alt?: string }[] = [
+  { title: "Quick Road in 3 steps", text: "RDP opens a simple Basic dialog: choose the road type, say how you give the centre line, tick what to draw. Every setting is still there under Advanced settings, and RoadPro remembers which one you use.", image: "/roadpro/v37/basic.webp", alt: "The RoadPro Quick Road dialog in AutoCAD: road type, centre line and what to draw in three numbered steps" },
+  { title: "Sharp corners match", text: "A centre line with sharp corners now gives shoulders, barricades and corridor strips that meet exactly at every corner, like the road edges. Before, they left a gap outside the corner and overlapped inside.", image: "/roadpro/v37/corners.webp", alt: "Before and after: barricades at a sharp corner with a gap and an overlap in the old version, and meeting exactly in RoadPro 3.7" },
+  { title: "Road profile and levels", text: "RDPF: PVIs typed or from a CSV file, vertical curves, the existing ground, a long section with grades, K values and a cut / fill band, and levels in RDX, RDR and LandXML.", image: "/roadpro/v37/profile.webp", alt: "RoadPro long section: design line with crest and sag vertical curves over the ground line, grades, K values and a band of design level, ground level, cut and fill and chainage" },
+  { title: "Superelevation on bends", text: "RDSE: the rate of every bend by the AASHTO method, runoff and runout, a table of the crown chainages, an edge diagram, and cross sections that tilt on the bends.", image: "/roadpro/v37/superelevation.webp", alt: "Superelevation diagram of the outer and inner edge crossfall along a bend, with normal crown and full superelevation cross sections" },
+  { title: "Spiral transition curves", text: "RDSP: every bend becomes straight - spiral - arc - spiral - straight, sized from the speed and radius, with a table of the spirals and true spirals in LandXML.", image: "/roadpro/v37/spirals.webp", alt: "Road on plan with a clothoid spiral, a circular arc and a second spiral between two straights, with TS, SC, CS and ST chainages and a spiral table" },
+  { title: "Civil 3D link", text: "RDC3D: import a Civil 3D alignment with its profiles, read levels from a surface, export LandXML with the finished road surface as a TIN, and draw 3D lines for feature lines.", image: "/roadpro/v37/civil3d.webp", alt: "A RoadPro road in AutoCAD exported to Civil 3D as a finished road surface TIN on the ground surface" },
 ];
 
 // Shown under "New in": moving up from the last version, and how 3.5 was tested
 export const ROADPRO_UPGRADE_NOTE =
-  "Upgrading? Run RoadPro Setup: it replaces the older RoadPro by itself and from then on updates RoadPro for you. With the plugin zip, load the new RoadPro.lsp with APPLOAD once. Your settings are kept and roads drawn with earlier versions keep working. Version 3.6 passed a full regression of 3.5 plus 34 new drawing checks. The Saudi junction values, roundabout sizes and concrete quantities are typical values for the design engineer to check against the project standard.";
+  "Upgrading? Run RoadPro Setup, or let RoadPro Hub update you: it replaces the older RoadPro by itself. With the plugin zip, load the new RoadPro.lsp with APPLOAD once. Your settings are kept and roads drawn with earlier versions keep working. 3.7 also has every fix from a full audit of 3.6. The Saudi junction values, roundabout sizes and concrete quantities are typical values for the design engineer to check against the project standard.";
 
 // Where the sign and marking values come from, shown under "New in"
 export const ROADPRO_STANDARDS_NOTE =
