@@ -56,7 +56,6 @@ export const PRODUCTS: Product[] = [
       alt: "Survey Toolkit: the five tools in one window, each with its version and an Open button",
     },
     highlights: ["Six tools, one download", "Updates by itself", "Web apps side by side", "Official installers, checked"],
-    newUntil: "2027-03-31",
     inNav: true,
   },
   {
@@ -76,7 +75,6 @@ export const PRODUCTS: Product[] = [
       alt: "Slope Calculator: a falling slope of −1.500 % from 1+000 to 1+250 with its profile and chainage probe",
     },
     highlights: ["Slope % and 1 in N", "Level at every chainage", "Live profile", "Excel, PDF and CSV"],
-    newUntil: "2027-03-31",
     inHero: true,
     shot: {
       src: SLOPE_FILES.shots.calculator.src,
@@ -102,7 +100,6 @@ export const PRODUCTS: Product[] = [
     },
     highlights: ["Lines from field codes", "Symbols, levels, layers", "Contours with breaklines", "DXF, PDF and KML"],
     comingSoon: !AUTO_DRAFT_RELEASED,
-    newUntil: "2027-05-31",
     inHero: true,
     shot: {
       ...AUTO_DRAFT_FILES.shots.contours,

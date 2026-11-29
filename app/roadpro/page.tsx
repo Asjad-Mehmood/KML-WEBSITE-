@@ -146,7 +146,6 @@ export default function RoadProPage() {
         <header className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] gap-10 items-center">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-[12px] font-bold text-amber-800">
-              <span className="px-1.5 py-0.5 rounded-full bg-amber-700 text-white text-[10px] uppercase tracking-wider">New</span>
               AutoCAD plugin · version {ROADPRO_VERSION}
             </p>
             <h1 className="mt-4 text-[32px] sm:text-[44px] font-extrabold tracking-tight text-slate-900 leading-[1.08]">
