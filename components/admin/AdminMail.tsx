@@ -336,6 +336,68 @@ export default function AdminMail({
         It goes out in the background (closing this page doesn&apos;t stop it) and skips anyone who stopped our emails.
       </p>
 
+      {/* ---------------- today's count per sending account ---------------- */}
+      {usage && (
+        <section className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <p className="text-sm font-bold text-white">Sending accounts: {usage.accounts.length} set up</p>
+            {usage.accounts.length > 0 && (
+              <p className="text-xs font-semibold text-slate-300">
+                Sent today: {usage.accounts.reduce((n, a) => n + a.sent, 0)}
+                {usage.accounts.every((a) => a.limit != null) ? ` of ${usage.accounts.reduce((n, a) => n + (a.limit ?? 0), 0)}` : ""}
+              </p>
+            )}
+          </div>
+          {usage.accounts.length === 0 && (
+            <p className="mt-2 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs text-rose-200">
+              No sending account is set up, so no email can go out (codes, resets, these emails). In Vercel → Settings → Environment Variables set SMTP_HOST,
+              SMTP_USER, SMTP_PASS and MAIL_FROM, then redeploy.
+            </p>
+          )}
+          {usage.accounts.length > 0 && (
+          <p className="mt-1 text-xs text-slate-400">
+            UTC day {usage.day}. When an account is full the next one takes over; when all are full, emails to many people carry on after midnight UTC. {usage.reserve} per
+            account are kept for sign-in codes and password resets.
+          </p>
+          )}
+          <ul className="mt-3 space-y-2.5">
+            {usage.accounts.map((a) => {
+              const pct = a.limit ? Math.min(100, Math.round((a.sent / a.limit) * 100)) : 0;
+              const state = a.limited || (a.limit != null && a.sent >= a.limit) ? "full" : a.limit != null && a.sent >= a.limit - usage.reserve ? "codes" : pct >= 80 ? "near" : "ok";
+              return (
+                <li key={a.key}>
+                  <div className="flex flex-wrap items-center gap-2 text-xs">
+                    <span className="rounded-md bg-slate-800 px-1.5 py-0.5 font-bold text-slate-200">{a.key}</span>
+                    <span className="min-w-0 truncate text-slate-300">{a.from}</span>
+                    <span className="text-slate-500">{a.host}</span>
+                    <span
+                      className={`ml-auto font-semibold ${
+                        state === "full" ? "text-rose-300" : state === "codes" ? "text-amber-300" : state === "near" ? "text-amber-200" : "text-emerald-300"
+                      }`}
+                    >
+                      {a.sent}
+                      {a.limit != null ? ` of ${a.limit}` : " sent (no daily limit set)"}
+                      {state === "full" ? " · full today" : state === "codes" ? " · codes only" : ""}
+                    </span>
+                  </div>
+                  {a.limit != null && (
+                    <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-slate-800">
+                      <div className={`h-full ${state === "full" ? "bg-rose-500" : state === "ok" ? "bg-emerald-500" : "bg-amber-500"}`} style={{ width: `${pct}%` }} />
+                    </div>
+                  )}
+                  {a.limited && a.lastError && <p className="mt-1 truncate text-[11px] text-rose-300/80">Its server said: {a.lastError}</p>}
+                </li>
+              );
+            })}
+          </ul>
+          {usage.accounts.length === 1 && (
+            <p className="mt-3 text-xs text-slate-400">
+              Only one sending account. Add a second one in Vercel (SMTP2_HOST, SMTP2_USER, SMTP2_PASS, SMTP2_FROM, SMTP2_DAILY_LIMIT) so emails keep going when this one is full.
+            </p>
+          )}
+        </section>
+      )}
+
       <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         {/* ---------------- who ---------------- */}
         <section className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 sm:p-5">
@@ -579,58 +641,6 @@ export default function AdminMail({
           {busy === "send" ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />} Send
         </button>
       </div>
-
-      {/* ---------------- today's count per sending account ---------------- */}
-      {usage && usage.accounts.length > 0 && (
-        <section className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4">
-          <p className="text-sm font-bold text-white">Emails sent today</p>
-          <p className="text-xs text-slate-400">
-            UTC day {usage.day}. When an account is full the next one takes over; when all are full, emails to many people carry on after midnight UTC. {usage.reserve} per
-            account are kept for sign-in codes and password resets.
-          </p>
-          <ul className="mt-3 space-y-2.5">
-            {usage.accounts.map((a) => {
-              const pct = a.limit ? Math.min(100, Math.round((a.sent / a.limit) * 100)) : 0;
-              const state = a.limited || (a.limit != null && a.sent >= a.limit) ? "full" : a.limit != null && a.sent >= a.limit - usage.reserve ? "codes" : pct >= 80 ? "near" : "ok";
-              return (
-                <li key={a.key}>
-                  <div className="flex flex-wrap items-center gap-2 text-xs">
-                    <span className="rounded-md bg-slate-800 px-1.5 py-0.5 font-bold text-slate-200">{a.key}</span>
-                    <span className="min-w-0 truncate text-slate-300">{a.from}</span>
-                    <span className="text-slate-500">{a.host}</span>
-                    <span
-                      className={`ml-auto font-semibold ${
-                        state === "full" ? "text-rose-300" : state === "codes" ? "text-amber-300" : state === "near" ? "text-amber-200" : "text-emerald-300"
-                      }`}
-                    >
-                      {a.sent}
-                      {a.limit != null ? ` of ${a.limit}` : " (no limit set)"}
-                      {state === "full" ? " · full today" : state === "codes" ? " · codes only" : ""}
-                    </span>
-                  </div>
-                  {a.limit != null && (
-                    <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-slate-800">
-                      <div className={`h-full ${state === "full" ? "bg-rose-500" : state === "ok" ? "bg-emerald-500" : "bg-amber-500"}`} style={{ width: `${pct}%` }} />
-                    </div>
-                  )}
-                  {a.limited && a.lastError && <p className="mt-1 truncate text-[11px] text-rose-300/80">Its server said: {a.lastError}</p>}
-                </li>
-              );
-            })}
-          </ul>
-          {usage.accounts.length > 1 && (
-            <p className="mt-3 text-xs text-slate-400">
-              Together: {usage.accounts.reduce((n, a) => n + a.sent, 0)}
-              {usage.accounts.every((a) => a.limit != null) ? ` of ${usage.accounts.reduce((n, a) => n + (a.limit ?? 0), 0)}` : ""} today. Up to 6 accounts (SMTP_ … SMTP6_).
-            </p>
-          )}
-          {usage.accounts.length === 1 && (
-            <p className="mt-3 text-xs text-slate-400">
-              Only one sending account. Add a second one in Vercel (SMTP2_HOST, SMTP2_USER, SMTP2_PASS, SMTP2_FROM, SMTP2_DAILY_LIMIT) so emails keep going when this one is full.
-            </p>
-          )}
-        </section>
-      )}
 
       {/* ---------------- sent ---------------- */}
       <section>
