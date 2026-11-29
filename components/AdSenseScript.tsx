@@ -3,7 +3,7 @@
 import Script from "next/script";
 import { usePathname } from "next/navigation";
 
-export const ADSENSE_CLIENT = "ca-pub-5279736504936799";
+export const ADSENSE_CLIENT = "ca-pub-4156816627216510";
 
 // Pages without ads: sign-in, account, admin and the apps. Ads there earn little, can sit next
 // to sign-in forms (against AdSense policy) and slow down the tools people work in.

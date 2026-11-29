@@ -98,7 +98,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://api.github.com" />
 
 
-        <meta name="google-adsense-account" content="ca-pub-5279736504936799" />
+        <meta name="google-adsense-account" content="ca-pub-4156816627216510" />
 
         {/* Ties the site to the official Facebook Page (needs property=, which Metadata can't set) */}
         <meta property="fb:pages" content={FACEBOOK_PAGE_ID} />
