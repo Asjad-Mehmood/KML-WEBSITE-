@@ -15,6 +15,8 @@ export const SECTION_PATHS = {
   downloads: "/admin/downloads",
   files: "/admin/files",
   conversions: "/admin/points",
+  apps: "/admin/apps",
+  pcs: "/admin/pcs",
   excel: "/admin/apps/excel-to-kml",
   traverse: "/admin/apps/traverse",
   slope: "/admin/apps/slope",
@@ -37,6 +39,19 @@ export const SECTION_IDS = Object.keys(SECTION_PATHS) as AdminSectionId[];
 const PART_AS_QUERY = new Set<AdminSectionId>(["activities", "downloads", "files", "releases", "reviews"]);
 /** Sections whose part is the next path segment (/admin/settings/security, /admin/toolkit/pcs) */
 const PART_AS_PATH = new Set<AdminSectionId>(["settings", "toolkit"]);
+/** Sections with pages of their own under them (a person, an app's people, a PC) */
+const HAS_PAGES = new Set<AdminSectionId>(["users", "apps", "pcs", "excel", "traverse", "slope", "autodraft", "roadpro", "pfm"]);
+
+/** The programs with a page under /admin/apps/[app], and the menu section each one is */
+export const APP_SECTIONS: Record<string, AdminSectionId> = {
+  "excel-to-kml": "excel",
+  traverse: "traverse",
+  slope: "slope",
+  "auto-draft": "autodraft",
+  roadpro: "roadpro",
+  "folder-manager": "pfm",
+  toolkit: "toolkit",
+};
 
 const isSection = (s: string): s is AdminSectionId => Object.prototype.hasOwnProperty.call(SECTION_PATHS, s);
 
@@ -45,6 +60,8 @@ export function adminPath(id: string): string {
   const [section, part = ""] = id.split(":");
   if (!isSection(section)) return "/admin";
   const base = SECTION_PATHS[section];
+  // the Toolkit's overview is its app page; its other parts stay under /admin/toolkit
+  if (section === "toolkit" && (!part || part === "overview" || part === "pcs")) return `/admin/apps/toolkit${part === "pcs" ? "/pcs" : ""}`;
   if (!part) return base;
   if (PART_AS_QUERY.has(section)) return `${base}?app=${encodeURIComponent(part)}`;
   if (PART_AS_PATH.has(section)) return `${base}/${encodeURIComponent(part)}`;
@@ -69,6 +86,9 @@ export function adminScreen(pathname: string, search: URLSearchParams | Record<s
     const v = search instanceof URLSearchParams ? search.get(k) : search[k];
     return (Array.isArray(v) ? v[0] : v) || "";
   };
+  // a program's pages mark the program in the menu (the Toolkit's too: /admin/apps/toolkit/pcs)
+  const app = /^\/admin\/apps\/([^/]+)/.exec(path)?.[1];
+  if (app && APP_SECTIONS[app]) return { section: APP_SECTIONS[app], part: "" };
   // longest first, so /admin/apps/traverse wins over a shorter address
   const sections = SECTION_IDS.filter((s) => s !== "overview").sort((a, b) => SECTION_PATHS[b].length - SECTION_PATHS[a].length);
   for (const section of sections) {
@@ -77,8 +97,8 @@ export function adminScreen(pathname: string, search: URLSearchParams | Record<s
     const rest = path.slice(base.length + 1);
     if (PART_AS_QUERY.has(section)) return rest ? null : { section, part: get("app") };
     if (PART_AS_PATH.has(section)) return rest.includes("/") ? null : { section, part: decodeURIComponent(rest) };
-    // the people pages are pages of their own (app/admin/people)
-    if (section === "users") return { section, part: "" };
+    // pages of their own (app/admin/people, app/admin/apps, app/admin/pcs)
+    if (HAS_PAGES.has(section)) return { section, part: "" };
     return rest ? null : { section, part: "" };
   }
   return null;
@@ -89,6 +109,12 @@ export function pathFromHash(hash: string): string | null {
   const id = hash.replace(/^#/, "");
   return id && isSection(id) ? adminPath(id) : null;
 }
+
+/** A program's page, or one part of it (/admin/apps/roadpro/pcs); the Toolkit's is /admin/apps/toolkit too */
+export const appPath = (app: string, part = "") => `/admin/apps/${encodeURIComponent(app)}${part ? `/${part}` : ""}`;
+
+/** A PC with the Survey Toolkit */
+export const pcPath = (id: string) => `/admin/pcs/${encodeURIComponent(id)}`;
 
 /** A person's page, or one part of it (/admin/people/123/downloads) */
 export const personPath = (id: string, tab = "") => `/admin/people/${encodeURIComponent(id)}${tab ? `/${tab}` : ""}`;

@@ -2,7 +2,8 @@
 
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { Ban, CheckCircle2, ChevronDown, ChevronRight, Eye, FileJson, FileSpreadsheet, Loader2, RefreshCw, Search, Trash2, Users } from "lucide-react";
-import AppTab, { AppSettings, BarRow, Empty, Panel, Stat, type SettingField } from "@/components/admin/AppTab";
+import { TL_FIELDS } from "@/components/admin/apps/fields";
+import AppTab, { AppSettings, BarRow, Empty, Panel, Stat } from "@/components/admin/AppTab";
 // The Traverse & Level app's own calculation engine, so the admin sees the same results as the surveyor
 import { computeLevel, computeTraverse, fmt, ratioText } from "@/traverse-app/src/core.js";
 
@@ -536,31 +537,6 @@ interface TraverseExtras {
   blocked: { userId: string; email: string | null; name: string | null }[];
 }
 
-const TL_FIELDS: SettingField[] = [
-  {
-    key: "tlEnabled",
-    kind: "switch",
-    label: "Traverse & Level open",
-    on: "Signed-in people can use the app, save and share jobs.",
-    off: "Closed: people see the message below instead of their jobs; nothing can be saved or shared. Kept jobs stay.",
-  },
-  { key: "tlMessage", kind: "text", label: "Message while closed", hint: "Leave empty for the standard text.", max: 300, placeholder: "Traverse & Level is closed for now." },
-  {
-    key: "tlSharing",
-    kind: "switch",
-    label: "Sharing jobs",
-    on: "People can share a job with a colleague's email.",
-    off: "The Share button is hidden; jobs already shared stay shared.",
-  },
-  {
-    key: "tlKeepFiles",
-    kind: "switch",
-    label: "Keep copies of files",
-    on: "CSVs opened and PDFs, CSVs and KMLs exported are kept in the account and in Admin → Files.",
-    off: "Only the activity line is recorded; no copies are kept.",
-  },
-  { key: "tlMaxJobs", kind: "number", label: "Jobs per account", hint: "1 to 5000. Accounts over it keep their jobs but can't add new ones.", min: 1, max: 5000 },
-];
 
 const pct = (a: number, b: number) => (b ? `${Math.round((a / b) * 100)}%` : "—");
 

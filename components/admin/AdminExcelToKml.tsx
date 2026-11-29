@@ -4,7 +4,8 @@
 // the points converted and the grids they were in, and its switches (sign-in to download, Traverse
 // adjust in the app) with the version the website offers.
 import { AlertTriangle, Globe, MapPin, Users } from "lucide-react";
-import AppTab, { AppSettings, BarRow, Delta, Empty, Panel, Stat, type AppOverviewData, type SettingField } from "@/components/admin/AppTab";
+import { EXCEL_FIELDS } from "@/components/admin/apps/fields";
+import AppTab, { AppSettings, BarRow, Delta, Empty, Panel, Stat, type AppOverviewData } from "@/components/admin/AppTab";
 
 type Fetcher = (url: string, options?: RequestInit) => Promise<Response>;
 interface Extras {
@@ -13,22 +14,6 @@ interface Extras {
   pointsPeople: number;
   grids: { grid: string; count: number; people: number }[];
 }
-const FIELDS: SettingField[] = [
-  {
-    key: "requireAuthForDownload",
-    kind: "switch",
-    label: "Sign in to download",
-    on: "People sign in (or make an account) before the installer downloads.",
-    off: "Anyone can download the installer without an account.",
-  },
-  {
-    key: "traverseEnabled",
-    kind: "switch",
-    label: "Traverse adjust in the app",
-    on: "Traverse and level-run adjustment is shown in Excel to KML.",
-    off: "Traverse adjustment is hidden in Excel to KML.",
-  },
-];
 
 export default function AdminExcelToKml({
   adminFetch,
@@ -92,7 +77,7 @@ export default function AdminExcelToKml({
                 adminFetch={adminFetch}
                 onToast={onToast}
                 onShow={onShow}
-                fields={FIELDS}
+                fields={EXCEL_FIELDS}
                 part="features"
                 footer={(st) => {
                   const v = String(st.appVersion ?? "");
