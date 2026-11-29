@@ -2,12 +2,13 @@
 // user guide, notes and shortcut sheet (all downloadable from /roadpro).
 
 // The AutoCAD plugin's own version (RoadPro.lsp, the plugin-only zip, what the Survey Toolkit installs)
-export const ROADPRO_VERSION = "3.7";
+export const ROADPRO_VERSION = "3.7.1";
 export const ROADPRO_RELEASED = "2026-11-29";
 
-// The newest RoadPro release (RoadPro Setup: RoadPro Hub and the plugin). 3.7.0 brings plugin v3.7
-// (Quick Road, profiles, superelevation, spirals, the Civil 3D link). The release's tag on GitHub.
-export const ROADPRO_RELEASE = "3.7.0";
+// The newest RoadPro release (RoadPro Setup: RoadPro Hub and the plugin). 3.7.0 brought plugin v3.7
+// (Quick Road, profiles, superelevation, spirals, the Civil 3D link); 3.7.1 fixes updates, lane
+// widening, roundabout markings and corner hatches. The release's tag on GitHub.
+export const ROADPRO_RELEASE = "3.7.1";
 export const ROADPRO_RELEASE_DATE = "2026-11-29";
 
 // RoadPro Setup: installs RoadPro Hub and the plugin, then keeps them up to date (from 3.6.1).
@@ -18,7 +19,7 @@ export const ROADPRO_SETUP_URL = `https://github.com/${ROADPRO_REPO}/releases/la
 
 export const ROADPRO_FILES = {
   setup: { href: ROADPRO_SETUP_URL, name: "RoadPro_Setup.exe", label: "RoadPro Setup", detail: "Installs RoadPro Hub and the AutoCAD plugin, and keeps them up to date. Windows, 8.6 MB" },
-  plugin: { href: "/roadpro/RoadPro.zip", name: "RoadPro.zip", label: "Plugin only (zip)", detail: "RoadPro.lsp, the RP_PAVER hatch pattern and install notes, to load with APPLOAD. No automatic updates. 152 KB" },
+  plugin: { href: "/roadpro/RoadPro.zip", name: "RoadPro.zip", label: "Plugin only (zip)", detail: "RoadPro.lsp, the RP_PAVER hatch pattern and install notes, to load with APPLOAD. No automatic updates. 156 KB" },
   guidePdf: { href: "/roadpro/RoadPro_User_Guide.pdf", name: "RoadPro_User_Guide.pdf", label: "User guide", detail: "PDF, 56 pages, 10.5 MB (version 3.7)" },
   guide: { href: "/roadpro/RoadPro_User_Guide.pptx", name: "RoadPro_User_Guide.pptx", label: "User guide", detail: "PowerPoint of the 3.5 guide, 44 slides, 5.1 MB" },
   shortcuts: { href: "/roadpro/RoadPro_Shortcuts.xlsx", name: "RoadPro_Shortcuts.xlsx", label: "Shortcut keys", detail: "Excel sheet, 11 KB" },
