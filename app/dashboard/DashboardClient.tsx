@@ -745,10 +745,10 @@ export default function DashboardClient({ data }: { data: DashboardData }) {
                   </div>
                 )}
                 <p className="mt-3 pt-3 border-t border-slate-100 text-[12px] text-slate-500">
-                  Release notes and older versions are on{" "}
-                  <a href={`${GITHUB_REPO_URL}/releases`} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#0071e3] hover:underline">
-                    GitHub
-                  </a>
+                  Release notes are on{" "}
+                  <Link href="/whats-new" className="font-semibold text-[#0071e3] hover:underline">
+                    What&apos;s new
+                  </Link>
                   .
                 </p>
               </section>
@@ -888,7 +888,7 @@ export default function DashboardClient({ data }: { data: DashboardData }) {
       <Footer
         versionTag={LATEST_VERSION}
         downloadUrl={`${GITHUB_REPO_URL}/releases/latest`}
-        releaseNotesUrl={`${GITHUB_REPO_URL}/releases/latest`}
+        releaseNotesUrl="/whats-new/excel-to-kml"
         onDownloadClick={() => router.push("/download")}
       />
     </div>

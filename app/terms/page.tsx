@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import LegalShell from "../../components/LegalShell";
-import { GITHUB_REPO_URL, LEGAL_UPDATED, SHOW_ANDROID, SUPPORT_EMAIL, openGraphFor, companyTitle } from "@/lib/content/site";
+import { LEGAL_UPDATED, SHOW_ANDROID, SUPPORT_EMAIL, openGraphFor, companyTitle } from "@/lib/content/site";
 
 const TITLE = "Terms of Use";
 const DESCRIPTION = "The terms for using this website and its programs: Excel to KML, RoadPro, Traverse & Level, Slope Calculator and Project Folder Manager.";
@@ -27,11 +27,7 @@ export default function TermsPage() {
         owned by SurveyX Digital, which keeps all rights in them. You may use it, free of charge unless stated otherwise, but you may not copy,
         change, resell or redistribute it, or try to take it apart to reach its code, except where the law allows this
         anyway. RoadPro, Traverse &amp; Level, Slope Calculator and Project Folder Manager are offered on the same basis: free to use, but not to
-        copy, change, resell or redistribute. Downloads and release notes are published on this website and on{" "}
-        <a href={GITHUB_REPO_URL} target="_blank" rel="noopener noreferrer">
-          GitHub
-        </a>
-        .
+        copy, change, resell or redistribute. Downloads and release notes are published on this website.
       </p>
 
       <h2>Your account</h2>

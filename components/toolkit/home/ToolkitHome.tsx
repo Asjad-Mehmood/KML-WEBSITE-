@@ -372,7 +372,7 @@ export default function ToolkitHome({
                 </div>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {[
-                    { Icon: Package, title: "Official installers", text: "Every download comes from surveyxdigital.com or our own GitHub releases, over HTTPS." },
+                    { Icon: Package, title: "Official installers", text: "Every download is our own official release, over HTTPS." },
                     { Icon: ShieldCheck, title: "Checked before it runs", text: "Its SHA-256 must match the published one. If it doesn't, nothing is installed." },
                     { Icon: HardDrive, title: "Your PC, your choice", text: "Installed for you alone, no administrator rights. Removing the Toolkit keeps your tools." },
                     { Icon: Lock, title: "Nothing of your files", text: "It tells us only this PC's name, Windows version and tool versions, so we can see updates arrive." },
