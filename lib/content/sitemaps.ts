@@ -9,6 +9,7 @@ import { TOOLS } from "@/lib/geo/tools";
 import { PRODUCTS } from "@/lib/products/products";
 import { SLOPE_FILES } from "@/lib/products/slope";
 import { BIG_COUNTRY, allSystems, countries, countryRegions } from "@/lib/geo/epsgCatalog";
+import { isIndexedSystem } from "@/lib/geo/indexedSystems";
 
 // Update this when the pages' content really changes. A date that changes on
 // every request makes Google ignore lastmod for the whole site.
@@ -65,10 +66,11 @@ export function countryEntries(): Entry[] {
   ];
 }
 
-/** Every remaining EPSG system (those with a hand-written page redirect there) */
+/** The EPSG systems that are indexed (lib/geo/indexedSystems.ts); those with a hand-written page
+ *  redirect there. The others are noindex and left out */
 export function systemEntries(): Entry[] {
   return allSystems()
-    .filter((s) => !GRID_PAGES.some((g) => g.code === s.code))
+    .filter((s) => isIndexedSystem(s) && !GRID_PAGES.some((g) => g.code === s.code))
     .map((s) => page(`/convert/epsg/${s.code}`, 0.4, "yearly"));
 }
 
