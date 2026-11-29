@@ -18,8 +18,6 @@ const AdminOverview = dynamic(() => import("@/components/admin/AdminOverview"));
 const AdminMessages = dynamic(() => import("@/components/admin/AdminMessages"));
 const AdminMail = dynamic(() => import("@/components/admin/AdminMail"));
 const AdminDownloads = dynamic(() => import("@/components/admin/AdminDownloads"));
-const AdminReviews = dynamic(() => import("@/components/admin/AdminReviews"));
-const AdminReleases = dynamic(() => import("@/components/admin/AdminReleases"));
 const SettingsPanel = dynamic(() => import("@/components/admin/SettingsPanel"));
 const AdminPoints = dynamic(() => import("@/components/admin/AdminPoints"));
 const AdminToolkit = dynamic(() => import("@/components/admin/AdminToolkit"));
@@ -126,20 +124,6 @@ export default function LegacyScreen({ section, part }: { section: AdminSectionI
         return <AdminToolkit {...common} embedded part={(part || "accounts") as ToolkitSection} onPart={(s) => show(`toolkit:${s}`)} />;
       case "log":
         return <AdminLog {...common} />;
-      case "releases":
-        return <AdminReleases key={part} app={part} {...common} onShow={show} onCounts={(c) => setCounts({ releasesByApp: c })} onOpenAccount={openAccount} />;
-      case "reviews":
-        return (
-          <AdminReviews
-            key={part}
-            app={part}
-            {...common}
-            onCounts={(n) => setCounts({ pendingReviews: n })}
-            onPerApp={(c) => setCounts({ reviewsByApp: c })}
-            onShow={show}
-            onOpenAccount={openAccount}
-          />
-        );
       case "mail":
         return <AdminMail {...common} />;
       case "usage":

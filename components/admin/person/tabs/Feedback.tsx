@@ -3,6 +3,8 @@
 // Admin → a person → Feedback: their reviews and contact-form messages (app/admin/people/[id]/[[...tab]]/page.tsx).
 import { Inbox, Star } from "lucide-react";
 import { APP_NAMES, Empty, Head, Stars, card, fmtDateTime, type Person } from "@/components/admin/person/parts";
+import Link from "next/link";
+import { reviewPath } from "@/lib/admin/routes";
 
 export default function PersonFeedback({ data }: { data: Person }) {
   return (
@@ -17,7 +19,9 @@ export default function PersonFeedback({ data }: { data: Person }) {
               <li key={r.id} className={`${card} px-4 py-3`}>
                 <div className="flex flex-wrap items-center gap-2">
                   <Stars n={r.rating} />
-                  <span className="text-sm font-semibold text-white">{APP_NAMES[r.product] ?? r.product}</span>
+                  <Link href={reviewPath(r.id)} className="text-sm font-semibold text-white hover:text-blue-400">
+                    {APP_NAMES[r.product] ?? r.product}
+                  </Link>
                   {r.version && <span className="text-[11px] text-slate-500">v{r.version.replace(/^v/i, "")}</span>}
                   <span
                     className={`ml-auto px-2 py-0.5 rounded text-[10px] font-bold uppercase ${

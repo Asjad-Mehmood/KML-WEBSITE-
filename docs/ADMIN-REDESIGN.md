@@ -1,6 +1,6 @@
 # Admin redesign: every page its own address, everything clickable
 
-*Plan, 29 Nov 2026. Status: phases 0, 1 and 2 done (see section 8).*
+*Plan, 29 Nov 2026. Status: phases 0 to 3 done (see section 8).*
 *Read this before working on `app/admin` or `components/admin`, and tick the progress list as phases land.*
 
 ## 1. Where it is today
@@ -230,7 +230,7 @@ Each phase ships on its own and leaves the admin working. Phases 1 to 7 can be d
 - [x] Phase 0: foundations, routes for every tab, redirects from `#tab`
 - [x] Phase 1: People
 - [x] Phase 2: Apps, PCs, Toolkit
-- [ ] Phase 3: Releases, broadcasts, reviews
+- [x] Phase 3: Releases, broadcasts, reviews
 - [ ] Phase 4: Messages, email, log
 - [ ] Phase 5: Activity, downloads, files, points, usage
 - [ ] Phase 6: Dashboard and Needs attention
@@ -266,3 +266,11 @@ Each phase ships on its own and leaves the admin working. Phases 1 to 7 can be d
 - The Survey Toolkit is an app too (`/admin/apps/toolkit`); `/admin/toolkit` and `/admin/toolkit/pcs` send there. Its accounts, activity, downloads and access parts stay at `/admin/toolkit/[part]` until phase 5.
 - Shared parts added: `FilterBar` (search and drop-downs in the address), `StatusBadge`.
 - Still to rebuild later: the app-specific panels inside the overviews (Traverse jobs, Slope calculations, Excel grids) load in the browser as before.
+
+**Phase 3** (Releases, email runs, Reviews), reads in `lib/admin/queries/releases.ts`, changes in `lib/admin/actions/releases.ts`:
+- `/admin/releases` (`?app=`, `?emailed=never|sending|paused|done`, search): every release with its last email; numbers for never emailed, going out, paused.
+- `/admin/releases/[id]`: what the email says, Edit / Delete, "Email it" (to the app's users, the people behind, or everyone, each with how many it would reach; a test to yourself first), every email about it, who has updated to it, the reviews of that version, the versions before and after.
+- `/admin/releases/emails`: every release email and review request (filters: app, kind, state).
+- `/admin/broadcasts/[id]`: an email run, live while it goes out (the page watches; the server sends), Pause / Carry on / Stop, "Send again to the N it failed for", and every recipient with their state and error, filtered and paged, linked to their account.
+- `/admin/releases/manage` (`?app=`): adding, importing from GitHub, review requests, a new program's introduction, the version board and opt-outs, the existing `AdminReleases` / `ReleaseTools` (still loading in the browser).
+- `/admin/reviews` (`?app=&status=&stars=&comment=&sort=&q=`): each program's average and waiting count, tick many and publish / hide / back to waiting / delete, "Publish the good ones", the auto-publish rule. `/admin/reviews/[id]`: one review with its actions and the person's other reviews. `AdminReviews` is gone.
