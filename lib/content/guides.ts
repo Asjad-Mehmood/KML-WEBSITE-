@@ -7,6 +7,8 @@ export interface Guide {
   description: string;
   category: GuideCategory;
   published: string; // ISO date
+  /** ISO date of the last real change to the text, when there was one after publishing */
+  updated?: string;
   /** The program the guide is about, for its closing panel (Excel to KML when left out) */
   product?: "traverse" | "roadpro" | "slope" | "pfm";
 }

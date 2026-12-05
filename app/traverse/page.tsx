@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { liveVersion } from "@/lib/toolkit/liveVersion";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -38,7 +39,7 @@ import {
   TRAVERSE_SAMPLES,
   TRAVERSE_SCREENS,
   TRAVERSE_STEPS,
-  TRAVERSE_VERSION,
+  TRAVERSE_VERSION as TRAVERSE_VERSION_FALLBACK,
 } from "@/lib/products/traverse";
 import { SITE_URL, jsonLd, openGraphFor } from "@/lib/content/site";
 
@@ -58,7 +59,7 @@ export const metadata: Metadata = {
   },
 };
 
-const structuredData = {
+const structuredDataFor = (version: string) => ({
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -68,7 +69,7 @@ const structuredData = {
       applicationCategory: "BusinessApplication",
       applicationSubCategory: "Surveying software",
       operatingSystem: "Web browser, Windows 10, Windows 11",
-      softwareVersion: TRAVERSE_VERSION,
+      softwareVersion: version,
       datePublished: TRAVERSE_RELEASED,
       ...(TRAVERSE_FILES.setup.href
         ? { downloadUrl: TRAVERSE_FILES.setup.href.startsWith("http") ? TRAVERSE_FILES.setup.href : `${SITE_URL}${TRAVERSE_FILES.setup.href}` }
@@ -88,7 +89,7 @@ const structuredData = {
       duration: TRAVERSE_FILES.video.duration,
     },
   ],
-};
+});
 
 // The hero: how the app is used, step by step (each screen flips over to the next)
 const HERO_STEPS: FlipStep[] = [
@@ -118,11 +119,15 @@ function SectionHead({ id, eyebrow, title, text, Icon }: { id: string; eyebrow: 
   );
 }
 
-export default function TraversePage() {
+// rebuilt every hour, so the version shown follows new releases
+export const revalidate = 3600;
+
+export default async function TraversePage() {
+  const TRAVERSE_VERSION = await liveVersion("traverse", TRAVERSE_VERSION_FALLBACK);
   const comingSoon = !TRAVERSE_FILES.setup.href;
   return (
     <PageShell>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structuredData) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structuredDataFor(TRAVERSE_VERSION)) }} />
       <div className="max-w-[1140px] mx-auto px-5 sm:px-8">
         <nav aria-label="Breadcrumb" className="text-[12.5px] text-slate-500 mb-5">
           <ol className="flex flex-wrap items-center gap-1.5">

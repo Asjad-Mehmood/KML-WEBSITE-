@@ -5,8 +5,8 @@
 // edit those files here). Calculations are kept in the SurveyX Digital account (lib/products/slopeJobs.ts).
 
 export const SLOPE_NAME = "Slope Calculator";
-export const SLOPE_VERSION = "1.1.0";
-export const SLOPE_RELEASED = "2026-11-11";
+export const SLOPE_VERSION = "1.3.0";
+export const SLOPE_RELEASED = "2026-11-29";
 
 export const SLOPE_PAGE = "/slope-calculation";
 export const SLOPE_APP = "/slope-calculation/app";

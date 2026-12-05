@@ -5,9 +5,9 @@
 // the app's own code list); keep them the same when the default codes change.
 
 export const AUTO_DRAFT_NAME = "Auto Drafting";
-export const AUTO_DRAFT_VERSION = "1.0.1";
+export const AUTO_DRAFT_VERSION = "1.1.0";
 /** The first release's date (empty would show the product as "Coming soon") */
-export const AUTO_DRAFT_RELEASED = "2026-11-15";
+export const AUTO_DRAFT_RELEASED = "2026-11-27";
 
 export const AUTO_DRAFT_PAGE = "/auto-draft";
 export const AUTO_DRAFT_CODES_PAGE = "/auto-draft/codes";

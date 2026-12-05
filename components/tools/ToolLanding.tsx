@@ -54,7 +54,7 @@ export default function ToolLanding({ slug, notes }: { slug: string; notes?: Rea
   };
   return (
     <PageShell>
-      <BreadcrumbStructuredData name={tool.name} path={`/tools/${slug}`} />
+      <BreadcrumbStructuredData name={tool.name} path={`/tools/${slug}`} parents={[{ name: "Free tools", path: "/tools" }]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(app) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faq) }} />
       <div className="max-w-[1140px] mx-auto px-5 sm:px-8">

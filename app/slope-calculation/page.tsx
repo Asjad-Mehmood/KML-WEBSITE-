@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { liveVersion } from "@/lib/toolkit/liveVersion";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -24,7 +25,7 @@ import {
 import PageShell from "../../components/PageShell";
 import ProductReviews from "../../components/ProductReviews";
 import SlopeDownload, { SlopeReleaseInfo } from "../../components/SlopeDownload";
-import { SLOPE_APP, SLOPE_FAQ, SLOPE_FEATURES, SLOPE_FILES, SLOPE_NAME, SLOPE_PAGE, SLOPE_RELEASED, SLOPE_STEPS, SLOPE_VERSION } from "@/lib/products/slope";
+import { SLOPE_APP, SLOPE_FAQ, SLOPE_FEATURES, SLOPE_FILES, SLOPE_NAME, SLOPE_PAGE, SLOPE_RELEASED, SLOPE_STEPS, SLOPE_VERSION as SLOPE_VERSION_FALLBACK } from "@/lib/products/slope";
 import { SITE_URL, jsonLd, openGraphFor } from "@/lib/content/site";
 
 const TITLE = "Slope & Gradient Calculator with Chainage Levels";
@@ -43,21 +44,21 @@ export const metadata: Metadata = {
   },
 };
 
-const structuredData = {
+const structuredDataFor = (version: string) => ({
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   name: SLOPE_NAME,
   description: DESCRIPTION,
   applicationCategory: "BusinessApplication",
   operatingSystem: "Windows 10, Windows 11, Web browser",
-  softwareVersion: SLOPE_VERSION,
+  softwareVersion: version,
   datePublished: SLOPE_RELEASED,
   url: `${SITE_URL}${SLOPE_PAGE}`,
   installUrl: `${SITE_URL}${SLOPE_APP}`,
   image: `${SITE_URL}${SLOPE_FILES.shots.calculator.src}`,
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   publisher: { "@id": `${SITE_URL}/#organization` },
-};
+});
 
 const FEATURE_ICONS = [Calculator, Ruler, LineChart, SplitSquareHorizontal, Telescope, GraduationCap, FileSpreadsheet, Cloud];
 
@@ -90,10 +91,14 @@ function SectionHead({ id, eyebrow, title, text, Icon }: { id: string; eyebrow: 
 
 const outline = "inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-200 text-slate-700 text-sm font-semibold hover:bg-slate-50 cursor-pointer";
 
-export default function SlopeCalculatorPage() {
+// rebuilt every hour, so the version shown follows new releases
+export const revalidate = 3600;
+
+export default async function SlopeCalculatorPage() {
+  const SLOPE_VERSION = await liveVersion("slope", SLOPE_VERSION_FALLBACK);
   return (
     <PageShell>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structuredData) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structuredDataFor(SLOPE_VERSION)) }} />
       <div className="max-w-[1140px] mx-auto px-5 sm:px-8">
         <nav aria-label="Breadcrumb" className="text-[12.5px] text-slate-500 mb-5">
           <ol className="flex flex-wrap items-center gap-1.5">

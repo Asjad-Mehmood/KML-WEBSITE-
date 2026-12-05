@@ -103,16 +103,15 @@ export function FaqStructuredData({ short = false, home = false }: { short?: boo
 }
 
 /** Breadcrumb trail for a page one level below home. */
-export function BreadcrumbStructuredData({ name, path }: { name: string; path: string }) {
+/** Home › (parents) › this page. `parents` are the section pages in between, such as Guides */
+export function BreadcrumbStructuredData({ name, path, parents = [] }: { name: string; path: string; parents?: { name: string; path: string }[] }) {
+  const trail = [{ name: "Home", path: "" }, ...parents, { name, path }];
   return (
     <JsonLd
       data={{
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-          { "@type": "ListItem", position: 2, name, item: `${SITE_URL}${path}` },
-        ],
+        itemListElement: trail.map((t, i) => ({ "@type": "ListItem", position: i + 1, name: t.name, item: `${SITE_URL}${t.path}` })),
       }}
     />
   );
