@@ -6,7 +6,8 @@ import { ShareButton, useShared } from "./share";
 import { convertUnit, parseNumber, type Unit } from "@/lib/geo/toolMath";
 
 /** Type a value in one unit and see it in every other unit of the list. */
-export default function UnitConverter({ units, start, value: startValue }: { units: Unit[]; start: string; value: string }) {
+/** `quick`: common starting points, one tap each ([value, unit id]) */
+export default function UnitConverter({ units, start, value: startValue, quick = [] }: { units: Unit[]; start: string; value: string; quick?: ([string, string] | [string, string, string])[] }) {
   const get = useShared();
   const [value, setValue] = useState(() => get("v", startValue));
   const [from, setFrom] = useState(() => {
@@ -27,6 +28,18 @@ export default function UnitConverter({ units, start, value: startValue }: { uni
           <Field label="Value" value={value} onChange={setValue} error={value.trim() && v === null ? "Not a number" : null} />
           <Choice label="From" value={from} onChange={setFrom} options={units.map((u) => ({ value: u.id, label: u.name }))} />
           {src.note && <p className="text-[12.5px] text-slate-500">{src.note}</p>}
+          {quick.length > 0 && (
+            <div className="flex flex-wrap gap-1.5" role="group" aria-label="Common conversions">
+              {quick.map(([q, id, label]) => {
+                const u = units.find((x) => x.id === id);
+                return u ? (
+                  <button key={q + id} type="button" onClick={() => { setValue(q); setFrom(id); }} className="px-2.5 py-1 rounded-full bg-blue-50 border border-blue-100 text-[12.5px] font-semibold text-[#0058b9] hover:bg-blue-100 cursor-pointer">
+                    {label ?? `${q} ${u.name.replace(/ \(.*\)$/, "")}`}
+                  </button>
+                ) : null;
+              })}
+            </div>
+          )}
           {v !== null && <ShareButton title="Unit conversion" params={{ v: value.trim(), u: from }} />}
         </div>
       </Card>

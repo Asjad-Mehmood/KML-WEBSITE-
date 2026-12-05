@@ -1,14 +1,6 @@
-import ToolWorkspace from "../../../../components/tools/ToolWorkspace";
-import { toolUseMetadata } from "@/lib/geo/toolMeta";
-import CurveClient from "../CurveClient";
+import { toolUseRedirect } from "@/lib/geo/toolMeta";
 
-const SLUG = "horizontal-curve";
-export const metadata = toolUseMetadata(SLUG);
-
-export default function Page() {
-  return (
-    <ToolWorkspace slug={SLUG}>
-      <CurveClient />
-    </ToolWorkspace>
-  );
+// The tool is on its front page now: old links and shared links (with their values) go there
+export default async function Page({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  toolUseRedirect("horizontal-curve", await searchParams);
 }

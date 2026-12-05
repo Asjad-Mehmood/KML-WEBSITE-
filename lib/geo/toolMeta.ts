@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { permanentRedirect } from "next/navigation";
 import { toolBySlug } from "@/lib/geo/tools";
 import { openGraphFor } from "@/lib/content/site";
 
@@ -13,16 +14,13 @@ export function toolMetadata(slug: string): Metadata {
   };
 }
 
-/** The tool itself (/tools/<slug>/use): searches land on its front page instead. */
-export function toolUseMetadata(slug: string): Metadata {
-  const t = toolBySlug(slug)!;
-  const title = `${t.name} — free tool | Excel to KML`;
-  return {
-    title: { absolute: title },
-    description: t.description,
-    alternates: { canonical: `/tools/${slug}` },
-    robots: { index: false, follow: true },
-    // shared links show this tool, not the home page
-    openGraph: openGraphFor(`/tools/${slug}/use`, title, t.description),
-  };
+/**
+ * /tools/<slug>/use, where each tool used to live on its own: it now sits at the top of its front
+ * page, so the old address (and any shared link with values) goes there for good.
+ */
+export function toolUseRedirect(slug: string, params: Record<string, string | string[] | undefined>): never {
+  const q = new URLSearchParams();
+  for (const [k, v] of Object.entries(params)) if (typeof v === "string") q.set(k, v);
+  const query = q.toString();
+  permanentRedirect(`/tools/${slug}${query ? `?${query}` : ""}#calculator`);
 }

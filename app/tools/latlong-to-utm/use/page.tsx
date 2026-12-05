@@ -1,14 +1,6 @@
-import ToolWorkspace from "../../../../components/tools/ToolWorkspace";
-import { toolUseMetadata } from "@/lib/geo/toolMeta";
-import UtmClient from "../UtmClient";
+import { toolUseRedirect } from "@/lib/geo/toolMeta";
 
-const SLUG = "latlong-to-utm";
-export const metadata = toolUseMetadata(SLUG);
-
-export default function Page() {
-  return (
-    <ToolWorkspace slug={SLUG}>
-      <UtmClient />
-    </ToolWorkspace>
-  );
+// The tool is on its front page now: old links and shared links (with their values) go there
+export default async function Page({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  toolUseRedirect("latlong-to-utm", await searchParams);
 }

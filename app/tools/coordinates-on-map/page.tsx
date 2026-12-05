@@ -1,6 +1,7 @@
 import Link from "next/link";
 import ToolLanding from "../../../components/tools/ToolLanding";
 import { toolMetadata } from "@/lib/geo/toolMeta";
+import MapClient from "./MapClient";
 
 const SLUG = "coordinates-on-map";
 export const metadata = toolMetadata(SLUG);
@@ -9,6 +10,7 @@ export default function Page() {
   return (
     <ToolLanding
       slug={SLUG}
+      tool={<MapClient />}
       notes={
         <>
           <h2>Getting a precise point</h2>

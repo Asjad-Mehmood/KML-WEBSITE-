@@ -1,6 +1,7 @@
 import Link from "next/link";
 import ToolLanding from "../../../components/tools/ToolLanding";
 import { toolMetadata } from "@/lib/geo/toolMeta";
+import CurveClient from "./CurveClient";
 
 const SLUG = "horizontal-curve";
 export const metadata = toolMetadata(SLUG);
@@ -9,6 +10,7 @@ export default function Page() {
   return (
     <ToolLanding
       slug={SLUG}
+      tool={<CurveClient />}
       notes={
         <>
           <h2>The curve elements</h2>

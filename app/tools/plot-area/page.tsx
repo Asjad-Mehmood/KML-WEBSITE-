@@ -1,6 +1,7 @@
 import Link from "next/link";
 import ToolLanding from "../../../components/tools/ToolLanding";
 import { toolMetadata } from "@/lib/geo/toolMeta";
+import PlotClient from "./PlotClient";
 
 const SLUG = "plot-area";
 export const metadata = toolMetadata(SLUG);
@@ -9,6 +10,7 @@ export default function Page() {
   return (
     <ToolLanding
       slug={SLUG}
+      tool={<PlotClient />}
       notes={
         <>
           <h2>Getting the right area</h2>

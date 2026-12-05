@@ -1,14 +1,6 @@
-import ToolWorkspace from "../../../../components/tools/ToolWorkspace";
-import { toolUseMetadata } from "@/lib/geo/toolMeta";
-import MapClient from "../MapClient";
+import { toolUseRedirect } from "@/lib/geo/toolMeta";
 
-const SLUG = "coordinates-on-map";
-export const metadata = toolUseMetadata(SLUG);
-
-export default function Page() {
-  return (
-    <ToolWorkspace slug={SLUG}>
-      <MapClient />
-    </ToolWorkspace>
-  );
+// The tool is on its front page now: old links and shared links (with their values) go there
+export default async function Page({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  toolUseRedirect("coordinates-on-map", await searchParams);
 }

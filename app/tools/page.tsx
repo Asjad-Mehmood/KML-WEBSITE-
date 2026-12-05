@@ -49,15 +49,12 @@ export default function ToolsIndex() {
                       <span className="block text-[16px] font-bold text-slate-900 group-hover:text-[#0071e3]">{t.name}</span>
                       <span className="mt-2 block text-[13.5px] text-slate-600 leading-relaxed">{t.description}</span>
                     </Link>
-                    <span className="mt-auto pt-4 flex flex-wrap items-center gap-2">
+                    <span className="mt-auto pt-4">
                       <Link
-                        href={`/tools/${t.slug}/use`}
+                        href={`/tools/${t.slug}#calculator`}
                         className="inline-flex items-center gap-1 px-3.5 py-2 rounded-lg bg-[#0071e3] hover:bg-[#0077ed] text-white text-[13px] font-semibold"
                       >
-                        Use the tool <ArrowRight className="w-4 h-4" aria-hidden />
-                      </Link>
-                      <Link href={`/tools/${t.slug}`} className="px-3 py-2 text-[13px] font-semibold text-slate-600 hover:text-[#0071e3]">
-                        About it
+                        Open the tool <ArrowRight className="w-4 h-4" aria-hidden />
                       </Link>
                     </span>
                   </li>

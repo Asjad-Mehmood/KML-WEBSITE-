@@ -1,6 +1,10 @@
 import Link from "next/link";
 import ToolLanding from "../../../components/tools/ToolLanding";
 import { toolMetadata } from "@/lib/geo/toolMeta";
+import UnitConverter from "../../../components/tools/UnitConverter";
+import { AREA_UNITS } from "@/lib/geo/toolMath";
+import GuideTable from "../../../components/GuideTable";
+import { chartValue, unitName } from "@/lib/geo/unitChart";
 
 const SLUG = "area-converter";
 export const metadata = toolMetadata(SLUG);
@@ -9,8 +13,16 @@ export default function Page() {
   return (
     <ToolLanding
       slug={SLUG}
+      tool={<UnitConverter units={AREA_UNITS} start="kanal" value="1" quick={[["1", "kanal"], ["1", "marla"], ["1", "acre"], ["1", "ha"], ["1000", "ft2", "1,000 ft²"], ["1", "guntha"]]} />}
       notes={
         <>
+          <h2>Land area conversion chart</h2>
+          <GuideTable
+            head={["1 of", ...["m2", "ft2", "marla", "kanal", "acre"].map((id) => unitName(AREA_UNITS, id))]}
+            rows={["kanal", "marla", "acre", "ha", "guntha", "cent", "feddan", "dunam", "kanal225", "marla225"].map((id) => [unitName(AREA_UNITS, id), ...["m2", "ft2", "marla", "kanal", "acre"].map((to) => chartValue(AREA_UNITS, id, to))])}
+            caption="Kanal and marla here are the standard (revenue) ones of 272.25 ft² a marla; the 225 ft² society versions are in the last two rows."
+          />
+
           <h2>Local land units</h2>
           <ul>
             <li>

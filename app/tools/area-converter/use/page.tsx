@@ -1,15 +1,6 @@
-import ToolWorkspace from "../../../../components/tools/ToolWorkspace";
-import { toolUseMetadata } from "@/lib/geo/toolMeta";
-import UnitConverter from "../../../../components/tools/UnitConverter";
-import { AREA_UNITS } from "@/lib/geo/toolMath";
+import { toolUseRedirect } from "@/lib/geo/toolMeta";
 
-const SLUG = "area-converter";
-export const metadata = toolUseMetadata(SLUG);
-
-export default function Page() {
-  return (
-    <ToolWorkspace slug={SLUG}>
-      <UnitConverter units={AREA_UNITS} start="kanal" value="1" />
-    </ToolWorkspace>
-  );
+// The tool is on its front page now: old links and shared links (with their values) go there
+export default async function Page({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  toolUseRedirect("area-converter", await searchParams);
 }

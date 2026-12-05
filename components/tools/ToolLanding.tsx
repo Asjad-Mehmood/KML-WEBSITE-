@@ -24,8 +24,8 @@ function UseButton({ href, big = false }: { href: string; big?: boolean }) {
 }
 
 /**
- * A tool's front page: what it does, how to use it, a worked example and questions, with
- * "Use the tool" buttons that open the tool itself at /tools/<slug>/use.
+ * A tool's front page: the tool itself at the top (or, without one, a worked example and a
+ * button), then what it does, how to use it and questions.
  */
 /** `tool`: the tool itself, shown at the top of the page instead of the example, for tools people
  *  arrive at from search wanting an answer straight away (the slope calculator) */
