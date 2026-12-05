@@ -36,18 +36,20 @@ import {
   AUTO_DRAFT_STEPS,
   AUTO_DRAFT_VERSION,
 } from "@/lib/products/autoDraft";
-import { SITE_URL, jsonLd, openGraphFor, companyTitle } from "@/lib/content/site";
+import { SITE_URL, jsonLd, openGraphFor } from "@/lib/content/site";
 
-const TITLE = "Auto Drafting: survey points to a finished CAD drawing";
+const TITLE = "Auto Drafting: Survey Points to CAD Drawing";
+/** For search results: short enough (under 155 characters) that Google shows it whole */
+const META = "Turn field-coded survey points into a finished CAD drawing in minutes: lines, symbols, contours, DXF, PDF and KML. Free for Windows.";
 const DESCRIPTION =
   "Free Windows program for surveyors: open the day's survey (CSV, Excel, Leica GSI, Sokkia SDR, Nikon RAW) and Auto Drafting joins the lines by their field codes, places the symbols, writes the levels, draws contours and saves a DXF for AutoCAD, a PDF on a sheet with your title block and a KML for Google Earth.";
 
 export const metadata: Metadata = {
-  title: companyTitle(TITLE),
-  description: DESCRIPTION,
+  title: { absolute: TITLE },
+  description: META,
   alternates: { canonical: AUTO_DRAFT_PAGE },
   openGraph: {
-    ...openGraphFor(AUTO_DRAFT_PAGE, `${TITLE} | SurveyX Digital`, DESCRIPTION),
+    ...openGraphFor(AUTO_DRAFT_PAGE, TITLE, META),
     images: [{ url: AUTO_DRAFT_FILES.shots.contours.src, width: 1360, height: 860, alt: "Auto Drafting: a surveyed plot drawn from its field codes, with contours, on an A3 sheet" }],
   },
 };

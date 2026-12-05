@@ -5,9 +5,10 @@ import { DEFAULT_TITLE, SITE_DESCRIPTION, openGraphFor } from "@/lib/content/sit
 import { HOME_HEROES, getExtraSettings } from "@/lib/content/siteSettings";
 import { publicStats } from "@/lib/content/publicStats";
 import { frontPageData } from "@/lib/toolkit/frontPage";
+import { latestRelease } from "@/lib/products/latestReleaseServer";
 import ToolkitHome from "@/components/toolkit/home/ToolkitHome";
 import ToolkitStructuredData from "@/components/toolkit/home/ToolkitStructuredData";
-import { TOOLKIT_DESCRIPTION, TOOLKIT_TITLE } from "@/lib/toolkit/homeFaq";
+import { HOME_DESCRIPTION, HOME_TITLE } from "@/lib/toolkit/homeFaq";
 import { homeNews, homeReviews } from "@/lib/toolkit/homeNews";
 
 // Built once and kept; saving the hero choice in Admin → Settings builds it again at once,
@@ -24,10 +25,10 @@ async function heroOf() {
 export async function generateMetadata(): Promise<Metadata> {
   if ((await heroOf().catch(() => "new")) === "toolkit") {
     return {
-      title: { absolute: `${TOOLKIT_TITLE} | SurveyX Digital` },
-      description: TOOLKIT_DESCRIPTION,
+      title: { absolute: HOME_TITLE },
+      description: HOME_DESCRIPTION,
       alternates: { canonical: "/" },
-      openGraph: openGraphFor("/", `${TOOLKIT_TITLE} | SurveyX Digital`, TOOLKIT_DESCRIPTION),
+      openGraph: openGraphFor("/", HOME_TITLE, HOME_DESCRIPTION),
     };
   }
   return { alternates: { canonical: "/" }, openGraph: openGraphFor("/", DEFAULT_TITLE, SITE_DESCRIPTION) };
@@ -35,12 +36,13 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function Home() {
   // the Survey Toolkit hub (as on /toolkit) only while the Toolkit is open to everyone
-  const [hero, stats] = await Promise.all([heroOf(), publicStats()]);
+  const [hero, stats, release] = await Promise.all([heroOf(), publicStats(), latestRelease().catch(() => null)]);
+  const version = release?.tag_name ?? null;
   if (hero === "toolkit") {
     const [{ tools, toolkitVersion }, news, reviews] = await Promise.all([frontPageData(), homeNews(), homeReviews()]);
     return (
       <>
-        <HomeStructuredData />
+        <HomeStructuredData version={version} />
         <ToolkitStructuredData path="/" version={toolkitVersion} />
         <ToolkitHome tools={tools} toolkitVersion={toolkitVersion} news={news} reviews={reviews} />
       </>
@@ -48,7 +50,7 @@ export default async function Home() {
   }
   return (
     <>
-      <HomeStructuredData />
+      <HomeStructuredData version={version} />
       {/* the same questions the home page shows: about every program, or the classic page's shorter FAQ */}
       {hero === "classic" ? <FaqStructuredData short /> : <FaqStructuredData home />}
       <HomeClient heroStyle={hero} stats={stats} />

@@ -34,8 +34,8 @@ export default function AutoDraftHero() {
         </div>
         <h1 id="ad-h" className="mt-5 text-[44px] sm:text-[60px] font-black tracking-tight leading-[1.02] text-slate-900">
           Auto Drafting
+          <span className="block mt-2 text-[20px] sm:text-[24px] font-bold tracking-tight text-[#0071e3]">Survey points to a finished CAD drawing</span>
         </h1>
-        <p className="mt-2 text-[20px] sm:text-[24px] font-bold tracking-tight text-[#0071e3]">Survey points to a finished drawing</p>
         <p className="mt-4 max-w-[560px] text-[15.5px] sm:text-[17px] leading-relaxed text-slate-600">
           Open the day&apos;s survey and Auto Drafting joins the lines by their field codes, places the symbols, writes the levels, draws the contours and
           puts it all on a sheet with your title block. Save a DXF for AutoCAD, a PDF to print and a KML for Google Earth.

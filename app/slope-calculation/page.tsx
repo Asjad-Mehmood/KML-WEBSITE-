@@ -25,18 +25,20 @@ import PageShell from "../../components/PageShell";
 import ProductReviews from "../../components/ProductReviews";
 import SlopeDownload, { SlopeReleaseInfo } from "../../components/SlopeDownload";
 import { SLOPE_APP, SLOPE_FAQ, SLOPE_FEATURES, SLOPE_FILES, SLOPE_NAME, SLOPE_PAGE, SLOPE_RELEASED, SLOPE_STEPS, SLOPE_VERSION } from "@/lib/products/slope";
-import { SITE_URL, jsonLd, openGraphFor, companyTitle } from "@/lib/content/site";
+import { SITE_URL, jsonLd, openGraphFor } from "@/lib/content/site";
 
-const TITLE = "Slope Calculator: slope, gradient and chainage levels";
+const TITLE = "Slope & Gradient Calculator with Chainage Levels";
+/** For search results: short enough (under 155 characters) that Google shows it whole */
+const META = "Calculate slope, gradient and the level at every chainage from two levels. Live profile, level book, Excel and PDF reports. Free online and on Windows.";
 const DESCRIPTION =
   "Free slope calculator for surveyors and site engineers: slope %, slope per metre and 1 in N from two levels and chainages, the level at every chainage, a live profile, crossfall, a level book with checks, and Excel, PDF and CSV reports. In the browser, offline, and on Windows.";
 
 export const metadata: Metadata = {
-  title: companyTitle(TITLE),
-  description: DESCRIPTION,
+  title: { absolute: TITLE },
+  description: META,
   alternates: { canonical: SLOPE_PAGE },
   openGraph: {
-    ...openGraphFor(SLOPE_PAGE, `${TITLE} | SurveyX Digital`, DESCRIPTION),
+    ...openGraphFor(SLOPE_PAGE, TITLE, META),
     images: [{ url: SLOPE_FILES.shots.calculator.src, width: 1440, height: 900, alt: "Slope Calculator: a falling slope of −1.500 % from 1+000 to 1+250 with its profile" }],
   },
 };
@@ -110,7 +112,7 @@ export default function SlopeCalculatorPage() {
               Web app and Windows · version {SLOPE_VERSION}
             </p>
             <h1 className="mt-4 text-[32px] sm:text-[44px] font-extrabold tracking-tight text-slate-900 leading-[1.08]">
-              Slope Calculator: the slope and every level <span className="text-[#0071e3]">from two points</span>
+              Slope Calculator with <span className="text-[#0071e3]">Chainage and Level Book</span>
             </h1>
             <p className="mt-4 text-[16px] sm:text-[17px] text-slate-600 leading-relaxed">
               Enter the start and end level and chainage. Get the slope, the gradient and the level at every station, with a live profile, crossfall, a

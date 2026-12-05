@@ -31,18 +31,20 @@ import {
   PFM_REQUIREMENTS,
   PFM_VERSION,
 } from "@/lib/products/folderManager";
-import { SITE_URL, jsonLd, openGraphFor, companyTitle } from "@/lib/content/site";
+import { SITE_URL, jsonLd, openGraphFor } from "@/lib/content/site";
 
-const TITLE = "Project Folder Manager for Windows";
+const TITLE = "Project Folder Manager for Survey & Civil Projects";
+/** For search results: short enough (under 155 characters) that Google shows it whole */
+const META = "Manage your project master folder in one screen: instant search, copy, move, bulk rename and drive space. Free for Windows.";
 const DESCRIPTION =
   "One screen for your project's master folder: every module from Admin to Archive by discipline, instant search, copy, move and bulk rename, and drive space. Free for Windows.";
 
 export const metadata: Metadata = {
-  title: companyTitle(TITLE),
-  description: DESCRIPTION,
+  title: { absolute: TITLE },
+  description: META,
   alternates: { canonical: "/project-folder-manager" },
   openGraph: {
-    ...openGraphFor("/project-folder-manager", `${TITLE} | SurveyX Digital`, DESCRIPTION),
+    ...openGraphFor("/project-folder-manager", TITLE, META),
     images: [{ url: PFM_FILES.shots.main.src, width: PFM_FILES.shots.main.width, height: PFM_FILES.shots.main.height, alt: "Project Folder Manager: the project's eleven modules by discipline" }],
   },
 };
