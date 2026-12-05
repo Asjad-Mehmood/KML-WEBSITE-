@@ -275,7 +275,7 @@ export default function Navbar({ onDownloadClick }: { onDownloadClick: () => voi
                 )}
               </div>
             ) : (
-              <Link href={loginHref} className="hidden sm:block whitespace-nowrap px-3 lg:px-4 py-2 text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors">
+              <Link href={loginHref} prefetch={false} className="hidden sm:block whitespace-nowrap px-3 lg:px-4 py-2 text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors">
                 Sign in
               </Link>
             )}
@@ -331,7 +331,7 @@ export default function Navbar({ onDownloadClick }: { onDownloadClick: () => voi
           </nav>
           <div className="mt-8 flex flex-col gap-4">
             {!user ? (
-              <Link href={loginHref} onClick={() => setMobileMenuOpen(false)} className="w-full py-4 rounded-2xl bg-slate-100 text-slate-900 border border-black/5 font-bold text-lg text-center active:scale-95 transition-transform">
+              <Link href={loginHref} prefetch={false} onClick={() => setMobileMenuOpen(false)} className="w-full py-4 rounded-2xl bg-slate-100 text-slate-900 border border-black/5 font-bold text-lg text-center active:scale-95 transition-transform">
                 Sign In
               </Link>
             ) : (

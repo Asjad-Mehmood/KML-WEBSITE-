@@ -151,7 +151,7 @@ export default function ToolLanding({ slug, notes }: { slug: string; notes?: Rea
             </ul>
           </div>
           {notes && (
-            <div className="text-[15px] text-slate-700 leading-relaxed space-y-4 [&_h2]:text-[20px] [&_h2]:font-extrabold [&_h2]:tracking-tight [&_h2]:text-slate-900 [&_h2]:pt-2 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1.5 [&_code]:text-[13px] [&_code]:bg-slate-100 [&_code]:px-1 [&_code]:rounded [&_a]:text-[#0071e3] [&_a:hover]:underline">
+            <div className="text-[15px] text-slate-700 leading-relaxed space-y-4 [&_h2]:text-[20px] [&_h2]:font-extrabold [&_h2]:tracking-tight [&_h2]:text-slate-900 [&_h2]:pt-2 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1.5 [&_code]:text-[13px] [&_code]:bg-slate-100 [&_code]:px-1 [&_code]:rounded [&_a]:text-[#0071e3] [&_a]:underline [&_a]:underline-offset-2">
               {notes}
             </div>
           )}

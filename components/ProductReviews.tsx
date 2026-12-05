@@ -59,7 +59,7 @@ export default function ProductReviews({ product, name }: { product: string; nam
 
 function Stars({ n, big = false }: { n: number; big?: boolean }) {
   return (
-    <span className="inline-flex" aria-label={`${n} of 5 stars`}>
+    <span className="inline-flex" role="img" aria-label={`${n} of 5 stars`}>
       {[1, 2, 3, 4, 5].map((i) => (
         <Star key={i} className={`${big ? "w-5 h-5" : "w-4 h-4"} ${i <= n ? "fill-amber-400 text-amber-400" : "text-slate-300"}`} aria-hidden />
       ))}

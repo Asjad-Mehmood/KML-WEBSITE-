@@ -192,16 +192,16 @@ export default function ToolkitHome({
             <div>
               <h1 id="hero-h" className="text-[38px] sm:text-[54px] font-extrabold leading-[1.04] tracking-tight text-[#071a44]">
                 {/* the words people search for lead the heading, as the small line above the big one */}
-                <span className="ho-enter ho-enter-0 block text-[12px] font-bold uppercase leading-normal tracking-[0.16em] text-[#1e4fd8]">
+                <span className="ho-enter ho-rise ho-enter-0 block text-[12px] font-bold uppercase leading-normal tracking-[0.16em] text-[#1e4fd8]">
                   Free survey software for Windows
                 </span>
-                <span className="ho-enter ho-enter-1 block mt-4">
+                <span className="ho-enter ho-rise ho-enter-1 block mt-4">
                   Every survey tool.
                   <br />
                   One download. <span className="ho-h-mark relative z-0">Always up to date.</span>
                 </span>
               </h1>
-              <p className="ho-enter ho-enter-2 mt-5 max-w-xl text-[17px] leading-relaxed text-slate-600">
+              <p className="ho-enter ho-rise ho-enter-2 mt-5 max-w-xl text-[17px] leading-relaxed text-slate-600">
                 One download installs Excel to KML, RoadPro, Traverse &amp; Level, Project Folder Manager, Slope Calculator and Auto Drafting, and keeps every one of them up to
                 date by itself.
               </p>

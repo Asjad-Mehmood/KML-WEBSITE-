@@ -30,6 +30,13 @@
   from { opacity: 0; translate: 0 14px; }
   to { opacity: 1; translate: 0 0; }
 }
+/* the hero's heading and text only rise into place: text that starts invisible doesn't count as the
+   page's main content (Largest Contentful Paint), so Google would measure a later, smaller element */
+.ho-root .ho-enter.ho-rise { animation-name: ho-rise; }
+@keyframes ho-rise {
+  from { translate: 0 14px; }
+  to { translate: 0 0; }
+}
 @keyframes ho-enter-graphic {
   from { opacity: 0; translate: 0 22px; scale: 0.98; }
   to { opacity: 1; translate: 0 0; scale: 1; }
@@ -231,11 +238,13 @@
   border-radius: 999px;
   filter: blur(60px);
   pointer-events: none;
+  /* drawn once and moved as a layer: redrawing a 60px blur every frame is costly on phones */
+  will-change: transform;
 }
 .ho-root .ho-h-blob-1 { animation: ho-h-drift1 20s ease-in-out infinite alternate; }
 .ho-root .ho-h-blob-2 { animation: ho-h-drift2 26s ease-in-out infinite alternate; }
-@keyframes ho-h-drift1 { to { transform: translate(-60px, 40px) scale(1.08); } }
-@keyframes ho-h-drift2 { to { transform: translate(50px, -30px) scale(0.94); } }
+@keyframes ho-h-drift1 { to { transform: translate(-60px, 40px); } }
+@keyframes ho-h-drift2 { to { transform: translate(50px, -30px); } }
 /* "Always up to date." stays plain: no highlight or line under it */
 .ho-root .ho-h-mark {
   white-space: nowrap;

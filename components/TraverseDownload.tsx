@@ -68,7 +68,7 @@ export function TraverseReleaseInfo() {
     <div className="mt-2 text-center text-[12.5px] text-slate-500">
       {facts.length > 0 && <p>{facts.join(" · ")}</p>}
       {r.sha256Hash && (
-        <p className="mt-0.5 font-mono text-[11px] text-slate-400 break-all" title="SHA-256 of the installer">
+        <p className="mt-0.5 font-mono text-[11px] text-slate-500 break-all" title="SHA-256 of the installer">
           SHA-256 {r.sha256Hash}
         </p>
       )}

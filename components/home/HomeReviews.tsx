@@ -79,7 +79,7 @@ export default function HomeReviews() {
 
 function Stars({ n }: { n: number }) {
   return (
-    <span className="inline-flex" aria-label={`${n} of 5 stars`}>
+    <span className="inline-flex" role="img" aria-label={`${n} of 5 stars`}>
       {[1, 2, 3, 4, 5].map((i) => (
         <Star key={i} className={`w-3.5 h-3.5 ${i <= n ? "fill-amber-400 text-amber-400" : "text-slate-300"}`} aria-hidden />
       ))}
