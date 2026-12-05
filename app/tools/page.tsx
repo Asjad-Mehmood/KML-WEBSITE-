@@ -11,7 +11,7 @@ import ToolCta from "../../components/tools/ToolCta";
 
 const TITLE = "Free Survey and Coordinate Tools";
 const DESCRIPTION =
-  "Free calculators for surveyors, engineers and landowners: coordinates on a map, DMS and UTM converters, distance and bearing, plot area, slope, traverse and level adjustment, and land area and length units. They work in your browser, with no sign-up.";
+  "Free survey calculators in your browser, no sign-up: UTM and DMS converters, distance and bearing, plot area, slope, traverse adjustment and curves.";
 
 export const metadata: Metadata = {
   title: TITLE,

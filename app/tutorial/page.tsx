@@ -7,9 +7,9 @@ import WebAppLink from "@/components/WebAppLink";
 import { MAIN_STEPS, MORE_FEATURES } from "@/lib/content/tutorial";
 import { SITE_URL, jsonLd, openGraphFor, excelTitle } from "@/lib/content/site";
 
-const TITLE = "App Tutorial: Excel Survey Points to Google Earth";
+const TITLE = "Tutorial: Excel Survey Points to Google Earth";
 const DESCRIPTION =
-  "A step-by-step walkthrough of Excel to KML with screenshots: load your points, choose the grid, prove it with a known mark and save KMZ, KML, Excel, PDF or DXF.";
+  "Step-by-step Excel to KML walkthrough with screenshots: load your points, choose the grid, check a known mark and save KMZ, KML, Excel, PDF or DXF.";
 
 export const metadata: Metadata = {
   title: { absolute: excelTitle(TITLE) },

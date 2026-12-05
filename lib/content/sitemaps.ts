@@ -14,7 +14,7 @@ import { isIndexedSystem } from "@/lib/geo/indexedSystems";
 
 // Update this when the pages' content really changes. A date that changes on
 // every request makes Google ignore lastmod for the whole site.
-const CONTENT_UPDATED = "2026-10-24";
+const CONTENT_UPDATED = "2026-12-05";
 
 export interface Entry {
   path: string;

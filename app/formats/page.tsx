@@ -9,7 +9,7 @@ import { openGraphFor, excelTitle } from "@/lib/content/site";
 
 const TITLE = "File Formats";
 const DESCRIPTION =
-  "The files Excel to KML opens — Excel, CSV, KML, KMZ, DXF — and the files it saves: Google Earth KML and KMZ, Excel, CSV, AutoCAD DXF, Shapefile, GeoJSON, GPX, Leica GSI-16, Trimble and a PDF report.";
+  "Excel to KML opens Excel, CSV, KML, KMZ and DXF, and saves KML, KMZ, Excel, CSV, DXF, Shapefile, GeoJSON, GPX, Leica GSI-16, Trimble and PDF reports.";
 
 export const metadata: Metadata = {
   title: { absolute: excelTitle(TITLE) },

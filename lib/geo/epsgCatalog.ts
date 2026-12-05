@@ -36,7 +36,9 @@ function load() {
   byCode = new Map();
   byCountry = new Map();
   for (const [code, name, def, bbox, unit] of projected as unknown as EpsgRow[]) {
-    const { area = "", country = "World" } = extra.get(code) ?? {};
+    const { area: rawArea = "", country = "World" } = extra.get(code) ?? {};
+    // some areas in the source data write the degree sign as "~" (60~W, 78~35'W)
+    const area = rawArea.replace(/(\d)~(?=\d|[NSEW])/g, "$1°");
     const sys: EpsgSystem = { code, name, def, bbox, unit, area, country, countrySlug: slugify(country) };
     byCode.set(code, sys);
     const group = byCountry.get(sys.countrySlug) ?? { name: country, systems: [] };

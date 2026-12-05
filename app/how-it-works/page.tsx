@@ -10,7 +10,7 @@ import { openGraphFor, excelTitle } from "@/lib/content/site";
 
 const TITLE = "How It Works";
 const DESCRIPTION =
-  "From a spreadsheet of eastings and northings to a file that opens in Google Earth: bring in your points, choose the grid, prove it against a known mark, and save.";
+  "From a sheet of eastings and northings to a Google Earth file: bring in your points, choose the grid, check it against a known mark, and save.";
 
 export const metadata: Metadata = {
   title: { absolute: excelTitle(TITLE) },

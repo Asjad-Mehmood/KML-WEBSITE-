@@ -19,7 +19,7 @@ export const TOOLS: Tool[] = [
     name: "Coordinates on a map",
     title: "Find Coordinates on a Map: Latitude, Longitude and UTM",
     description:
-      "Click the map, search a place or use your location to get its latitude and longitude, degrees-minutes-seconds, UTM zone and easting/northing, with a Google Maps link.",
+      "Click the map, search a place or use your location to get its latitude and longitude, DMS, UTM zone and easting/northing, with a Google Maps link.",
     group: "Coordinates",
   },
   {
@@ -43,7 +43,7 @@ export const TOOLS: Tool[] = [
     name: "Distance and bearing",
     title: "Distance and Bearing Calculator Between Two Points",
     description:
-      "The distance and bearing between two points from latitude and longitude on the WGS 84 ellipsoid, or from eastings and northings on a grid — plus the point at a given bearing and distance.",
+      "Distance and bearing between two points from latitude and longitude (WGS 84) or grid eastings and northings, and the point at a bearing and distance.",
     group: "Measure",
   },
   {
@@ -51,7 +51,7 @@ export const TOOLS: Tool[] = [
     name: "Plot area from coordinates",
     title: "Plot Area Calculator from Corner Coordinates",
     description:
-      "Paste the corners of a plot as eastings and northings or latitude and longitude and get its area in m², hectares, acres, kanal and marla, with the perimeter.",
+      "Paste a plot's corners as eastings and northings or latitude and longitude and get its area in m², hectares, acres, kanal and marla, and the perimeter.",
     group: "Measure",
   },
   {
@@ -65,17 +65,17 @@ export const TOOLS: Tool[] = [
   {
     slug: "traverse-adjustment",
     name: "Traverse and level adjustment",
-    title: "Traverse Adjustment Calculator: Bowditch, Transit and Least Squares",
+    title: "Traverse Adjustment Calculator: Bowditch & Least Squares",
     description:
-      "Adjust a closed loop or link traverse by Bowditch, Transit or least squares, and close a level run by rise and fall or height of instrument — with misclosures, precision, adjusted coordinates and a printable report.",
+      "Adjust a loop or link traverse by Bowditch, Transit or least squares, and close level runs by rise and fall or HI, with misclosure and a printable report.",
     group: "Survey calculations",
   },
   {
     slug: "horizontal-curve",
     name: "Horizontal curve",
-    title: "Horizontal Curve Calculator: Tangent Length, Chainages and Setting Out",
+    title: "Horizontal Curve Calculator: Chainages and Setting Out",
     description:
-      "Work out a road curve from its radius and deflection angle: tangent length, curve length, long chord, external and mid-ordinate, the TC and CT chainages, and a setting-out table of deflection angles and chords.",
+      "Road curve from radius and deflection angle: tangent and curve length, long chord, external, TC and CT chainages and a setting-out table of deflections.",
     group: "Survey calculations",
   },
   {
@@ -89,7 +89,7 @@ export const TOOLS: Tool[] = [
   {
     slug: "length-converter",
     name: "Length units",
-    title: "Length Converter for Surveyors: Feet, US Survey Feet, Chains, Metres",
+    title: "Length Converter: Feet, US Survey Feet, Chains, Metres",
     description:
       "Convert lengths between metres, feet, US survey feet, yards, miles, nautical miles, chains, links, rods, karam and gaz.",
     group: "Convert units",

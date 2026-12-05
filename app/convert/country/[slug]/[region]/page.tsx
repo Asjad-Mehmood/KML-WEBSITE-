@@ -7,6 +7,7 @@ import GridSearch from "../../../../../components/GridSearch";
 import { BIG_COUNTRY, countries, countryBySlug, countryRegions } from "@/lib/geo/epsgCatalog";
 import { SITE_URL, jsonLd, openGraphFor } from "@/lib/content/site";
 import { factsOf, factsSummary } from "@/lib/geo/countryFacts";
+import { DESCRIPTION_MAX, TITLE_MAX, clipText } from "@/lib/geo/epsgPageText";
 
 // Region pages exist only for big countries (their country page lists regions instead of systems)
 export const dynamicParams = false;
@@ -28,8 +29,13 @@ const label = (country: string, region: string) => (country === "World" ? `${reg
 export async function generateMetadata({ params }: { params: Promise<{ slug: string; region: string }> }): Promise<Metadata> {
   const d = await load(params);
   if (!d) return {};
-  const title = `${label(d.country, d.region.name)} Coordinate Systems`;
-  const description = `${d.region.systems.length} EPSG coordinate systems for ${label(d.country, d.region.name)}, each with a free converter to latitude, longitude and Google Earth KML.`;
+  // long EPSG area names are cut at a word, so search results show the whole title
+  const full = `${label(d.country, d.region.name)} Coordinate Systems`;
+  const title = full.length <= TITLE_MAX ? full : `${clipText(label(d.country, d.region.name), TITLE_MAX - " Grids".length)} Grids`;
+  const description = clipText(
+    `${d.region.systems.length} EPSG coordinate systems for ${label(d.country, d.region.name)}, each with a free converter to latitude, longitude and Google Earth KML.`,
+    DESCRIPTION_MAX
+  );
   const path = `/convert/country/${d.slug}/${d.region.slug}`;
   return {
     title: title.length > 42 ? { absolute: title } : title,
