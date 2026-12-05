@@ -137,17 +137,17 @@ export const TOOL_PAGES: Record<string, ToolPage> = {
     ],
   },
   "slope-calculator": {
-    tagline: "Work out a slope from rise and run or two levels, and convert between percent, degrees and 1 in N — for roads, drains, ramps and roofs.",
+    tagline: "Type the rise and run, two points or two levels and get the slope in percent, degrees, 1 in N and ratio, with a diagram.",
     features: [
-      { title: "From what you measured", text: "Rise and run, or two levels and the distance between them." },
-      { title: "Three ways to write it", text: "Percent grade, angle in degrees and 1 in N, always side by side." },
-      { title: "Convert any one", text: "Type a percent, an angle or a 1 in N and get the other two." },
-      { title: "Slope length", text: "The length along the slope, and whether it rises or falls." },
+      { title: "From what you measured", text: "Rise and run, two points (x, y), or two levels and the distance between them." },
+      { title: "Every way to write it", text: "Percent grade, angle in degrees, 1 in N, ratio and the decimal slope m, side by side, with a diagram." },
+      { title: "Find the missing length", text: "The fall of a pipe at 2%, or the run a 1 in 12 ramp needs for its rise." },
+      { title: "The line's equation", text: "From two points: the slope, y = mx + b, the distance and the slope length." },
     ],
     steps: [
-      "Press Use the tool.",
-      "Type the rise and run, two levels and a distance, or a slope to convert.",
-      "Read the slope as percent, degrees and 1 in N.",
+      "Pick what you know: rise and run, two points, two levels, a slope and one length, or a slope to convert.",
+      "Type the numbers in any unit, as long as lengths share one unit.",
+      "Read the slope as percent, degrees, 1 in N and ratio, copy any value or share the link.",
     ],
     audience: [
       "Site engineers setting drain and pipe falls",
@@ -155,8 +155,11 @@ export const TOOL_PAGES: Record<string, ToolPage> = {
       "Road and earthworks crews checking crossfall and batters",
     ],
     faqs: [
+      { q: "How do you calculate slope?", a: "Divide the rise (change in height) by the run (horizontal distance). From two points, slope m = (y₂ − y₁) ÷ (x₂ − x₁). For example (2, 3) and (8, 6) give 3 ÷ 6 = 0.5." },
       { q: "How do I work out a slope percentage?", a: "Rise ÷ run × 100. A 1.5 m rise over 60 m is 2.5%." },
       { q: "How do I convert percent to degrees?", a: "Degrees = arctan(percent ÷ 100). 100% is 45°, 10% is about 5.71°." },
+      { q: "What is a 2% slope?", a: "A rise or fall of 2 units for every 100 along: 0.02 as a decimal, 1 in 50 and about 1.15°. A 30 m pipe at 2% falls 0.6 m." },
+      { q: "Is a 100% slope vertical?", a: "No. 100% means the rise equals the run, which is 45°. A vertical line has no percent slope: its run is zero." },
       { q: "What does 1 in 12 mean?", a: "One unit up for every 12 along — 8.33%, about 4.76°. It is a common maximum for wheelchair ramps." },
       { q: "What fall does a drain need?", a: "Often about 1 in 40 to 1 in 80 for a 100 mm foul drain, but always follow the code or specification for your job." },
     ],
