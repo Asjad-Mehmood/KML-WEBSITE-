@@ -4,6 +4,7 @@
 // to watch in Search Console.
 import { SITE_URL } from "@/lib/content/site";
 import { GRID_PAGES } from "@/lib/geo/gridPages";
+import { UTM_COUNTRIES } from "@/lib/geo/utmCountries";
 import { GUIDES } from "@/lib/content/guides";
 import { TOOLS } from "@/lib/geo/tools";
 import { PRODUCTS } from "@/lib/products/products";
@@ -49,6 +50,7 @@ export function priorityEntries(): Entry[] {
     page("/contact", 0.5),
     ...TOOLS.map((t) => page(`/tools/${t.slug}`, 0.8)),
     ...GRID_PAGES.map((g) => page(`/convert/${g.slug}`, 0.8)),
+    ...UTM_COUNTRIES.map((c) => page(`/convert/${c.slug}`, 0.8)),
     ...GUIDES.map((g) => page(`/guides/${g.slug}`, 0.7, "monthly", g.published)),
     page("/privacy", 0.2, "yearly"),
     page("/terms", 0.2, "yearly"),

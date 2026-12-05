@@ -1,11 +1,11 @@
 // Landing pages for popular survey grids: /convert/<slug>.
-// presetId must match a curated system in components/HeroConverter.tsx so the
-// converter on the page opens on that grid. Text is written per grid; keep it
+// presetId, when given, must match a curated system in components/HeroConverter.tsx so the
+// converter on the page opens on that grid; without one the converter opens on the EPSG system. Text is written per grid; keep it
 // factual (check city longitudes against zone limits before adding places).
 
 export interface GridPage {
   slug: string;
-  presetId: string;
+  presetId?: string;
   code: number;
   /** Short name used in titles: "Dubai DLTM" */
   name: string;
@@ -42,7 +42,98 @@ const utm = (
   };
 };
 
-export const GRID_PAGES: GridPage[] = [
+// Older local-datum grids still found on drawings and in oil, gas and land records. Each needs a
+// datum shift to WGS 84: the converter applies the EPSG one, good to a few metres.
+const SHIFT_TIP = "The datum shift to WGS 84 is the published EPSG one, good to a few metres. For work that must fit the ground more closely, calibrate on known control points in the app.";
+const ainElAbd = (zone: 37 | 38 | 39, usedFor: string): GridPage => ({
+  slug: `ain-el-abd-utm-zone-${zone}n`,
+  code: 20400 + zone,
+  name: `Ain el Abd 1970 / UTM ${zone}N`,
+  aka: [`Ain el Abd UTM ${zone}N`, `Ain el Abd 1970 UTM zone ${zone}N`, `EPSG ${20400 + zone}`],
+  region: "Middle East",
+  about: `Ain el Abd 1970 is an older datum of Saudi Arabia, Kuwait and Bahrain, on the International 1924 ellipsoid. Grids on it use the normal UTM zones, so eastings and northings look like WGS 84 UTM ones, but they differ by a few hundred metres. A datum shift is applied on the way to Google Earth.`,
+  usedFor,
+  tip: `If points land a couple of hundred metres from where they should be, the file may really be WGS 84 UTM ${zone}N (EPSG ${32600 + zone}), or the other way round. ${SHIFT_TIP}`,
+});
+const kalianpurIndia = (code: number, zoneName: string, slug: string, usedFor: string): GridPage => ({
+  slug,
+  code,
+  name: `Kalianpur 1975 / India ${zoneName}`,
+  aka: [`Indian grid ${zoneName}`, `Everest India ${zoneName}`, `Kalianpur 1975 ${zoneName}`, `EPSG ${code}`],
+  region: "South Asia",
+  about: `Kalianpur 1975 is India's older survey datum on the Everest ellipsoid. ${zoneName.startsWith("zone") ? `The Indian grid ${zoneName} is a Lambert conformal conic projection, one of the zones the Survey of India used for its maps` : `This grid uses the normal UTM ${zoneName.replace("UTM ", "")} zone on that datum`}. Its coordinates differ from WGS 84 by hundreds of metres, so a datum shift is applied on the way to Google Earth.`,
+  usedFor,
+  tip: SHIFT_TIP,
+});
+
+export const LOCAL_GRID_PAGES: GridPage[] = [
+  ainElAbd(37, "Older surveys of western Saudi Arabia, between 36°E and 42°E: Jeddah, Makkah, Madinah and Tabuk."),
+  ainElAbd(38, "Older surveys of central Saudi Arabia between 42°E and 48°E, including Riyadh, and of Kuwait west of 48°E."),
+  ainElAbd(39, "Older surveys of eastern Saudi Arabia between 48°E and 54°E (Dammam, Al Khobar, Jubail), Kuwait east of 48°E and Bahrain."),
+  {
+    slug: "nahrwan-1967-utm-zone-40n",
+    code: 27040,
+    name: "Nahrwan 1967 / UTM 40N",
+    aka: ["Nahrwan UTM 40N", "Nahrwan 1967 UTM zone 40N", "EPSG 27040"],
+    region: "Middle East",
+    about:
+      "Nahrwan 1967 is an older datum of the UAE, on the Clarke 1880 ellipsoid. Grids on it use the normal UTM zones, so the numbers look like WGS 84 UTM ones but differ by a few hundred metres. A datum shift is applied on the way to Google Earth.",
+    usedFor: "Older surveys and drawings in the UAE east of 54°E: Abu Dhabi, Dubai, Sharjah, Ajman, Fujairah, Ras Al Khaimah and Umm Al Quwain.",
+    tip: `Dubai work today is usually in Dubai DLTM, and much other UAE work in WGS 84 UTM 40N (EPSG 32640). If points land a few hundred metres away, check which one the drawing really uses. ${SHIFT_TIP}`,
+  },
+  {
+    slug: "oman-psd93-utm-zone-40n",
+    code: 3440,
+    name: "Oman PSD93 / UTM 40N",
+    aka: ["PSD93 UTM 40N", "PDO Survey Datum 1993", "Oman grid", "EPSG 3440"],
+    region: "Middle East",
+    about:
+      "PSD93 (PDO Survey Datum 1993) is a datum of Oman on the Clarke 1880 ellipsoid, set up by Petroleum Development Oman. This grid uses UTM zone 40N on that datum. Its coordinates differ from WGS 84 by a few hundred metres, so a datum shift is applied on the way to Google Earth.",
+    usedFor: "Oman east of 54°E, including Muscat, Sohar, Nizwa, Sur, Musandam and the Kuria Muria islands; much of it oil and gas work.",
+    tip: `In the far west of Dhofar, west of 54°E, the same datum uses UTM zone 39N (EPSG 3439). ${SHIFT_TIP}`,
+  },
+  {
+    slug: "kuwait-koc-lambert",
+    code: 24600,
+    name: "Kuwait KOC Lambert",
+    aka: ["KOC Lambert", "Kuwait Oil Company Lambert", "EPSG 24600"],
+    region: "Middle East",
+    about:
+      "KOC Lambert is the Kuwait Oil Company's Lambert conformal conic grid, on the KOC datum and the Clarke 1880 ellipsoid. A datum shift is applied on the way to Google Earth.",
+    usedFor: "Kuwait onshore, mostly oil field and pipeline work.",
+    tip: `Other Kuwait work may be in Ain el Abd / UTM 38N or 39N, or in WGS 84 UTM. ${SHIFT_TIP}`,
+  },
+  {
+    slug: "pakistan-kalianpur-1962-utm-zone-42n",
+    code: 24312,
+    name: "Kalianpur 1962 / UTM 42N (Pakistan)",
+    aka: ["Kalianpur 1962 UTM 42N", "Pakistan Everest UTM 42N", "EPSG 24312"],
+    region: "South Asia",
+    about:
+      "Kalianpur 1962 is Pakistan's older survey datum on the Everest ellipsoid. This grid uses UTM zone 42N on that datum. Its coordinates differ from WGS 84 UTM 42N by hundreds of metres, so a datum shift is applied on the way to Google Earth.",
+    usedFor: "Older surveys and maps of Pakistan between 66°E and 72°E: Karachi, Hyderabad, Quetta, Sukkur, Multan and Peshawar, and oil and gas concessions.",
+    tip: `Most new work in Pakistan is in WGS 84 UTM 42N (EPSG 32642). If points land a few hundred metres away, the file is probably in the other one. ${SHIFT_TIP}`,
+  },
+  {
+    slug: "pakistan-kalianpur-1962-utm-zone-43n",
+    code: 24313,
+    name: "Kalianpur 1962 / UTM 43N (Pakistan)",
+    aka: ["Kalianpur 1962 UTM 43N", "Pakistan Everest UTM 43N", "EPSG 24313"],
+    region: "South Asia",
+    about:
+      "Kalianpur 1962 is Pakistan's older survey datum on the Everest ellipsoid. This grid uses UTM zone 43N on that datum. Its coordinates differ from WGS 84 UTM 43N by hundreds of metres, so a datum shift is applied on the way to Google Earth.",
+    usedFor: "Older surveys and maps of Pakistan east of 72°E: Lahore, Islamabad, Rawalpindi, Faisalabad, Sialkot and the north.",
+    tip: `Most new work in Pakistan is in WGS 84 UTM 43N (EPSG 32643). If points land a few hundred metres away, the file is probably in the other one. ${SHIFT_TIP}`,
+  },
+  kalianpurIndia(24378, "zone I", "india-grid-zone-1", "India north of 28°N: Jammu and Kashmir, Himachal Pradesh, Punjab, Haryana, Delhi, Uttarakhand and northern Rajasthan and Uttar Pradesh."),
+  kalianpurIndia(24379, "zone IIa", "india-grid-zone-2a", "India between 21°N and 28°N and west of 82°E: most of Rajasthan, Gujarat, Madhya Pradesh and Uttar Pradesh."),
+  kalianpurIndia(24381, "zone IIIa", "india-grid-zone-3a", "India between 15°N and 21°N: Maharashtra including Mumbai and Pune, Telangana, northern Karnataka, Andhra Pradesh and Odisha."),
+  kalianpurIndia(24383, "zone IVa", "india-grid-zone-4a", "Mainland India south of 15°N: southern Karnataka including Bangalore, Kerala, Tamil Nadu including Chennai, and southern Andhra Pradesh."),
+  kalianpurIndia(24343, "UTM 43N", "india-kalianpur-1975-utm-zone-43n", "India between 72°E and 78°E: Mumbai, Delhi, Ahmedabad, Pune, Jaipur and Bangalore."),
+  kalianpurIndia(24344, "UTM 44N", "india-kalianpur-1975-utm-zone-44n", "India between 78°E and 84°E: Hyderabad, Chennai, Nagpur, Lucknow and Visakhapatnam."),
+];
+
+const MAIN_GRID_PAGES: GridPage[] = [
   {
     slug: "dubai-dltm",
     presetId: "dubai-dltm",
@@ -232,6 +323,8 @@ export const GRID_PAGES: GridPage[] = [
     tip: "Most New York City work is in US survey feet (EPSG 2263). If your numbers are about 3.28 times larger than expected, pick EPSG 2263 in the grid list.",
   },
 ];
+
+export const GRID_PAGES: GridPage[] = [...MAIN_GRID_PAGES, ...LOCAL_GRID_PAGES];
 
 // A Lo19 (South Africa) page waits on the web/Windows apps handling the Lo grids' west/south axes
 export const GRID_REGIONS: GridPage["region"][] = ["Middle East", "South Asia", "Europe", "Asia-Pacific", "Americas", "Africa"];

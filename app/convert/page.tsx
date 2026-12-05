@@ -5,6 +5,7 @@ import PageShell from "../../components/PageShell";
 import GridSearch from "../../components/GridSearch";
 import { GRID_PAGES, GRID_REGIONS } from "@/lib/geo/gridPages";
 import { countries } from "@/lib/geo/epsgCatalog";
+import { UTM_COUNTRIES } from "@/lib/geo/utmCountries";
 import { openGraphFor, excelTitle } from "@/lib/content/site";
 import WebAppLink from "@/components/WebAppLink";
 
@@ -31,6 +32,18 @@ export default function ConvertIndex() {
         <div className="mt-6 max-w-xl">
           <GridSearch id="grid-search" />
         </div>
+        <section aria-labelledby="utm-h" className="mt-10">
+          <h2 id="utm-h" className="text-[13px] font-bold uppercase tracking-wider text-slate-500 mb-3">UTM to Lat Long by country</h2>
+          <ul className="flex flex-wrap gap-2">
+            {UTM_COUNTRIES.map((c) => (
+              <li key={c.slug}>
+                <Link href={`/convert/${c.slug}`} className="inline-block px-3.5 py-2 rounded-xl border border-slate-200 text-[14px] font-semibold text-slate-800 hover:border-[#0071e3] hover:text-[#0071e3]">
+                  {c.country}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
         <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {GRID_REGIONS.map((region) => {
             const grids = GRID_PAGES.filter((g) => g.region === region);
