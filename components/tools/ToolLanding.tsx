@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Suspense } from "react";
 import Link from "next/link";
 import ToolCta from "./ToolCta";
 import { ArrowRight, CheckCircle2, ChevronDown, Users } from "lucide-react";
@@ -27,11 +27,14 @@ function UseButton({ href, big = false }: { href: string; big?: boolean }) {
  * A tool's front page: what it does, how to use it, a worked example and questions, with
  * "Use the tool" buttons that open the tool itself at /tools/<slug>/use.
  */
-export default function ToolLanding({ slug, notes }: { slug: string; notes?: React.ReactNode }) {
+/** `tool`: the tool itself, shown at the top of the page instead of the example, for tools people
+ *  arrive at from search wanting an answer straight away (the slope calculator) */
+export default function ToolLanding({ slug, notes, tool: live }: { slug: string; notes?: React.ReactNode; tool?: React.ReactNode }) {
   const tool = toolBySlug(slug)!;
   const page = TOOL_PAGES[slug];
   const ex = toolExample(slug);
-  const use = `/tools/${slug}/use`;
+  // with the tool on this page, the buttons scroll up to it
+  const use = live ? "#calculator" : `/tools/${slug}/use`;
   const others = [
     ...TOOLS.filter((t) => t.slug !== slug && t.group === tool.group),
     ...TOOLS.filter((t) => t.group !== tool.group),
@@ -64,7 +67,17 @@ export default function ToolLanding({ slug, notes }: { slug: string; notes?: Rea
           <span className="text-slate-700">{tool.name}</span>
         </nav>
 
-        {/* hero: what it is, the button, and the worked example */}
+        {live ? (
+          <>
+            {/* the tool itself first: searchers came for an answer */}
+            <h1 className="text-[26px] sm:text-[40px] font-extrabold tracking-tight text-slate-900 leading-[1.1]">{tool.title}</h1>
+            <p className="mt-2 sm:mt-3 max-w-3xl text-[15px] sm:text-[17px] text-slate-600 leading-relaxed">{page.tagline}</p>
+            <section id="calculator" aria-label={tool.name} className="mt-4 sm:mt-6 scroll-mt-28">
+              <Suspense fallback={<div className="h-80 rounded-2xl bg-slate-100 animate-pulse" />}>{live}</Suspense>
+              <p className="mt-3 text-[12.5px] text-slate-500">Free, no sign-up. Worked out in your browser: nothing you type is sent anywhere.</p>
+            </section>
+          </>
+        ) : (
         <section className="grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-10 items-center">
           <div>
             <p className="text-[12px] font-bold uppercase tracking-wider text-[#0071e3] mb-3">Free tool · {tool.group}</p>
@@ -105,6 +118,7 @@ export default function ToolLanding({ slug, notes }: { slug: string; notes?: Rea
             </div>
           )}
         </section>
+        )}
 
         {/* the program that does this for a whole survey */}
         <ToolCta slug={slug} className="mt-12" />

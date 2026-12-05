@@ -57,9 +57,9 @@ export const TOOLS: Tool[] = [
   {
     slug: "slope-calculator",
     name: "Slope and gradient",
-    title: "Slope Calculator: Percent, Degrees and 1 in N",
+    title: "Slope Calculator: Percent, Degrees, Ratio & Rise over Run",
     description:
-      "Work out a slope from rise and run, or convert between percent grade, degrees and 1 in N — for roads, drains, ramps and roofs.",
+      "Free slope calculator: enter rise and run, two points or two levels and get the slope in percent, degrees and ratio, with a diagram and formulas.",
     group: "Measure",
   },
   {
