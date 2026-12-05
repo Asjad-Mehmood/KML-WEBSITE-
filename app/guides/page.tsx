@@ -8,7 +8,7 @@ import { openGraphFor } from "@/lib/content/site";
 
 const TITLE = "Guides: Survey Points, Traverses and Roads";
 const DESCRIPTION =
-  "Short, practical guides for surveyors and site engineers: survey coordinates into Google Earth and AutoCAD on the right grid, traverse and level adjustment, slopes, roads in AutoCAD and project folders.";
+  "Practical guides for surveyors and site engineers: coordinates into Google Earth and AutoCAD, traverse and level adjustment, slopes and roads in AutoCAD.";
 
 export const metadata: Metadata = {
   title: TITLE,

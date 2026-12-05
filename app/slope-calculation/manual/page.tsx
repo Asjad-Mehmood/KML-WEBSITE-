@@ -12,7 +12,7 @@ import { openGraphFor, companyTitle } from "@/lib/content/site";
 
 const TITLE = "Slope Calculator user manual";
 const DESCRIPTION =
-  "How to use Slope Calculator: sign in, enter levels and chainages, read the slope, gradient and chainage levels, fill the project plate, export Excel, PDF and CSV, crossfall, the digital level run, the optical trainer, saved calculations and offline use, with worked examples.";
+  "Slope Calculator manual: levels and chainages, slope and gradient, crossfall, level runs, Excel, PDF and CSV exports and offline use, with worked examples.";
 
 export const metadata: Metadata = {
   title: companyTitle(TITLE),

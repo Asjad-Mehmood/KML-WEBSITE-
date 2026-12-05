@@ -8,7 +8,7 @@ import { BreadcrumbStructuredData } from "../../components/StructuredData";
 import { SUPPORT_EMAIL, openGraphFor, companyTitle } from "@/lib/content/site";
 
 const TITLE = "Contact & Support";
-const DESCRIPTION = "Send us a message about Excel to KML, RoadPro, Traverse & Level or Project Folder Manager: questions, problems, requests or ideas. We reply by email, usually within one to two working days.";
+const DESCRIPTION = "Questions, problems or ideas about any of our programs? Send us a message and we reply by email, usually within one to two working days.";
 
 export const metadata: Metadata = {
   title: companyTitle(TITLE),

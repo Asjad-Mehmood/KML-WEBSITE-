@@ -19,7 +19,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const slug = (await params).slug;
   const c = countryBySlug(slug);
   if (!c) return {};
-  const title = c.name === "World" ? "World-wide Coordinate Systems to KML" : `${c.name} Coordinate Systems to KML`;
+  // the longest that fits in search results with the brand added: "… Coordinate Systems to KML", "… Grids to KML", "… Grids"
+  const name = c.name === "World" ? "World-wide" : c.name;
+  const fits = (t: string) => t.length + " | Excel to KML".length <= 60;
+  const title = [`${name} Coordinate Systems to KML`, `${name} Grids to KML`].find(fits) ?? `${name} Grids`;
   const description = `${c.systems.length} EPSG coordinate systems ${
     c.name === "World" ? "used world-wide, such as UTM zones" : `used in ${c.name}`
   }, each with a free converter to latitude, longitude and Google Earth KML.`;

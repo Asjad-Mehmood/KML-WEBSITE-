@@ -34,7 +34,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "easting-northing-to-latitude-longitude",
-    title: "How to Convert Easting and Northing to Latitude and Longitude",
+    title: "Convert Easting and Northing to Latitude and Longitude",
     description:
       "Converting grid coordinates to latitude and longitude: coordinate systems, UTM zones, datums, units, and the mistakes that put points in the wrong place.",
     category: "Coordinates",
@@ -205,7 +205,7 @@ export const GUIDES: Guide[] = [
     slug: "bowditch-traverse-adjustment",
     title: "How to Adjust a Closed Traverse by the Bowditch Rule",
     description:
-      "A worked example of a four-station closed loop: balance the angles, work out bearings and coordinate changes, find the misclosure and spread it by the Bowditch (compass) rule.",
+      "Worked example of a four-station closed traverse: balance the angles, work out bearings, find the misclosure and spread it by the Bowditch (compass) rule.",
     category: "Traverse and levelling",
     published: "2026-10-24",
     product: "traverse",
@@ -232,7 +232,7 @@ export const GUIDES: Guide[] = [
     slug: "draw-a-road-in-autocad",
     title: "How to Draw a Complete Road in AutoCAD from a Centre Line",
     description:
-      "From one polyline to a finished road plan with RoadPro: edges, turning radius, barricades or kerb, chainage, signs, markings, a cross section and an Excel report.",
+      "From one polyline to a finished road plan with RoadPro: edges, turning radius, kerbs, chainage, signs, markings, a cross section and an Excel report.",
     category: "Roads in AutoCAD",
     published: "2026-10-24",
     product: "roadpro",
@@ -241,7 +241,7 @@ export const GUIDES: Guide[] = [
     slug: "road-junction-and-turning-lane-autocad",
     title: "Road Junctions, Widening and Turning Lanes in AutoCAD",
     description:
-      "Join a new road to an existing one with kerb returns and an auxiliary lane, add a lane between two chainages and taper a road, with RoadPro's RDJ, RDW and RDT.",
+      "Join a new road to an existing one with kerb returns and an auxiliary lane, add a lane between chainages and taper a road with RoadPro's RDJ, RDW and RDT.",
     category: "Roads in AutoCAD",
     published: "2026-10-24",
     product: "roadpro",
@@ -250,7 +250,7 @@ export const GUIDES: Guide[] = [
     slug: "road-quantities-and-setting-out-report",
     title: "Road Quantities and Setting-Out Data from AutoCAD to Excel",
     description:
-      "What RoadPro's report lists: barricade, cone and kerb quantities, signs, marking paint, curve data and the setting-out coordinates of the centre line and edges.",
+      "What RoadPro's report lists: barricade, cone and kerb quantities, signs, marking paint, curve data and setting-out coordinates for the road.",
     category: "Roads in AutoCAD",
     published: "2026-10-24",
     product: "roadpro",
@@ -265,9 +265,9 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "area-from-coordinates",
-    title: "How to Calculate Area from Coordinates (with an Excel Formula)",
+    title: "How to Calculate Area from Coordinates (Excel Formula)",
     description:
-      "The shoelace formula for the area of a plot from its corner coordinates, a one-line Excel formula, square metres to hectares and acres, and the mistakes to avoid.",
+      "The shoelace formula for a plot's area from its corner coordinates, a one-line Excel formula, square metres to hectares and acres, and mistakes to avoid.",
     category: "Checking the work",
     published: "2026-11-28",
   },
@@ -275,15 +275,23 @@ export const GUIDES: Guide[] = [
     slug: "points-in-wrong-place-google-earth",
     title: "Why Are My Survey Points in the Wrong Place in Google Earth?",
     description:
-      "Points in the sea, in another country or a few hundred metres off: the usual causes (zone, hemisphere, swapped columns, datum, units, a local grid) and how to tell which one it is.",
+      "Points in the sea, in another country or a few hundred metres off? The usual causes (zone, swapped columns, datum, units) and how to tell which it is.",
     category: "Coordinates",
     published: "2026-11-28",
   },
   {
-    slug: "open-kmz-on-phone",
-    title: "How to Open a KML or KMZ File on a Phone and Share It with a Client",
+    slug: "wgs84-vs-local-datum",
+    title: "WGS 84 vs a Local Datum: Why Survey Points Shift",
     description:
-      "Open survey KML and KMZ files on Android and iPhone with Google Earth, send them by email, WhatsApp or Drive, and make sure the photos and labels come through.",
+      "Why UTM numbers on a local datum (Kalianpur, Ain el Abd, Nahrwan, PSD93) land tens to hundreds of metres from WGS 84, and how to tell which you have.",
+    category: "Coordinates",
+    published: "2026-12-05",
+  },
+  {
+    slug: "open-kmz-on-phone",
+    title: "How to Open a KML or KMZ File on a Phone and Share It",
+    description:
+      "Open survey KML and KMZ files on Android and iPhone with Google Earth, send them by email, WhatsApp or Drive, and keep the photos and labels.",
     category: "Deliverables",
     published: "2026-11-28",
   },
@@ -291,7 +299,7 @@ export const GUIDES: Guide[] = [
     slug: "slope-percentage-degrees-ratio",
     title: "Slope in Percent, Degrees and 1 in N: How to Convert",
     description:
-      "Work out a slope from two levels and a distance, and convert between percent, degrees, 1 in N and V:H, with a table of common road and drain slopes and the Excel formulas.",
+      "Work out a slope from two levels and a distance, and convert between percent, degrees, 1 in N and V:H, with common road and drain slopes and formulas.",
     category: "Site and office",
     published: "2026-11-28",
     product: "slope",
@@ -300,7 +308,7 @@ export const GUIDES: Guide[] = [
     slug: "survey-project-folder-structure",
     title: "A Folder Structure for Survey and Engineering Projects",
     description:
-      "A project folder layout that works from tender to archive: numbered top folders, where raw data and deliverables go, file naming with dates and revisions, and keeping it tidy.",
+      "A project folder layout from tender to archive: numbered top folders, where raw data and deliverables go, and file naming with dates and revisions.",
     category: "Site and office",
     published: "2026-11-28",
     product: "pfm",

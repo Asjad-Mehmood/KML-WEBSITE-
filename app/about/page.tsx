@@ -11,7 +11,7 @@ import { PRODUCTS } from "@/lib/products/products";
 
 const TITLE = "About";
 const DESCRIPTION =
-  "Free software for surveyors and site engineers: Excel to KML puts survey coordinates on any grid into Google Earth, RoadPro draws roads in AutoCAD, Traverse & Level adjusts traverses and level runs, and Project Folder Manager keeps project files in order.";
+  "SurveyX Digital makes free software for surveyors and site engineers: Excel to KML, RoadPro, Traverse & Level, Slope Calculator, Auto Drafting and more.";
 
 export const metadata: Metadata = {
   title: companyTitle(TITLE),

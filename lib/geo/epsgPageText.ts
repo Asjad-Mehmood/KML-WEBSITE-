@@ -14,32 +14,40 @@ export function epsgTitle(s: EpsgSystem) {
 }
 
 const BRAND = " | Excel to KML";
+/** Google shows about 60 characters of a title and 155 of a description before cutting them */
+export const TITLE_MAX = 60;
+export const DESCRIPTION_MAX = 155;
 /**
- * The search-result title of a grid page, with the words people type ("converter", "Excel",
- * "CSV") and the brand when they fit: the longest of these that stays within about 65 characters.
- *   "Qatar National Grid (QNG) to KML Converter (EPSG:2932) | Excel to KML"
+ * The search-result title of a grid page: the first of these that fits in TITLE_MAX, keeping the
+ * words people type ("converter", "Excel", "CSV"), the code and the brand while there is room.
+ *   "UTM Zone 43N to KML Converter (EPSG:32643)"
  */
 export function gridSearchTitle(name: string, code: string): { title: string | { absolute: string }; share: string } {
-  const options = [
-    `${name} to KML: Excel & CSV Converter (${code})`,
-    `${name} to KML Converter (${code})`,
-    `${name} to KML Converter`,
-    `${name} to KML`,
+  const options: [string, boolean][] = [
+    [`${name} to KML: Excel & CSV Converter (${code})`, true],
+    [`${name} to KML Converter (${code})`, true],
+    [`${name} to KML Converter (${code})`, false],
+    [`${name} to KML Converter`, true],
+    [`${name} to KML Converter`, false],
+    [`${name} to KML (${code})`, false],
   ];
-  for (const t of options) if (t.length + BRAND.length <= 70) return { title: t, share: t };
-  const t = options.find((o) => o.length <= 70) ?? options[options.length - 1];
+  for (const [t, brand] of options) if (t.length + (brand ? BRAND.length : 0) <= TITLE_MAX) return { title: brand ? t : { absolute: t }, share: t };
+  const t = `${name} to KML`;
   return { title: { absolute: t }, share: t };
 }
+
+/** A text cut at a word to fit `max` characters, with "…" */
+export const clipText = (s: string, max: number) => clip(s, max);
 
 /** The search-result description of a grid page */
 export function gridSearchDescription(name: string, code: string, area?: string | null) {
   const base = `Convert ${name} (${code}) eastings and northings from Excel or CSV to latitude, longitude and Google Earth KML or KMZ. Free, with the grid's parameters.`;
-  return clip(area ? `${base} Used in ${area}.` : base, 158);
+  return clip(area ? `${base} Used in ${area}.` : base, DESCRIPTION_MAX);
 }
 
 export function epsgDescription(s: EpsgSystem) {
   const base = `Convert ${s.name} (${codeLabel(s.code)}) coordinates to latitude, longitude and Google Earth KML or KMZ.`;
-  return clip(s.area ? `${base} Area of use: ${s.area}.` : base, 158);
+  return clip(s.area ? `${base} Area of use: ${s.area}.` : base, DESCRIPTION_MAX);
 }
 
 /** Axes that count positive west/south (southern African Lo grids, Krovak) */
