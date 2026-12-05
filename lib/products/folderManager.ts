@@ -3,8 +3,8 @@
 // updating itself; 6.2 was an HTML application in a zip (still at Project_Folder_Manager.zip,
 // which the Survey Toolkit's Windows check uses). Content from version 7's README and manual.
 
-export const PFM_VERSION = "7.0.0";
-export const PFM_RELEASED = "2026-11-03";
+export const PFM_VERSION = "7.1.0";
+export const PFM_RELEASED = "2026-11-27";
 export const PFM_NAME = "Project Folder Manager";
 export const PFM_REPO = "Asjad-Mehmood/Project-manager";
 export const PFM_INSTALLER = "ProjectFolderManager-Setup.exe";

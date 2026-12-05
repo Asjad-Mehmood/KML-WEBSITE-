@@ -12,16 +12,18 @@ import { TRAVERSE_RELEASED, TRAVERSE_VERSION } from "@/lib/products/traverse";
 import { SLOPE_RELEASED, SLOPE_VERSION } from "@/lib/products/slope";
 import { PFM_RELEASED, PFM_VERSION } from "@/lib/products/folderManager";
 import { PRODUCTS } from "@/lib/products/products";
+import { toolkitFeed } from "@/lib/toolkit/feed";
 
 const TITLE = "What's New";
 const DESCRIPTION = "What changed in each version of Excel to KML, and the release notes of RoadPro, Traverse & Level, Slope Calculator, Project Folder Manager and Survey Toolkit.";
 
-// The other programs' latest versions, with where their changes are listed
-const OTHERS: { name: string; version: string | null; released: string | null; href: string; label: string }[] = [
-  { name: "RoadPro", version: ROADPRO_RELEASE, released: ROADPRO_RELEASE_DATE, href: "/roadpro#new", label: "New in this version" },
-  { name: "Traverse & Level", version: TRAVERSE_VERSION, released: TRAVERSE_RELEASED, href: "/whats-new/traverse", label: "Release notes" },
-  { name: "Slope Calculator", version: SLOPE_VERSION, released: SLOPE_RELEASED, href: "/whats-new/slope", label: "Release notes" },
-  { name: "Project Folder Manager", version: PFM_VERSION, released: PFM_RELEASED, href: "/whats-new/folder-manager", label: "Release notes" },
+// The other programs' latest versions, with where their changes are listed. `tool`: its id in the
+// Toolkit's feed, whose version and date (read from the latest release) replace the typed-in ones
+const OTHERS: { name: string; tool?: string; version: string | null; released: string | null; href: string; label: string }[] = [
+  { name: "RoadPro", tool: "roadpro", version: ROADPRO_RELEASE, released: ROADPRO_RELEASE_DATE, href: "/roadpro#new", label: "New in this version" },
+  { name: "Traverse & Level", tool: "traverse", version: TRAVERSE_VERSION, released: TRAVERSE_RELEASED, href: "/whats-new/traverse", label: "Release notes" },
+  { name: "Slope Calculator", tool: "slope", version: SLOPE_VERSION, released: SLOPE_RELEASED, href: "/whats-new/slope", label: "Release notes" },
+  { name: "Project Folder Manager", tool: "folder-manager", version: PFM_VERSION, released: PFM_RELEASED, href: "/whats-new/folder-manager", label: "Release notes" },
   { name: "Survey Toolkit", version: PRODUCTS.find((x) => x.id === "toolkit")?.version ?? null, released: null, href: "/whats-new/survey-toolkit", label: "Release notes" },
 ];
 const day = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
@@ -33,7 +35,15 @@ export const metadata: Metadata = {
   openGraph: openGraphFor("/whats-new", `${TITLE} | SurveyX Digital`, DESCRIPTION),
 };
 
-export default function WhatsNewPage() {
+// rebuilt every hour, so the versions follow new releases
+export const revalidate = 3600;
+
+export default async function WhatsNewPage() {
+  const feed = await toolkitFeed().catch(() => null);
+  const others = OTHERS.map((o) => {
+    const live = o.tool ? feed?.tools.find((t) => t.id === o.tool) : undefined;
+    return live?.version ? { ...o, version: live.version, released: live.released ? live.released.slice(0, 10) : o.released } : o;
+  });
   return (
     <PageShell>
       <BreadcrumbStructuredData name="What's new" path="/whats-new" />
@@ -46,7 +56,7 @@ export default function WhatsNewPage() {
         <section aria-labelledby="others-h" className="mt-8">
           <h2 id="others-h" className="text-[13px] font-bold uppercase tracking-wider text-slate-500">Our other programs</h2>
           <ul className="mt-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            {OTHERS.map((o) => {
+            {others.map((o) => {
               const external = o.href.startsWith("http");
               return (
                 <li key={o.name} className="rounded-2xl border border-slate-200/80 bg-white p-4">

@@ -5,6 +5,7 @@ import LegalShell from "./LegalShell";
 import { GUIDES, guideBySlug } from "@/lib/content/guides";
 import { SITE_NAME, SITE_URL, jsonLd } from "@/lib/content/site";
 import WebAppLink from "./WebAppLink";
+import { BreadcrumbStructuredData } from "./StructuredData";
 import { TRAVERSE_APP } from "@/lib/products/traverse";
 import { SLOPE_APP } from "@/lib/products/slope";
 
@@ -28,15 +29,27 @@ export default function GuideLayout({ slug, children }: { slug: string; children
     headline: guide.title,
     description: guide.description,
     datePublished: guide.published,
-    dateModified: guide.published,
+    dateModified: guide.updated ?? guide.published,
     mainEntityOfPage: `${SITE_URL}/guides/${slug}`,
     image: `${SITE_URL}/assets/og-image.jpg`,
-    author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+    // a named author with a page about them: Google weighs who wrote a how-to
+    author: { "@type": "Person", name: "Asjad Mehmood", url: `${SITE_URL}/about` },
     publisher: { "@type": "Organization", name: SITE_NAME, logo: { "@type": "ImageObject", url: `${SITE_URL}/assets/icon-512.png` } },
   };
   return (
-    <LegalShell title={guide.title} updated={fmt(guide.published)}>
+    <LegalShell
+      title={guide.title}
+      updated={fmt(guide.updated ?? guide.published)}
+      crumbs={
+        <nav aria-label="Breadcrumb" className="mb-3 text-[13px] text-slate-500">
+          <Link href="/guides">Guides</Link>
+          <span className="mx-1.5" aria-hidden>/</span>
+          <span>{guide.category}</span>
+        </nav>
+      }
+    >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(article) }} />
+      <BreadcrumbStructuredData name={guide.title} path={`/guides/${slug}`} parents={[{ name: "Guides", path: "/guides" }]} />
       <p className="!text-[17px] !text-slate-600">{guide.description}</p>
       {children}
       <div className="not-prose mt-12 rounded-2xl bg-slate-50 border border-slate-200 p-6">

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, BookOpen, Compass, FileOutput, FolderTree, Route, ShieldCheck, Waypoints } from "lucide-react";
 import PageShell from "../../components/PageShell";
+import { BreadcrumbStructuredData } from "../../components/StructuredData";
 import { GUIDES, GUIDE_CATEGORIES, type GuideCategory } from "@/lib/content/guides";
 import { openGraphFor } from "@/lib/content/site";
 
@@ -29,6 +30,7 @@ const ICONS: Record<GuideCategory, React.ElementType> = {
 export default function GuidesIndex() {
   return (
     <PageShell>
+      <BreadcrumbStructuredData name="Guides" path="/guides" />
       <div className="max-w-[1140px] mx-auto px-5 sm:px-8">
         <h1 className="text-[30px] sm:text-[40px] font-extrabold tracking-tight text-slate-900">Guides</h1>
         <p className="mt-3 max-w-2xl text-[16px] text-slate-600 leading-relaxed">{DESCRIPTION}</p>

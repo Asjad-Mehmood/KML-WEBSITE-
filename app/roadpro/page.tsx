@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { liveVersion } from "@/lib/toolkit/liveVersion";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -41,7 +42,7 @@ import {
   ROADPRO_ZIP_INSTALL,
   ROADPRO_KEYS,
   ROADPRO_LAYERS,
-  ROADPRO_RELEASE,
+  ROADPRO_RELEASE as ROADPRO_RELEASE_FALLBACK,
   ROADPRO_RELEASE_DATE,
   ROADPRO_RELEASED,
   ROADPRO_REPORT,
@@ -69,7 +70,7 @@ export const metadata: Metadata = {
   },
 };
 
-const structuredData = {
+const structuredDataFor = (version: string) => ({
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -79,7 +80,7 @@ const structuredData = {
       applicationCategory: "DesignApplication",
       applicationSubCategory: "AutoCAD plugin",
       operatingSystem: "Windows (AutoCAD, Civil 3D or Map 3D 2013 or newer)",
-      softwareVersion: ROADPRO_RELEASE,
+      softwareVersion: version,
       datePublished: ROADPRO_RELEASE_DATE,
       downloadUrl: ROADPRO_FILES.setup.href,
       url: `${SITE_URL}/roadpro`,
@@ -106,7 +107,7 @@ const structuredData = {
       duration: ROADPRO_FILES.tourVideo.duration,
     },
   ],
-};
+});
 
 const FEATURE_ICONS = [Ruler, Spline, Shield, TrendingUp, Signpost, CircleDot, SquareStack, FileSpreadsheet];
 
@@ -131,10 +132,14 @@ function SectionHead({ id, eyebrow, title, text, Icon }: { id: string; eyebrow: 
   );
 }
 
-export default function RoadProPage() {
+// rebuilt every hour, so the version shown follows new releases
+export const revalidate = 3600;
+
+export default async function RoadProPage() {
+  const ROADPRO_RELEASE = await liveVersion("roadpro", ROADPRO_RELEASE_FALLBACK);
   return (
     <PageShell>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structuredData) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structuredDataFor(ROADPRO_RELEASE)) }} />
       <div className="max-w-[1140px] mx-auto px-5 sm:px-8">
         <nav aria-label="Breadcrumb" className="text-[12.5px] text-slate-500 mb-5">
           <ol className="flex flex-wrap items-center gap-1.5">

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { liveVersion } from "@/lib/toolkit/liveVersion";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -34,7 +35,7 @@ import {
   AUTO_DRAFT_PAGE,
   AUTO_DRAFT_RELEASED,
   AUTO_DRAFT_STEPS,
-  AUTO_DRAFT_VERSION,
+  AUTO_DRAFT_VERSION as AUTO_DRAFT_VERSION_FALLBACK,
 } from "@/lib/products/autoDraft";
 import { SITE_URL, jsonLd, openGraphFor } from "@/lib/content/site";
 
@@ -54,14 +55,14 @@ export const metadata: Metadata = {
   },
 };
 
-const structuredData = {
+const structuredDataFor = (version: string) => ({
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   name: AUTO_DRAFT_NAME,
   description: DESCRIPTION,
   applicationCategory: "DesignApplication",
   operatingSystem: "Windows 10, Windows 11",
-  softwareVersion: AUTO_DRAFT_VERSION,
+  softwareVersion: version,
   datePublished: AUTO_DRAFT_RELEASED,
   url: `${SITE_URL}${AUTO_DRAFT_PAGE}`,
   image: `${SITE_URL}${AUTO_DRAFT_FILES.shots.contours.src}`,
@@ -76,7 +77,7 @@ const structuredData = {
     uploadDate: AUTO_DRAFT_FILES.video.uploadDate,
     duration: AUTO_DRAFT_FILES.video.duration,
   },
-};
+});
 
 const FEATURE_ICONS = [FileInput, Spline, Tags, ScanSearch, Mountain, Frame, FileOutput, Wand2];
 
@@ -127,10 +128,14 @@ function SectionHead({ id, eyebrow, title, text, Icon }: { id: string; eyebrow: 
   );
 }
 
-export default function AutoDraftPage() {
+// rebuilt every hour, so the version shown follows new releases
+export const revalidate = 3600;
+
+export default async function AutoDraftPage() {
+  const AUTO_DRAFT_VERSION = await liveVersion("auto-draft", AUTO_DRAFT_VERSION_FALLBACK);
   return (
     <PageShell>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structuredData) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structuredDataFor(AUTO_DRAFT_VERSION)) }} />
       <div className="max-w-[1240px] mx-auto px-4 sm:px-8">
         <nav aria-label="Breadcrumb" className="text-[12.5px] text-slate-500 mb-5">
           <ol className="flex flex-wrap items-center gap-1.5">

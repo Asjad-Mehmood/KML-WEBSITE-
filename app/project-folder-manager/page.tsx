@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { liveVersion } from "@/lib/toolkit/liveVersion";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -29,7 +30,7 @@ import {
   PFM_NAME,
   PFM_RELEASED,
   PFM_REQUIREMENTS,
-  PFM_VERSION,
+  PFM_VERSION as PFM_VERSION_FALLBACK,
 } from "@/lib/products/folderManager";
 import { SITE_URL, jsonLd, openGraphFor } from "@/lib/content/site";
 
@@ -49,21 +50,21 @@ export const metadata: Metadata = {
   },
 };
 
-const structuredData = {
+const structuredDataFor = (version: string) => ({
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   name: PFM_NAME,
   description: DESCRIPTION,
   applicationCategory: "BusinessApplication",
   operatingSystem: "Windows 10, Windows 11",
-  softwareVersion: PFM_VERSION,
+  softwareVersion: version,
   datePublished: PFM_RELEASED,
   downloadUrl: PFM_FILES.package.href,
   url: `${SITE_URL}/project-folder-manager`,
   image: `${SITE_URL}${PFM_FILES.shots.main.src}`,
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   publisher: { "@id": `${SITE_URL}/#organization` },
-};
+});
 
 const FEATURE_ICONS = [HardDrive, FolderTree, Search, ClipboardCopy, PencilLine, RefreshCw, LayoutPanelLeft, Eye];
 
@@ -104,10 +105,14 @@ function SectionHead({ id, eyebrow, title, text, Icon }: { id: string; eyebrow: 
   );
 }
 
-export default function FolderManagerPage() {
+// rebuilt every hour, so the version shown follows new releases
+export const revalidate = 3600;
+
+export default async function FolderManagerPage() {
+  const PFM_VERSION = await liveVersion("folder-manager", PFM_VERSION_FALLBACK);
   return (
     <PageShell>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structuredData) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structuredDataFor(PFM_VERSION)) }} />
       <div className="max-w-[1140px] mx-auto px-5 sm:px-8">
         <nav aria-label="Breadcrumb" className="text-[12.5px] text-slate-500 mb-5">
           <ol className="flex flex-wrap items-center gap-1.5">

@@ -40,7 +40,7 @@ export default async function AppNotesPage({ params }: { params: Promise<{ app: 
   const latest = releases?.find((r) => !r.prerelease)?.version;
   return (
     <PageShell>
-      <BreadcrumbStructuredData name={`${app.name}: What's new`} path={`/whats-new/${app.slug}`} />
+      <BreadcrumbStructuredData name={`${app.name}: What's new`} path={`/whats-new/${app.slug}`} parents={[{ name: "What's new", path: "/whats-new" }]} />
       <div className="max-w-[900px] mx-auto px-5 sm:px-8">
         <PageIntro eyebrow="What's new" title={app.name} lead={`What changed in each version of ${app.name}.`} />
         <p className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[13.5px] font-semibold">

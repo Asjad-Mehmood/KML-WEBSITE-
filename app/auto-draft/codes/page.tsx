@@ -100,7 +100,7 @@ const TOC = [
 export default function AutoDraftCodesPage() {
   return (
     <PageShell>
-      <BreadcrumbStructuredData name="Auto Drafting code guide" path={AUTO_DRAFT_CODES_PAGE} />
+      <BreadcrumbStructuredData name="Auto Drafting code guide" path={AUTO_DRAFT_CODES_PAGE} parents={[{ name: "Auto Drafting", path: "/auto-draft" }]} />
       <div className="max-w-[960px] mx-auto px-5 sm:px-8 mb-20">
         <nav aria-label="Breadcrumb" className="text-[12.5px] text-slate-500 mb-5">
           <ol className="flex flex-wrap items-center gap-1.5">
