@@ -165,7 +165,7 @@ export default async function TraversePage() {
             </div>
             <p className="mt-3 text-[12.5px] text-slate-500">
               Free with your SurveyX Digital account · Works offline after your first login ·{" "}
-              <a href="#video" className="text-[#0071e3] hover:underline">Watch the intro</a>
+              <a href="#video" className="text-[#0071e3] underline underline-offset-2">Watch the intro</a>
             </p>
           </div>
           <StepFlipGallery steps={HERO_STEPS} interval={4000} />
@@ -352,7 +352,7 @@ export default async function TraversePage() {
             </h3>
             <p className="mt-1 text-[13.5px] text-slate-500">
               Practise before your own job. The manual&apos;s{" "}
-              <a href={`${TRAVERSE_FILES.manualPdf.href}#page=28`} target="_blank" rel="noopener" className="text-[#0071e3] hover:underline">Sample files</a>{" "}
+              <a href={`${TRAVERSE_FILES.manualPdf.href}#page=28`} target="_blank" rel="noopener" className="text-[#0071e3] underline underline-offset-2">Sample files</a>{" "}
               page shows how to use them.
             </p>
             <ul className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2">
@@ -367,14 +367,14 @@ export default async function TraversePage() {
             </ul>
           </div>
           <p className="mt-5 text-[13px] text-slate-500">
-            Guides: <Link href="/guides/bowditch-traverse-adjustment" className="text-[#0071e3] hover:underline">adjusting a closed traverse by the Bowditch rule</Link>,{" "}
-            <Link href="/guides/level-book-rise-and-fall-height-of-instrument" className="text-[#0071e3] hover:underline">reducing a level book</Link> and{" "}
-            <Link href="/guides/traverse-misclosure-and-precision" className="text-[#0071e3] hover:underline">misclosure and precision</Link>.
+            Guides: <Link href="/guides/bowditch-traverse-adjustment" className="text-[#0071e3] underline underline-offset-2">adjusting a closed traverse by the Bowditch rule</Link>,{" "}
+            <Link href="/guides/level-book-rise-and-fall-height-of-instrument" className="text-[#0071e3] underline underline-offset-2">reducing a level book</Link> and{" "}
+            <Link href="/guides/traverse-misclosure-and-precision" className="text-[#0071e3] underline underline-offset-2">misclosure and precision</Link>.
           </p>
           <p className="mt-2 text-[13px] text-slate-500">
             Need a quick check in the browser? Try the free{" "}
-            <Link href="/tools/traverse-adjustment" className="text-[#0071e3] hover:underline">online traverse adjustment</Link>. Questions or a feature
-            request? <Link href="/contact?topic=idea&program=traverse" className="text-[#0071e3] hover:underline">Write to us</Link>.
+            <Link href="/tools/traverse-adjustment" className="text-[#0071e3] underline underline-offset-2">online traverse adjustment</Link>. Questions or a feature
+            request? <Link href="/contact?topic=idea&program=traverse" className="text-[#0071e3] underline underline-offset-2">Write to us</Link>.
           </p>
         </section>
       </div>

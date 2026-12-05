@@ -196,7 +196,7 @@ export default function UtmCountryPage({ c }: { c: UtmCountry }) {
             <section className="rounded-2xl bg-slate-50 border border-slate-200 p-4 text-[13.5px] text-slate-700">
               <p className="font-semibold text-slate-900">Free for surveyors</p>
               <p className="mt-1">Excel to KML converts whole sheets with levels, boundaries and site photos.</p>
-              <Link href="/download" className="mt-3 inline-flex items-center gap-1.5 font-semibold text-[#0071e3] hover:underline">
+              <Link href="/download" className="mt-3 inline-flex items-center gap-1.5 font-semibold text-blue-700 hover:underline">
                 <Download className="w-4 h-4" aria-hidden /> Windows app
               </Link>
             </section>
