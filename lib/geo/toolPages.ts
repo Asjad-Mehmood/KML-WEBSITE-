@@ -20,7 +20,7 @@ export const TOOL_PAGES: Record<string, ToolPage> = {
       { title: "Share it", text: "Open the point in Google Maps or Google Earth, or copy any value with one tap." },
     ],
     steps: [
-      "Press Use the tool, then zoom in on the satellite map.",
+      "Zoom in on the satellite map above.",
       "Click the spot — or search a place, type coordinates, or press My location.",
       "Copy the coordinates you need, or open them in Google Maps to share.",
     ],
@@ -45,7 +45,6 @@ export const TOOL_PAGES: Record<string, ToolPage> = {
       { title: "Copy back out", text: "Copy the results as decimal or DMS columns, ready to paste back into a spreadsheet." },
     ],
     steps: [
-      "Press Use the tool.",
       "Type a latitude and longitude — or switch to A list and paste a column from Excel.",
       "Copy the converted values.",
     ],
@@ -70,7 +69,6 @@ export const TOOL_PAGES: Record<string, ToolPage> = {
       { title: "Millimetre accurate", text: "Checked against the USGS formulas to under a millimetre at places around the world." },
     ],
     steps: [
-      "Press Use the tool.",
       "Type a latitude and longitude (decimal or DMS) — or choose UTM → lat/long or A list.",
       "Copy the easting, northing and zone.",
     ],
@@ -95,7 +93,6 @@ export const TOOL_PAGES: Record<string, ToolPage> = {
       { title: "Every unit", text: "Metres, kilometres, feet, miles and nautical miles; bearings in degrees-minutes-seconds and decimal, with the compass point." },
     ],
     steps: [
-      "Press Use the tool.",
       "Choose latitude/longitude, grid, or point from bearing and distance.",
       "Type the two points (or start, bearing and distance) and read the answer.",
     ],
@@ -120,7 +117,6 @@ export const TOOL_PAGES: Record<string, ToolPage> = {
       { title: "Catches mistakes", text: "A north-up sketch of the plot, and a warning when corners are out of order and sides cross." },
     ],
     steps: [
-      "Press Use the tool.",
       "Paste the corners in order round the plot — one per line, with point names if you like.",
       "Read the area in every unit and check the sketch.",
     ],
@@ -173,7 +169,7 @@ export const TOOL_PAGES: Record<string, ToolPage> = {
       { title: "Reports to keep", text: "A plan or profile of each run, a CSV of every point, and a printable report with the closure and final coordinates." },
     ],
     steps: [
-      "Press Use the tool, or Try the example to see a worked loop, link and level run.",
+      "Press Try the example to see a worked loop, link and level run.",
       "Type or paste the control points, then each station's angle and distance — or the staff readings under Level run.",
       "Read the misclosures and adjusted coordinates, then download the CSV or print the report.",
     ],
@@ -200,7 +196,6 @@ export const TOOL_PAGES: Record<string, ToolPage> = {
       { title: "Copy to Excel", text: "Copy the whole table in one go and paste it into a spreadsheet or your field book template." },
     ],
     steps: [
-      "Press Use the tool.",
       "Type the radius, the deflection angle Δ and the chainage of the intersection point, and pick the peg interval.",
       "Read the curve elements, then copy the setting-out table.",
     ],
@@ -225,7 +220,6 @@ export const TOOL_PAGES: Record<string, ToolPage> = {
       { title: "No guesswork", text: "Units whose size changes from region to region, like the bigha, are left out rather than given a wrong value." },
     ],
     steps: [
-      "Press Use the tool.",
       "Type the area and choose its unit.",
       "Read it in every other unit, and copy the one you need.",
     ],
@@ -250,7 +244,6 @@ export const TOOL_PAGES: Record<string, ToolPage> = {
       { title: "Every unit at once", text: "Type once and see all 15 units, each with a copy button." },
     ],
     steps: [
-      "Press Use the tool.",
       "Type the length and choose its unit.",
       "Read it in every other unit, and copy the one you need.",
     ],

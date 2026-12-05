@@ -1,6 +1,7 @@
 import Link from "next/link";
 import ToolLanding from "../../../components/tools/ToolLanding";
 import { toolMetadata } from "@/lib/geo/toolMeta";
+import DistanceClient from "./DistanceClient";
 
 const SLUG = "distance-bearing";
 export const metadata = toolMetadata(SLUG);
@@ -9,6 +10,7 @@ export default function Page() {
   return (
     <ToolLanding
       slug={SLUG}
+      tool={<DistanceClient />}
       notes={
         <>
           <h2>Which one to use</h2>

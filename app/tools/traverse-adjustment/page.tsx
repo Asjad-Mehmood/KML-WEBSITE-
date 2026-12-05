@@ -1,6 +1,7 @@
 import Link from "next/link";
 import ToolLanding from "../../../components/tools/ToolLanding";
 import { toolMetadata } from "@/lib/geo/toolMeta";
+import TraverseClient from "./TraverseClient";
 
 const SLUG = "traverse-adjustment";
 export const metadata = toolMetadata(SLUG);
@@ -9,6 +10,7 @@ export default function Page() {
   return (
     <ToolLanding
       slug={SLUG}
+      tool={<TraverseClient />}
       notes={
         <>
           <h2>Entering a traverse</h2>

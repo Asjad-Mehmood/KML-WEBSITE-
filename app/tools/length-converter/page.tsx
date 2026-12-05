@@ -1,6 +1,10 @@
 import Link from "next/link";
 import ToolLanding from "../../../components/tools/ToolLanding";
 import { toolMetadata } from "@/lib/geo/toolMeta";
+import UnitConverter from "../../../components/tools/UnitConverter";
+import { LENGTH_UNITS } from "@/lib/geo/toolMath";
+import GuideTable from "../../../components/GuideTable";
+import { chartValue, unitName } from "@/lib/geo/unitChart";
 
 const SLUG = "length-converter";
 export const metadata = toolMetadata(SLUG);
@@ -9,8 +13,16 @@ export default function Page() {
   return (
     <ToolLanding
       slug={SLUG}
+      tool={<UnitConverter units={LENGTH_UNITS} start="m" value="100" quick={[["1", "ft"], ["1", "usft"], ["1", "chain"], ["1", "mi"], ["1", "karam"], ["1", "gaz"]]} />}
       notes={
         <>
+          <h2>Length conversion chart</h2>
+          <GuideTable
+            head={["1 of", ...["m", "ft", "km"].map((id) => unitName(LENGTH_UNITS, id))]}
+            rows={["ft", "usft", "in", "yd", "mi", "nmi", "chain", "link", "rod", "karam", "gaz"].map((id) => [unitName(LENGTH_UNITS, id), ...["m", "ft", "km"].map((to) => chartValue(LENGTH_UNITS, id, to))])}
+            caption="Feet are international feet (0.3048 m) except the US survey foot row."
+          />
+
           <h2>International foot or US survey foot?</h2>
           <p>
             The international foot is exactly 0.3048 m. The US survey foot is 1200/3937 m, about 2 parts per million longer — 2 mm in a

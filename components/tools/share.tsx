@@ -6,7 +6,7 @@ import { Check, Share2 } from "lucide-react";
 
 /*
  * Share links: a tool's values in its address, so a link opens the tool with the same answer.
- * Only the /use pages read them, and those are kept out of search, so long links never
+ * The tool's page names itself (without values) as its canonical address, so long links never
  * become duplicate pages in Google.
  */
 
