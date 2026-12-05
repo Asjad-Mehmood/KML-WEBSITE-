@@ -137,17 +137,17 @@ export const TOOL_PAGES: Record<string, ToolPage> = {
     ],
   },
   "slope-calculator": {
-    tagline: "Type the rise and run, two points or two levels and get the slope in percent, degrees, 1 in N and ratio, with a diagram.",
+    tagline: "Type any two values, such as rise and run or a percent and a distance, and get the slope every way: percent, degrees, ratio and pitch.",
     features: [
-      { title: "From what you measured", text: "Rise and run, two points (x, y), or two levels and the distance between them." },
-      { title: "Every way to write it", text: "Percent grade, angle in degrees, 1 in N, ratio and the decimal slope m, side by side, with a diagram." },
-      { title: "Find the missing length", text: "The fall of a pipe at 2%, or the run a 1 in 12 ramp needs for its rise." },
-      { title: "The line's equation", text: "From two points: the slope, y = mx + b, the distance and the slope length." },
+      { title: "Any two values", text: "Rise, run, slope length, percent, degrees, 1 in N or roof pitch: type two and the rest fill in, in metres, feet or any unit." },
+      { title: "Every way to write it", text: "Percent grade, angle, 1 in N, ratio, roof pitch and the decimal slope, with a diagram and a scale of common slopes." },
+      { title: "Two points", text: "The slope, angle and y = mx + b of the line through two points, with the distance and midpoint." },
+      { title: "Levels along a line", text: "The level at every chainage of a drain, road or pipe at one grade, to copy into Excel or download as CSV." },
     ],
     steps: [
-      "Pick what you know: rise and run, two points, two levels, a slope and one length, or a slope to convert.",
-      "Type the numbers in any unit, as long as lengths share one unit.",
-      "Read the slope as percent, degrees, 1 in N and ratio, copy any value or share the link.",
+      "Type any two values you know, or tap an example such as a 1 in 12 ramp.",
+      "Watch the other boxes fill in, with the slope drawn and compared with common slopes.",
+      "Copy any value, copy everything, or share a link that opens on your numbers.",
     ],
     audience: [
       "Site engineers setting drain and pipe falls",
