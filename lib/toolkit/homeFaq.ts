@@ -17,6 +17,11 @@ export const TOOLKIT_FAQS: { q: string; a: string }[] = [
   { q: "How do I remove it?", a: "Windows Settings, Apps, Survey Toolkit, Uninstall. Your tools stay installed; the Toolkit's own settings and sign-in go with it." },
 ];
 
-export const TOOLKIT_TITLE = "Survey Toolkit: every survey tool in one download";
+// Titles under 60 characters and descriptions under 155, so Google shows them whole
+export const TOOLKIT_TITLE = "Survey Toolkit: 6 Free Tools, One Download";
 export const TOOLKIT_DESCRIPTION =
-  "One free Windows program installs Excel to KML, RoadPro, Traverse & Level, Project Folder Manager and Slope Calculator, and keeps every one of them up to date by itself.";
+  "One free Windows installer for Excel to KML, RoadPro, Traverse & Level and more. Checked installers, no admin rights, auto-updates.";
+/** The home page, when it shows the Toolkit: aimed at what people search for */
+export const HOME_TITLE = "Free Survey Software for Windows | SurveyX Digital";
+export const HOME_DESCRIPTION =
+  "Free survey toolkit: Excel to KML, traverse and level adjustment, slope calculator, RoadPro and auto drafting. One download, auto-updates.";

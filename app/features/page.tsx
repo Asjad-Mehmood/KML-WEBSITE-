@@ -16,20 +16,23 @@ import {
 import PageShell from "../../components/PageShell";
 import PageIntro from "../../components/PageIntro";
 import NextSteps from "../../components/NextSteps";
-import { BreadcrumbStructuredData } from "../../components/StructuredData";
+import { BreadcrumbStructuredData, ExcelToKmlStructuredData } from "../../components/StructuredData";
+import { latestRelease } from "@/lib/products/latestReleaseServer";
 import { FEATURES } from "@/lib/content/featureGroups";
 import { FEATURE_DETAILS } from "@/lib/content/featureDetails";
-import { openGraphFor, excelTitle } from "@/lib/content/site";
+import { openGraphFor } from "@/lib/content/site";
 
-const TITLE = "Features";
+const TITLE = "Excel to KML Converter: Coordinates to Google Earth";
+/** For search results: short enough (under 155 characters) that Google shows it whole */
+const META = "Convert Excel or CSV survey coordinates to KML, KMZ and DXF. 5,800+ EPSG grids, site photos and PDF reports. Free for Windows and web.";
 const DESCRIPTION =
   "Everything Excel to KML does: 5,800+ grids offline, automatic column detection, site calibration, levels, boundaries and areas, site photos in Google Earth, and exports for GIS, CAD and survey instruments.";
 
 export const metadata: Metadata = {
-  title: { absolute: excelTitle(TITLE) },
-  description: DESCRIPTION,
+  title: { absolute: TITLE },
+  description: META,
   alternates: { canonical: "/features" },
-  openGraph: openGraphFor("/features", `${TITLE} | Excel to KML`, DESCRIPTION),
+  openGraph: openGraphFor("/features", TITLE, META),
 };
 
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
@@ -78,12 +81,17 @@ const MORE: { icon: React.ElementType; title: string; text: string }[] = [
   },
 ];
 
-export default function FeaturesPage() {
+// rebuilt every hour, so the version in the structured data follows new releases
+export const revalidate = 3600;
+
+export default async function FeaturesPage() {
+  const release = await latestRelease().catch(() => null);
   return (
     <PageShell>
       <BreadcrumbStructuredData name="Features" path="/features" />
+      <ExcelToKmlStructuredData version={release?.tag_name ?? null} />
       <div className="max-w-[1140px] mx-auto px-5 sm:px-8">
-        <PageIntro eyebrow="Features" title="Everything it does, and how" lead={DESCRIPTION}>
+        <PageIntro eyebrow="Features" title="Convert Excel coordinates to KML for Google Earth" lead={DESCRIPTION}>
           <Link
             href="/how-it-works"
             className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#0071e3] hover:bg-[#0077ed] text-white text-[14px] font-semibold"

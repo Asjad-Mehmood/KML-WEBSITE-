@@ -1,5 +1,6 @@
 import crypto from "crypto";
 import { prisma } from "@/lib/db/prisma";
+import { ADMIN_EMAIL } from "@/lib/auth/adminRole";
 
 /**
  * Reviews of our programs, asked for after a download (components/ReviewPrompt.tsx). One review
@@ -104,6 +105,25 @@ export async function reviewsDue(userId: string) {
   return out.sort((a, b) => b.downloadedAt.localeCompare(a.downloadedAt));
 }
 
+/**
+ * Reviews shown to the public leave out the team's own accounts (admins): search engines treat
+ * reviews a business writes about itself as fake, and visitors should only see users' reviews.
+ * The admin still sees every review in Admin → Reviews.
+ */
+const NOT_TEAM = `NOT EXISTS (SELECT 1 FROM "users" t WHERE t."id" = r."userId" AND (coalesce(t."role", '') IN ('ADMIN', 'Super Admin') OR lower(coalesce(t."email", '')) = '${ADMIN_EMAIL.toLowerCase().replace(/'/g, "''")}'))`;
+
+/** The same words posted for several programs show once: the newest copy */
+export function withoutRepeats<T extends { comment: string }>(reviews: T[]): T[] {
+  const seen = new Set<string>();
+  return reviews.filter((r) => {
+    const key = r.comment.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+    if (!key) return true;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
 export type PublicReview = { id: string; name: string; organization: string; rating: number; comment: string; version: string; date: string };
 
 /** The home page: each program's published average and count, and the latest reviews of any of them */
@@ -113,20 +133,20 @@ export async function publishedReviewsAll(limit = 6) {
     prisma.$queryRawUnsafe<{ id: string; product: string; name: string | null; organization: string | null; rating: number; comment: string; version: string; updatedAt: Date }[]>(
       `SELECT r."id", r."product", u."name", u."organization", r."rating", r."comment", r."version", r."updatedAt"
        FROM "reviews" r JOIN "users" u ON u."id" = r."userId"
-       WHERE r."status" = 'published' AND r."comment" <> ''
+       WHERE r."status" = 'published' AND r."comment" <> '' AND ${NOT_TEAM}
        ORDER BY r."rating" DESC, r."updatedAt" DESC LIMIT $1`,
-      limit
+      limit * 2
     ),
     prisma.$queryRawUnsafe<{ product: string; n: bigint; avg: number | null }[]>(
-      `SELECT "product", COUNT(*) AS n, AVG("rating")::float AS avg FROM "reviews" WHERE "status" = 'published' GROUP BY "product"`
+      `SELECT "product", COUNT(*) AS n, AVG("rating")::float AS avg FROM "reviews" r WHERE "status" = 'published' AND ${NOT_TEAM} GROUP BY "product"`
     ),
   ]);
   const products = stats
     .filter((s) => isReviewProduct(s.product))
     .map((s) => ({ product: s.product as ReviewProduct, count: Number(s.n), average: s.avg ? Math.round(s.avg * 10) / 10 : 0 }));
-  const reviews = rows
+  const reviews = withoutRepeats(rows
     .filter((r) => isReviewProduct(r.product))
-    .map((r) => ({ ...toPublic(r), product: r.product as ReviewProduct }));
+    .map((r) => ({ ...toPublic(r), product: r.product as ReviewProduct }))).slice(0, limit);
   return { count: products.reduce((t, p) => t + p.count, 0), products, reviews };
 }
 
@@ -147,12 +167,12 @@ export async function publishedReviews(product: ReviewProduct, limit = 6) {
     prisma.$queryRawUnsafe<{ id: string; name: string | null; organization: string | null; rating: number; comment: string; version: string; updatedAt: Date }[]>(
       `SELECT r."id", u."name", u."organization", r."rating", r."comment", r."version", r."updatedAt"
        FROM "reviews" r JOIN "users" u ON u."id" = r."userId"
-       WHERE r."product" = $1 AND r."status" = 'published'
+       WHERE r."product" = $1 AND r."status" = 'published' AND ${NOT_TEAM}
        ORDER BY (r."comment" <> '') DESC, r."updatedAt" DESC LIMIT $2`,
       product, limit
     ),
     prisma.$queryRawUnsafe<{ n: bigint; avg: number | null }[]>(
-      `SELECT COUNT(*) AS n, AVG("rating")::float AS avg FROM "reviews" WHERE "product" = $1 AND "status" = 'published'`, product
+      `SELECT COUNT(*) AS n, AVG("rating")::float AS avg FROM "reviews" r WHERE "product" = $1 AND "status" = 'published' AND ${NOT_TEAM}`, product
     ),
   ]);
   const reviews: PublicReview[] = rows.map(toPublic);

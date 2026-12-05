@@ -51,18 +51,20 @@ import {
   ROADPRO_STEPS,
   ROADPRO_VERSION,
 } from "@/lib/products/roadpro";
-import { SITE_URL, jsonLd, openGraphFor, companyTitle } from "@/lib/content/site";
+import { SITE_URL, jsonLd, openGraphFor } from "@/lib/content/site";
 
-const TITLE = "RoadPro: Road Builder Plugin for AutoCAD";
+const TITLE = "RoadPro: Road Design Plugin for AutoCAD";
+/** For search results: short enough (under 155 characters) that Google shows it whole */
+const META = "Draw a complete road in AutoCAD from one centre line: edges, turning radius, chainage, cross sections and an Excel report. Free plugin.";
 const DESCRIPTION =
   "Build a complete road in AutoCAD from one centre line: edges, turning radius, barricades, signs, junctions, roundabouts, cross sections, widening and an Excel report. Free download.";
 
 export const metadata: Metadata = {
-  title: companyTitle(TITLE),
-  description: DESCRIPTION,
+  title: { absolute: TITLE },
+  description: META,
   alternates: { canonical: "/roadpro" },
   openGraph: {
-    ...openGraphFor("/roadpro", `${TITLE} | SurveyX Digital`, DESCRIPTION),
+    ...openGraphFor("/roadpro", TITLE, META),
     images: [{ url: "/roadpro/demo-cover.webp", width: 1280, height: 720, alt: "RoadPro road built in AutoCAD with barricades, lane arrows and chainage" }],
   },
 };
@@ -149,7 +151,7 @@ export default function RoadProPage() {
               AutoCAD plugin · version {ROADPRO_VERSION}
             </p>
             <h1 className="mt-4 text-[32px] sm:text-[44px] font-extrabold tracking-tight text-slate-900 leading-[1.08]">
-              RoadPro: a complete road in AutoCAD from <span className="text-[#0071e3]">one command</span>
+              RoadPro: draw a complete road in AutoCAD from <span className="text-[#0071e3]">one centre line</span>
             </h1>
             <p className="mt-4 text-[16px] sm:text-[17px] text-slate-600 leading-relaxed">
               Type <kbd className="px-1.5 py-0.5 rounded-md border border-slate-300 bg-slate-50 font-mono text-[14px] text-slate-800">RDP</kbd>, draw the

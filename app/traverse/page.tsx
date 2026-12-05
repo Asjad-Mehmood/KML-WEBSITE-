@@ -40,18 +40,20 @@ import {
   TRAVERSE_STEPS,
   TRAVERSE_VERSION,
 } from "@/lib/products/traverse";
-import { SITE_URL, jsonLd, openGraphFor, companyTitle } from "@/lib/content/site";
+import { SITE_URL, jsonLd, openGraphFor } from "@/lib/content/site";
 
-const TITLE = "Traverse & Level Adjustment Software for Surveyors";
+const TITLE = "Traverse Adjustment & Level Calculator | Bowditch";
+/** For search results: short enough (under 155 characters) that Google shows it whole */
+const META = "Free traverse and levelling software. Bowditch, Transit and least squares adjustment, Rise & Fall level books, PDF reports. Web and Windows.";
 const DESCRIPTION =
   "Traverse and levelling for surveyors, in the browser or on Windows: site coordinates or an angles-and-distances field book with side shots and levels, Bowditch, Transit, Equal or least squares adjustment, Qatar National Grid with latitude and longitude, Rise & Fall or HI, PDF reports, Google Earth export, a dashboard of saved jobs, sharing, a traverse simulator, offline use and dark mode.";
 
 export const metadata: Metadata = {
-  title: companyTitle(TITLE),
-  description: DESCRIPTION,
+  title: { absolute: TITLE },
+  description: META,
   alternates: { canonical: "/traverse" },
   openGraph: {
-    ...openGraphFor("/traverse", `${TITLE} | SurveyX Digital`, DESCRIPTION),
+    ...openGraphFor("/traverse", TITLE, META),
     images: [{ url: TRAVERSE_FILES.video.poster, width: 1024, height: 576, alt: "Professional Traverse and Level Adjustment Software: precision in every point" }],
   },
 };
@@ -141,7 +143,7 @@ export default function TraversePage() {
               </p>
             </div>
             <h1 className="mt-4 text-[30px] sm:text-[42px] font-extrabold tracking-tight text-slate-900 leading-[1.1]">
-              Professional Traverse &amp; Level Adjustment: <span className="text-[#0071e3]">precision in every point</span>
+              Traverse Adjustment and <span className="text-[#0071e3]">Levelling Calculator</span>
             </h1>
             <p className="mt-4 text-[16px] sm:text-[17px] text-slate-600 leading-relaxed">
               Enter the coordinates you measure on site, close on a known point and get an adjusted, checked result with a signed PDF report.

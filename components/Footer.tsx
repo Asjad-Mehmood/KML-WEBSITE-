@@ -11,7 +11,8 @@ import { PRODUCTS } from "@/lib/products/products";
 import { TRAVERSE_APP } from "@/lib/products/traverse";
 
 interface FooterProps {
-  versionTag: string;
+  /** No longer shown: the footer serves every program, and a typed-in version goes stale */
+  versionTag?: string;
   downloadUrl: string;
   releaseNotesUrl: string;
   onDownloadClick: () => void;
@@ -41,7 +42,7 @@ function FooterLink({ href, label }: { href: string; label: string }) {
   );
 }
 
-export default function Footer({ versionTag, releaseNotesUrl, onDownloadClick }: FooterProps) {
+export default function Footer({ releaseNotesUrl, onDownloadClick }: FooterProps) {
   return (
     <footer className="bg-white border-t border-slate-100 pt-16 pb-12">
       <div className="max-w-[1140px] mx-auto px-5 sm:px-8">
@@ -102,7 +103,7 @@ export default function Footer({ versionTag, releaseNotesUrl, onDownloadClick }:
             ))}
             <li>
               <Link href={releaseNotesUrl} className={linkCls}>
-                Release notes ({versionTag})
+                Release notes
               </Link>
             </li>
           </FooterNav>
