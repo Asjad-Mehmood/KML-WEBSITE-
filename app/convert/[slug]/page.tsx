@@ -6,23 +6,33 @@ import PageShell from "../../../components/PageShell";
 import GridConverter from "../../../components/GridConverter";
 import GridSearch from "../../../components/GridSearch";
 import { GRID_PAGES, gridBySlug } from "@/lib/geo/gridPages";
-import { systemByCode } from "@/lib/geo/epsgCatalog";
+import { systemByCode, toRow } from "@/lib/geo/epsgCatalog";
 import { gridSearchDescription, gridSearchTitle } from "@/lib/geo/epsgPageText";
 import { areaBox, gridParameterRows, unitLabel } from "@/lib/geo/gridParams";
 import { SITE_URL, jsonLd, openGraphFor } from "@/lib/content/site";
 import WebAppLink from "@/components/WebAppLink";
 import GridCheckPoints from "@/components/GridCheckPoints";
 import GridPitfalls from "@/components/GridPitfalls";
+import UtmCountryPage from "@/components/UtmCountryPage";
+import { UTM_COUNTRIES, utmCountryBySlug } from "@/lib/geo/utmCountries";
 
-// Only the grids listed in lib/geo/gridPages.ts exist; anything else is a 404
+// Only the grids listed in lib/geo/gridPages.ts and the countries in lib/geo/utmCountries.ts exist; anything else is a 404
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return GRID_PAGES.map((g) => ({ slug: g.slug }));
+  return [...GRID_PAGES.map((g) => ({ slug: g.slug })), ...UTM_COUNTRIES.map((c) => ({ slug: c.slug }))];
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const g = gridBySlug((await params).slug);
+  const slug = (await params).slug;
+  const u = utmCountryBySlug(slug);
+  if (u) {
+    const zones = u.zones.length > 1 ? `Zones ${u.zones[0].zone}N–${u.zones[u.zones.length - 1].zone}N` : `Zone ${u.zones[0].zone}N`;
+    const title = `UTM to Lat Long Converter for ${u.country} (${zones})`;
+    const description = `Convert ${u.country} UTM coordinates (WGS 84, ${zones.toLowerCase()}) to latitude and longitude and back. Free, with worked examples and whole Excel files.`;
+    return { title: { absolute: title }, description, alternates: { canonical: `/convert/${slug}` }, openGraph: openGraphFor(`/convert/${slug}`, title, description) };
+  }
+  const g = gridBySlug(slug);
   if (!g) return {};
   // "converter", "Excel" and the brand when they fit (lib/geo/epsgPageText.ts)
   const { title, share } = gridSearchTitle(g.name, `EPSG:${g.code}`);
@@ -37,7 +47,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 export default async function GridPage({ params }: { params: Promise<{ slug: string }> }) {
-  const g = gridBySlug((await params).slug);
+  const slug = (await params).slug;
+  const u = utmCountryBySlug(slug);
+  if (u) return <UtmCountryPage c={u} />;
+  const g = gridBySlug(slug);
   if (!g) notFound();
   const sys = systemByCode(g.code);
   if (!sys) notFound();
@@ -96,7 +109,7 @@ export default async function GridPage({ params }: { params: Promise<{ slug: str
             </div>
           </div>
           <div className="min-w-0">
-            <GridConverter presetId={g.presetId} />
+            {g.presetId ? <GridConverter presetId={g.presetId} /> : <GridConverter row={toRow(sys)} />}
           </div>
         </div>
 
